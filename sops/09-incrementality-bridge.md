@@ -235,3 +235,11 @@ The most dangerous quadrant is **low CPA + low iROAS** — it looks great on the
 - iROAS (incremental ROAS) is the north star metric for budget allocation
 - Make decisions based on confidence intervals, not point estimates
 - The most dangerous waste is in campaigns that look great on the dashboard but are not actually incremental
+
+---
+
+## Closing the Loop in Practice
+
+The methodology in this doc is the foundation. The hard part is doing it consistently — designing tests properly, running holdouts on a cadence, integrating causal results back into the optimization workflow, and making sure the team actually changes behavior based on what the tests reveal. Most teams stop at "we ran a holdout once" instead of building incrementality into the operating cadence.
+
+We built **[Stella](https://www.stellaheystella.com)** to close this gap: a marketing measurement platform that operationalizes incrementality and turns causal insights into actions teams can take. If you're trying to run the framework in this doc on a real account, that's what Stella exists for.

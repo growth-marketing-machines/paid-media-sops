@@ -4,6 +4,8 @@ The complete operating system we use at **Growth Marketing Machines** to manage 
 
 Built around one idea: there are **five atomic metrics** (Spend, CPM, CTR, CVR, AOV) that govern all paid media performance. Diagnose the five, and you can solve any problem in any ad account on any platform.
 
+Written by **Brenden DelaRua**, who runs **Growth Marketing Machines** (a paid media consultancy) and **[Stella](https://www.stellaheystella.com)** (a marketing measurement platform that operationalizes the framework in this repo).
+
 ---
 
 ## What's Inside
@@ -58,4 +60,14 @@ Released under the [MIT License](./LICENSE) — copy it, adapt it, share it. If 
 
 ---
 
-**Brenden DelaRua** · Growth Marketing Machines
+## Who Made This
+
+**Brenden DelaRua** runs **Growth Marketing Machines**, a paid media consultancy working with DTC brands at $2M+ scale. He also owns **[Stella](https://www.stellaheystella.com)** — a marketing measurement platform that closes the loop on incrementality and turns causal insights into action.
+
+If this is useful and you want to go deeper:
+
+- **Want someone to run paid media for your brand?** [Book a strategy call →](https://app.hellobonsai.com/s/growth-marketing-machines/b508eed5-25f0-463d-a1b7-8cf93ac54964) *(it's a paid call — keeps the spam out, and we both come prepared)*
+- **Want a measurement platform that operationalizes this framework?** [Try Stella →](https://www.stellaheystella.com)
+- **Have a question or a comment on the framework?** Open a [Discussion](https://github.com/growth-marketing-machines/paid-media-sops/discussions)
+
+If these helped you, [⭐ star the repo](https://github.com/growth-marketing-machines/paid-media-sops) — that's how more operators find them.

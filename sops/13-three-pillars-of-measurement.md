@@ -248,3 +248,11 @@ Run or review causal measurement on a monthly or quarterly basis. This informs:
 | **Incrementality Bridge** (09) | The incrementality bridge IS Pillar 3. This doc frames it within the broader measurement context. |
 | **Contribution Margin** (10) | All three pillars should ultimately be evaluated in CM terms. Survey data informs the "why." Causal measurement validates the "how much." |
 | **Weekly Optimization** (12) | Weekly optimization uses Pillar 1 for operational decisions. Pillars 2 and 3 inform the quarterly strategic review. |
+
+---
+
+## Operationalizing the Three Pillars
+
+The framework above describes *what* the three pillars are. Running them in practice is where most teams break down — Pillar 1 (MTA) is the only one most teams have systematic infrastructure for, while Pillars 2 (Surveys) and 3 (Causal) get treated as one-off projects rather than recurring inputs.
+
+We built **[Stella](https://www.stellaheystella.com)** to operationalize Pillars 2 and 3 alongside Pillar 1: a marketing measurement platform that handles post-purchase surveys, causal measurement (holdouts, geo lifts, MMM), and feeds the results back into the optimization workflow on a cadence — so the three pillars stop being three separate projects and become one connected system.
