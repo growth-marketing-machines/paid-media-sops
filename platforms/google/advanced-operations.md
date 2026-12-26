@@ -1,8 +1,8 @@
-# Google Ads — Advanced Operations
+# Google Ads: Advanced Operations
 
 ## Tools, Tactics, and Protections That Separate Good From Great
 
-This document covers the operational tools and advanced features that most media buyers either don't know about or don't use consistently. These are force multipliers — they protect budget from waste, help Smart Bidding react to known events, and automate monitoring that would otherwise require hours of manual checking.
+This document covers the operational tools and advanced features that most media buyers either don't know about or don't use consistently. These are force multipliers. They protect budget from waste, help Smart Bidding react to known events, and automate monitoring that would otherwise require hours of manual checking.
 
 **Read `algorithm-overview.md` and `best-practices.md` first.** This document assumes you understand the campaign types and bidding systems.
 
@@ -33,23 +33,20 @@ Maintain these as shared lists in the account. Apply to every new campaign on la
 
 Mobile app placements are notorious for accidental clicks (fat-finger clicks from game players, kids tapping ads). Unless you are specifically targeting app users, exclude mobile app inventory:
 
-**How to exclude all app placements in Display:**
-- Campaign Settings → Placements → Exclusions
-- Add `adsenseformobileapps.com` as a placement exclusion
-- This blocks all AdSense-for-mobile-apps inventory
+**In Display:** go to Content → Exclusions → App categories and exclude them all. Older guides tell you to block `adsenseformobileapps.com`. Do not rely on that alone. Check your placement report a week later.
 
-**For PMax:** App exclusions are limited. Use account-level placement exclusions and contact your Google rep for additional options.
+**In PMax:** use account-level placement exclusions, and set Display to Low priority if your account has channel priorities.
 
 #### YouTube Channel Exclusion List
 
 Maintain a shared list of YouTube channels that consistently produce wasted spend. Common categories to exclude:
 
-- **Kids/nursery rhyme channels** — high impressions, zero purchase intent from the actual viewer (children)
-- **ASMR / ambient noise channels** — users are listening/sleeping, not shopping
-- **Music video compilations** — high-frequency views, low engagement with ads
+- **Kids/nursery rhyme channels:** high impressions, zero purchase intent from the actual viewer (children)
+- **ASMR / ambient noise channels:** users are listening/sleeping, not shopping
+- **Music video compilations:** high-frequency views, low engagement with ads
 - **Foreign language channels** (if targeting English-only markets)
-- **Prank / clickbait channels** — low-quality audience for ecommerce
-- **Auto-play/loop channels** — channels designed to rack up views through autoplay
+- **Prank / clickbait channels:** low-quality audience for ecommerce
+- **Auto-play/loop channels:** channels designed to rack up views through autoplay
 
 **How to build the list:**
 1. Run YouTube campaigns for 2-4 weeks
@@ -66,11 +63,11 @@ Maintain a shared list of YouTube channels that consistently produce wasted spen
 Similar approach for Display:
 
 **Common categories to exclude:**
-- **Parked domains** — websites with no real content
-- **Made-for-advertising (MFA) sites** — sites that exist solely to serve ads, with no genuine content
-- **Game/puzzle sites** — accidental clicks
-- **Weather apps and sites** — high traffic, low commercial intent for most products
-- **File converter/tool sites** — users are trying to complete a task, not shop
+- **Parked domains:** websites with no real content
+- **Made-for-advertising (MFA) sites:** sites that exist solely to serve ads, with no genuine content
+- **Game/puzzle sites:** accidental clicks
+- **Weather apps and sites:** high traffic, low commercial intent for most products
+- **File converter/tool sites:** users are trying to complete a task, not shop
 
 **How to build the list:**
 1. Run Display campaigns for 2-4 weeks
@@ -98,7 +95,7 @@ These settings apply across Display, YouTube, and Demand Gen.
 
 ### What It Is
 
-Seasonality adjustments let you tell Smart Bidding about *expected future changes in conversion rate* for short-term events. This is critical because Smart Bidding optimizes based on recent historical data — when a flash sale or promotional event causes a sudden CVR spike, the algorithm may take days to catch up. Seasonality adjustments let it respond immediately.
+Seasonality adjustments let you tell Smart Bidding about *expected future changes in conversion rate* for short-term events. This is critical because Smart Bidding optimizes based on recent historical data. When a flash sale or promotion causes a sudden CVR spike, the algorithm may take days to catch up. Seasonality adjustments let it respond immediately.
 
 ### When to Use
 
@@ -115,7 +112,7 @@ Seasonality adjustments let you tell Smart Bidding about *expected future change
 1. Navigate to: Tools → Budgets and Bidding → Adjustments
 2. Select "Seasonal" → Click the blue "+" button
 3. Adjustment type: **Conversion Rate**
-4. Name it clearly (e.g., "BFCM 2026 — Expected +50% CVR")
+4. Name it clearly (e.g., "BFCM 2027, expected +50% CVR")
 5. Set start and end dates (keep to 1-7 days)
 6. Choose scope: All campaigns, specific campaign types, or specific campaigns
 7. Enter the conversion rate modifier (e.g., 1.5 for a 50% expected increase)
@@ -139,13 +136,15 @@ Maintain this for each client:
 
 | Event | Dates | Expected CVR Change | Modifier | Campaigns | Notes |
 |---|---|---|---|---|---|
-| Valentine's Day Sale | Feb 12-14 | +30% | 1.3 | Search, Shopping, PMax | Based on 2025 data |
-| Spring Flash Sale | Apr 5-7 | +25% | 1.25 | All | First time — conservative |
-| Memorial Day Sale | May 24-27 | +35% | 1.35 | Search, Shopping, PMax | Based on 2025 data |
-| Prime Day (defensive) | Jul TBD | +20% | 1.2 | Shopping, PMax | Competitive pressure |
-| Labor Day Sale | Aug 30 - Sep 1 | +30% | 1.3 | All | Based on 2025 data |
-| Black Friday | Nov 27-29 | +60% | 1.5 | All | Based on 2025; be conservative |
-| Cyber Monday | Nov 30 - Dec 1 | +50% | 1.4 | All | Slightly lower than BF historically |
+| Valentine's Day Sale | Feb 12-14 | +30% | 1.3 | Search, Shopping, PMax | Use last year's data |
+| Spring Flash Sale | Apr 2-4 | +25% | 1.25 | All | First time, so be conservative |
+| Memorial Day Sale | May 28-31 | +35% | 1.35 | Search, Shopping, PMax | Use last year's data |
+| Prime Day (defensive) | Date TBD | +20% | 1.2 | Shopping, PMax | Competitive pressure |
+| Labor Day Sale | Sep 3-6 | +30% | 1.3 | All | Use last year's data |
+| Black Friday | Nov 26-28 | +60% | 1.5 | All | Be conservative |
+| Cyber Monday | Nov 29-30 | +50% | 1.4 | All | Set from your own history |
+
+Dates are for 2027. The percentages are examples. Replace them with your own.
 
 ---
 
@@ -158,7 +157,7 @@ Create and maintain shared lists that apply across campaigns. This ensures new c
 **Recommended shared lists:**
 
 #### List 1: "Universal Negatives"
-Terms that are irrelevant for virtually any ecommerce account:
+A starting point. **Do not paste it in blind.** Words like "reviews," "reddit," "cheap" and "youtube" often come from people about to buy. Check your search terms report before you block them:
 
 ```
 free
@@ -188,7 +187,7 @@ scam
 ```
 
 #### List 2: "Brand Defense Negatives" (Apply to non-brand campaigns only)
-Your own brand name variations — prevents non-brand campaigns from spending on branded queries that the Brand Search campaign should handle:
+Your own brand name variations. This prevents non-brand campaigns from spending on branded queries that the Brand Search campaign should handle:
 
 ```
 [your brand name]
@@ -197,7 +196,7 @@ Your own brand name variations — prevents non-brand campaigns from spending on
 ```
 
 #### List 3: "Competitor Negatives" (Apply selectively)
-Competitor brand names — apply to campaigns where you do not want to bid on competitor terms:
+Competitor brand names: apply to campaigns where you do not want to bid on competitor terms:
 
 ```
 [competitor 1 brand name]
@@ -251,7 +250,7 @@ Automatically adds negative keywords for search terms that have spent above a th
 
 **What it does:** Reviews search terms from the last 14 days. If a term has spent more than 2x the target CPA with zero conversions, adds it as a negative keyword.
 
-**Why it matters:** Automates the most tedious part of Search management. Use with caution — review the auto-added negatives weekly to catch false positives.
+**Why it matters:** Automates the most tedious part of Search management. Use with caution: review the auto-added negatives weekly to catch false positives.
 
 #### Script 5: Quality Score Tracker
 Logs Quality Score for all keywords weekly to a Google Sheet, allowing you to track trends over time.
@@ -279,10 +278,10 @@ Logs Quality Score for all keywords weekly to a Google Sheet, allowing you to tr
 
 ### Enhanced Conversions
 
-Enhanced Conversions sends hashed first-party customer data (email, phone, address) to Google alongside your conversion tag. This improves conversion measurement accuracy — especially for users who click on one device and convert on another, or who have privacy settings that block standard tracking.
+Enhanced Conversions sends hashed first-party customer data (email, phone, address) to Google alongside your conversion tag. This improves conversion measurement accuracy, especially for users who click on one device and convert on another, or who have privacy settings that block standard tracking.
 
 **Setup checklist:**
-- [ ] Enable Enhanced Conversions in Google Ads (Settings → Measurement → Enhanced Conversions)
+- [ ] Enable Enhanced Conversions. Since June 2026 web and leads share [one switch](https://support.google.com/google-ads/answer/16884284)
 - [ ] Implement via Google Tag Manager or the global site tag
 - [ ] Ensure you are collecting email at the conversion point (checkout confirmation page)
 - [ ] Verify in the Diagnostics tab that match rates are healthy (>60%)
@@ -308,7 +307,7 @@ Campaign groups let you set a shared performance target (CPA, ROAS) across multi
 **When to use:**
 - When you have multiple campaigns that contribute to the same business goal (e.g., Search + Shopping both driving purchases)
 - For aggregate budget management across campaigns
-- For reporting to clients — shows total performance across campaign types
+- For reporting to clients: shows total performance across campaign types
 
 **How to set up:** Tools → Budgets and Bidding → Campaign Groups
 
@@ -323,7 +322,7 @@ Shared budgets pool a single daily budget across multiple campaigns. Google allo
 **When to avoid:**
 - When campaigns have different objectives (don't share budget between a brand campaign and a prospecting campaign)
 - When you need precise budget control per campaign type
-- PMax campaigns — do not combine PMax with other campaign types in a shared budget
+- With PMax. Do not combine it with other campaign types in a shared budget
 
 ---
 
@@ -336,8 +335,8 @@ Google Ads Editor is a free desktop application for making bulk changes offline,
 - **Launching new campaigns** with many ad groups, keywords, and ads
 - **Bulk bid adjustments** across hundreds of keywords
 - **Copying campaign structures** between accounts (useful for similar clients)
-- **Reviewing account structure** — Editor gives a clearer visual hierarchy than the web interface
-- **Making changes during off-hours** — build changes offline, upload when ready
+- **Reviewing account structure:** Editor gives a clearer visual hierarchy than the web interface
+- **Making changes during off-hours:** build changes offline, upload when ready
 
 ### Bulk Actions in the Web Interface
 
@@ -357,9 +356,10 @@ For smaller-scale bulk operations without Editor:
 - [ ] Check for billing or account issues
 
 ### Weekly (1-2 hours)
-- [ ] Review search term report — add negative keywords
-- [ ] Check PMax channel breakdown — flag excessive Display/YouTube spend
-- [ ] Review placement reports (YouTube/Display) — add exclusions
+- [ ] Review search term report: add negative keywords
+- [ ] Check PMax channel breakdown. Flag Display and Search partner spend
+- [ ] Run the opt-out checklist on any new campaign (`best-practices.md`)
+- [ ] Review placement reports (YouTube/Display): add exclusions
 - [ ] Check frequency and CPM trends
 - [ ] Review creative/asset performance ratings
 - [ ] Pull 7-day vs. prior 7-day metrics for all core KPIs
@@ -370,14 +370,15 @@ For smaller-scale bulk operations without Editor:
 - [ ] Review and refresh seasonality adjustment calendar
 - [ ] Audit conversion tracking accuracy (compare platform data vs. backend)
 - [ ] Review Quality Score trends (from script-generated tracker)
-- [ ] Evaluate campaign structure — consolidate or expand as needed
+- [ ] Evaluate campaign structure: consolidate or expand as needed
 - [ ] Update shared negative keyword lists
 - [ ] Check Enhanced Conversion match rates and Data Manager connections
 
 ### Quarterly (Half-day)
-- [ ] Full account audit — structure, settings, tracking, attribution
-- [ ] Incrementality assessment — compare platform-reported vs. backend data
+- [ ] Full account audit: structure, settings, tracking, attribution
+- [ ] Attribution check: compare platform-reported conversions with backend orders
+- [ ] Incrementality: review the last holdout, or plan the next one (`/sops/09-incrementality-bridge.md`)
 - [ ] Budget allocation review based on contribution margin by campaign
 - [ ] Creative library refresh and production planning
-- [ ] Exclusion list overhaul — review all placements, channels, apps
+- [ ] Exclusion list overhaul: review all placements, channels, apps
 - [ ] Seasonality adjustment planning for next quarter

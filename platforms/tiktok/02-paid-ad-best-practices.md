@@ -1,4 +1,4 @@
-# TikTok — Paid Ads Best Practices
+# TikTok: Paid Ads Best Practices
 
 ## Campaign Types, Creative Strategy, and Operational Playbook
 
@@ -6,25 +6,44 @@ This document covers TikTok's paid advertising ecosystem for brands driving traf
 
 **Read `01-algorithm-overview.md` first** to understand the algorithm these practices are built on.
 
-**Last reviewed: March 2026.**
+**Last reviewed: December 2026.**
+
+---
+
+## The Order We Turn TikTok On
+
+Do not start a new account with one broad campaign and hope. Build the signal in steps.
+
+| Step | Campaign | Why it comes here | Move on when |
+|---|---|---|---|
+| **1. Season the pixel** | Small retargeting campaign: site visitors, video viewers, customer list | These people already know you, so purchases arrive quickly and the pixel sees real buyers | The pixel records purchases correctly and steadily |
+| **2. Focused prospecting** | Prospecting aimed at people who engage with a specific hashtag or two that your buyer cares about | Gives the system a clear starting group | CPA is stable, or you run out of reach |
+| **3. Search Ads** | Keywords your buyer types into TikTok | People are asking for an answer. High intent, and it shows you their words | Your main terms are covered |
+| **4. Broad** | Broad targeting or Smart+, with lots of different creative | Now there is signal, and creative does the targeting | Keep feeding it |
+
+This order is our practice, not TikTok's guidance. TikTok generally recommends going broad from the start. If you already have a well-fed pixel, skip to step 3.
+
+**Do not judge the channel on step 1.** Retargeting will show the best ROAS you ever see on TikTok, because those people were already close to buying. Its job is to teach the pixel. Keep it small once step 2 is running.
+
+**Selling through TikTok Shop?** GMV Max replaces most of this. See `03-tiktok-shop.md`.
 
 ---
 
 ## Campaign Types
 
-### Smart+ Campaigns (Recommended Default)
+### Smart+ Campaigns (Once the Pixel Has Data)
 
-Smart+ is TikTok's AI-powered campaign type that automates targeting, bidding, and creative testing. Announced in October 2025, Smart+ is TikTok's equivalent of Meta's Advantage+ Shopping Campaigns.
+Smart+ is TikTok's AI-powered campaign type that automates targeting, bidding, and creative testing. It is TikTok's equivalent of Meta's Advantage+ features.
 
 **How it works:** You provide creative assets, a conversion objective, and a budget. TikTok handles audience selection, bid optimization, and creative rotation automatically.
 
 **When to use Smart+:**
-- Default choice for most campaigns
+- Step 4 in the order above, or your starting point if the pixel already records steady purchases
 - Best when you have proven creative and sufficient conversion history
-- Brands spending under $10K/month should start here
+- A good fit for small teams, because there is less to manage by hand
 
 **Key details:**
-- No manual targeting — the algorithm decides
+- Targeting, budget and placement can [each be automated or manual](https://ads.tiktok.com/resources/help/article/about-updates-to-smart-plus)
 - Integrates with Symphony Creative Studio for automated creative variations
 - Requires TikTok pixel with conversion events properly configured
 
@@ -50,8 +69,8 @@ Campaign (Sales Objective)
 │   ├── Ad 1-3: Product-specific, offer-driven creative
 │   └── Budget: 15-20% of campaign budget
 │
-└── Budget: Minimum $50/day per ad group
-    (Algorithm needs ~50 conversions in 7 days to exit learning phase)
+└── Daily budget per ad group = target CPA x 50 / 7
+    (At a $30 CPA, about $214. $50 is a floor, not a plan. See the learning phase note below)
 ```
 
 ### Spark Ads
@@ -70,13 +89,13 @@ Spark Ads let you run existing organic TikTok posts (yours or a creator's) as pa
 3. You enter the authorization code in TikTok Ads Manager
 4. Run the post as a Spark Ad with your targeting, budget, and objective
 
-**Best practice:** For every campaign, test at least one Spark Ad from a creator alongside your brand-created content. Spark Ads consistently outperform non-Spark ads in CTR and CVR.
+**Best practice:** For every campaign, test at least one Spark Ad from a creator alongside your brand-created content. In our accounts they usually earn better CTR and CVR.
 
 ### Search Ads Campaign (New in 2025)
 
-TikTok Search Ads let you target keyword searches within TikTok — similar to Google Search Ads but with video creative.
+TikTok Search Ads let you target keyword searches within TikTok. They are similar to Google Search Ads, but with video creative.
 
-**Why this matters:** 40% of Gen Z prefer searching on TikTok over Google for product research. Search Ads capture this high-intent traffic.
+**Why this matters:** [About half of US consumers](https://www.adobe.com/express/learn/blog/using-tiktok-as-a-search-engine) say they have used TikTok to search. Search Ads reach them while they are looking. More polished, informative video can work here, because the viewer wants an answer.
 
 **How it works:**
 - Add keywords (exact, phrase, or broad match)
@@ -88,7 +107,9 @@ TikTok Search Ads let you target keyword searches within TikTok — similar to G
 - Brand defense (your brand name)
 - Category terms where you want to capture active researchers
 
-**Budget:** Start at $20-$40/day. Allow 5-7 days and 25-50 conversions before evaluating. Use TikTok's keyword suggestion tool and add negative keywords to filter irrelevant queries.
+**Budget:** TikTok suggests [about 20x your target CPA per day](https://ads.tiktok.com/resources/help/article/search-ads-optimization?lang=en), with 3-7 days of learning. If that is out of reach, start with a short list of your highest-intent terms and expect slower learning.
+
+**Keywords:** Start with 20 or more. Begin broad, then move winners to phrase or exact. Negatives do not cover plurals, misspellings or synonyms, so add those yourself.
 
 ### Video View Campaigns (Awareness/Consideration)
 
@@ -100,19 +121,19 @@ Optimized for video views rather than conversions. Use for upper-funnel brand bu
 - Testing creative concepts cheaply before scaling in conversion campaigns
 - Seeding product awareness for a new launch
 
-**CPM on view campaigns is extremely low** — often under $1. This makes it the cheapest way to build a video viewer audience pool that you can later retarget with conversion campaigns.
+**CPM on view campaigns is extremely low:** often under $1. This makes it the cheapest way to build a video viewer audience pool that you can later retarget with conversion campaigns.
 
 ### Premium / Reservation Ad Formats
 
 These are not auction-based. They are purchased directly through TikTok's sales team on a reservation basis (fixed CPM or flat fee). They are designed for maximum-impact awareness moments.
 
 **TopView:**
-The most premium placement on TikTok. A full-screen video ad that plays immediately when a user opens the app. 100% share of voice — your ad is the first thing every user sees.
+The most premium placement on TikTok. A full-screen video ad that plays immediately when a user opens the app. 100% share of voice: your ad is the first thing every user sees.
 
 - **Format:** Full-screen video, up to 60 seconds, sound-on by default
 - **Placement:** First thing users see when they open TikTok
 - **Buying model:** Reservation (contact TikTok sales team directly). Not available through self-serve Ads Manager.
-- **Cost:** Premium pricing — typically $50,000-$150,000+ per day depending on market and timing. Priced per day for guaranteed reach.
+- **Cost:** Premium pricing, typically $50,000-$150,000+ per day depending on market and timing. Priced per day for guaranteed reach.
 - **Best for:** Major product launches, movie releases, tentpole brand moments, Black Friday/holiday campaigns where maximum awareness in a single day matters
 - **Creative guidance:** You have guaranteed attention for the first 3-5 seconds. Use this to deliver a complete brand message, not just a hook. High production value is acceptable here (unlike in-feed ads) because the placement itself signals premium.
 - **Reach:** A single TopView day can reach 50-80 million+ users in the US depending on the day.
@@ -123,7 +144,7 @@ A sponsored hashtag that encourages user-generated content around a branded them
 - **Format:** Challenge page with brand video, hashtag, and user participation
 - **Buying model:** Reservation (typically $150,000+ for a 6-day challenge)
 - **Best for:** Building brand awareness through user participation. Entertainment, CPG, fashion.
-- **Note:** Extremely expensive. The ROI is in earned media — user-created videos using your hashtag generate organic reach far beyond the paid placement.
+- **Note:** Extremely expensive. The ROI is in earned media: user-created videos using your hashtag generate organic reach far beyond the paid placement.
 
 **Branded Effect:**
 Custom AR filters or effects that users can apply to their own videos, branded with your product.
@@ -148,18 +169,16 @@ For most ecommerce brands, **auction-based campaigns (Smart+, Conversion, Search
 
 ### The Bottom Line: Broad Works, But Signals Help
 
-TikTok's official best practices (updated September 2025) are clear:
+TikTok's guidance favors broad audiences, and reports lower CPA and higher conversion rates when targeting covers most of a country's potential users. That is TikTok's own data.
 
-> Campaigns reaching over 80% of potential users in a target country achieve 15% lower CPA and 20% higher conversion rates on average compared to narrower audiences.
-
-**This means broad targeting is the default recommendation on TikTok — similar to Meta, and the opposite of YouTube where targeting is critical.**
+**This means broad targeting is the default recommendation on TikTok, similar to Meta. YouTube still benefits from tighter targeting.**
 
 However, "broad" does not mean "zero inputs." Here is how to think about it:
 
 **What broad targeting means on TikTok:**
 - Do NOT stack multiple narrow interest categories (e.g., "skincare" + "women 25-34" + "iPhone users" + "high income")
 - DO keep targeting open to 80%+ of your target country's TikTok users
-- The algorithm's behavioral prediction finds the right people based on creative engagement signals — over-constraining targeting starves it of data
+- The algorithm's behavioral prediction finds the right people based on creative engagement signals: over-constraining targeting starves it of data
 
 **What audience signals still help:**
 - **Custom Audiences** (customer email list, site visitors, video viewers) give the algorithm a starting point for who to prioritize
@@ -171,17 +190,17 @@ However, "broad" does not mean "zero inputs." Here is how to think about it:
 | Funnel Stage | Targeting Approach | Why |
 |---|---|---|
 | **Prospecting** | Broad (minimal restrictions) + Creative as the targeting lever | Let the algorithm find buyers. Different creative attracts different audiences. |
-| **Retargeting** | Custom Audiences (site visitors, cart abandoners, video viewers) | These are known users — targeted retargeting makes sense. |
-| **Search Ads** | Keywords (exact, phrase, broad match) | Intent-based — targeting is the whole point. |
+| **Retargeting** | Custom Audiences (site visitors, cart abandoners, video viewers) | These are known users: targeted retargeting makes sense. |
+| **Search Ads** | Keywords (exact, phrase, broad match) | Intent-based: targeting is the whole point. |
 | **Lookalike expansion** | Lookalike from purchasers, seeded at 1-5% | Gives the algorithm a signal without over-constraining. |
 
 **What NOT to do:**
 - Do not layer 5+ interest categories thinking you are "refining" the audience. You are shrinking the data pool.
 - Do not restrict by device type or carrier unless the product requires it (e.g., iOS-only app)
 - Do not use narrow age ranges unless the product has a genuine age restriction
-- Do not copy your Meta audience structure onto TikTok — TikTok's interest categories are different and less refined than Meta's
+- Do not copy your Meta audience structure onto TikTok: TikTok's interest categories are different and less refined than Meta's
 
-**Why this is different from YouTube:** TikTok's algorithm processes behavioral signals from content engagement across the entire platform (what videos you watch, like, share, save). This is similar to Meta's social graph — rich behavioral data that enables broad targeting. YouTube's signals are weaker for this purpose (primarily search and watch history), which is why YouTube still benefits from tighter audience definition.
+**Why this is different from YouTube:** TikTok's algorithm processes behavioral signals from content engagement across the entire platform (what videos you watch, like, share, save). This is similar to Meta's social graph: rich behavioral data that enables broad targeting. YouTube's signals are weaker for this purpose (primarily search and watch history), which is why YouTube still benefits from tighter audience definition.
 
 ---
 
@@ -201,8 +220,8 @@ However, "broad" does not mean "zero inputs." Here is how to think about it:
 
 **Budget rules:**
 - Minimum $50/day per ad group (TikTok's recommendation)
-- The algorithm needs ~50 conversion events in a 7-day window to exit the learning phase
-- Do not change budget by more than 20-50% at a time
+- **Learning phase:** TikTok's pages disagree. The [current one](https://ads.tiktok.com/help/article/learning-phase?lang=en) says about 25 results or 7 days. An [older FAQ](https://ads.tiktok.com/resources/help/article/learning-phase-faq) says 50. Plan for 50
+- Raise budgets 10-19% a week, as in `/sops/12-weekly-optimization-cadence.md`
 - Allow 5-7 days after any change before evaluating
 
 ---
@@ -211,7 +230,7 @@ However, "broad" does not mean "zero inputs." Here is how to think about it:
 
 ### The Golden Rule: Make TikToks, Not Ads
 
-TikTok's own guidance is explicit: the ads that perform best are indistinguishable from organic content. Polished, corporate-looking video ads get scrolled past. Raw, authentic, creator-style content gets watched, shared, and converts.
+TikTok's own guidance is to make ads that feel native to the feed. Polished, corporate-looking video ads get scrolled past. Raw, authentic, creator-style content gets watched, shared, and converts.
 
 ### What Works on TikTok
 
@@ -230,7 +249,7 @@ TikTok's own guidance is explicit: the ads that perform best are indistinguishab
 
 ```
 SECONDS 1-3: THE HOOK (Survival)
-│  71% of viewers decide to stay or leave in the first 3 seconds
+│  This is where you lose most viewers
 │  Must create curiosity, surprise, or relevance immediately
 │  Techniques: Bold statement, question, visual surprise, text overlay
 │
@@ -255,11 +274,11 @@ SECONDS 15-30: THE CTA (Action)
 | Hook Type | Example | Why It Works |
 |---|---|---|
 | **Bold claim** | "This $12 product replaced my $80 serum" | Price contrast creates curiosity |
-| **Question** | "Why is nobody talking about this?" | Curiosity gap — viewer needs to watch to find out |
+| **Question** | "Why is nobody talking about this?" | Curiosity gap: viewer needs to watch to find out |
 | **Pattern interrupt** | [Unusual visual or sound in first frame] | Breaks the scroll pattern |
 | **Social proof** | "POV: you finally try the thing TikTok won't shut up about" | Leverages FOMO and platform culture |
-| **Negative hook** | "Stop buying [competitor category] — here's why" | Controversy drives engagement |
-| **Direct address** | "If you have [problem], watch this" | Self-selection — the right audience self-identifies |
+| **Negative hook** | "Stop buying [competitor category]: here's why" | Controversy drives engagement |
+| **Direct address** | "If you have [problem], watch this" | Self-selection: the right audience self-identifies |
 | **Trending sound** | [Popular audio clip] + product integration | Algorithm boosts content using trending sounds |
 
 ### Creative Production Tips
@@ -274,11 +293,11 @@ SECONDS 15-30: THE CTA (Action)
 ### Creative Testing Process
 
 1. Launch 5-8 creative variations per ad group
-2. Let each run for 3-5 days with at least 1,000 impressions
-3. Kill creatives with completion rate below 15% and CTR below 0.5% after sufficient data
+2. Let each run for 3-5 days. Wait for 1,000+ impressions before judging completion rate, and 50+ clicks or about 10,000 impressions before judging CTR
+3. Stop creatives that miss on both: CTR below 0.5%, and completion below 15% for 15-second ads or below 8% for 30-second ads
 4. Scale winners by increasing their ad group budget
 5. Introduce 3-5 new creatives every 1-2 weeks
-6. Never stop testing — TikTok creative fatigues in 7-14 days for high-spend accounts
+6. Never stop testing: TikTok creative fatigues in 7-14 days for high-spend accounts
 
 ---
 
@@ -292,7 +311,7 @@ The TikTok pixel tracks user actions on your website and feeds conversion data b
 - ViewContent (product page view)
 - AddToCart
 - InitiateCheckout
-- CompletePayment (Purchase) — **must include value parameter**
+- CompletePayment (Purchase): **must include value parameter**
 
 **Advanced Match:** Enable Advanced Match to pass hashed email and phone data for better user matching (similar to Meta's Advanced Matching / CAPI).
 
@@ -300,13 +319,13 @@ The TikTok pixel tracks user actions on your website and feeds conversion data b
 
 ### Attribution Settings
 
-TikTok defaults to **7-day click, 1-day view (7dc/1dv)** — the same as Meta.
+Web campaigns usually default to **7-day click, 1-day view (7dc/1dv)**. You can choose [click windows of 1, 7, 14 or 28 days, and view windows of off, 1 or 7 days](https://ads.tiktok.com/resources/help/article/about-attribution-windows-at-the-ad-group-level). Check what your ad group is set to.
 
 **Same skepticism applies.** View-through attribution on TikTok can be even more inflated than Meta because TikTok's fast-scrolling feed generates enormous impression volumes. A user who scrolled past your ad in 0.5 seconds and bought the product 20 hours later through a Google search gets attributed to TikTok under 1dv.
 
 **Recommendation:** Always pull 1dc-only data alongside 7dc/1dv to understand the gap. If more than 50% of attributed conversions are view-through, the campaign's reported ROAS is likely overstated.
 
-TikTok is a self-attributing network (SAN) — third-party attribution tools (Triple Whale, Northbeam, etc.) may show different numbers than TikTok's dashboard. Cross-reference always.
+TikTok is a self-attributing network (SAN): third-party attribution tools (Stella, Triple Whale, Northbeam, etc.) may show different numbers than TikTok's dashboard. Cross-reference always, and add TikTok to your post-purchase survey.
 
 ---
 
@@ -314,20 +333,20 @@ TikTok is a self-attributing network (SAN) — third-party attribution tools (Tr
 
 ### The Scaling Playbook
 
-1. **Start with 3-5 ad groups** at $50-$100/day each, each with 5-8 creative variations
+1. **Start with only as many ad groups as you can fund,** at target CPA x 50 / 7 per day each. At a $30 CPA that is about $214 a day. Put 5-8 creative variations in each. If you cannot fund one, run one anyway and expect slower, noisier results
 2. **Let the learning phase complete** (7 days or 50 conversions)
 3. **Identify winning creative** (highest completion rate + lowest CPA)
-4. **Scale budget 20-30% every 5-7 days** on winning ad groups
-5. **Continuously add new creative** — scale creative volume before scaling budget
+4. **Scale budget 10-19% a week** on winning ad groups, after the business check in SOP 12
+5. **Continuously add new creative:** scale creative volume before scaling budget
 6. **Launch new ad groups** with new creative angles rather than overloading one ad group
 
 ### Common Scaling Mistakes
 
 | Mistake | Why It Hurts | Fix |
 |---|---|---|
-| Scaling budget 100%+ overnight | Resets learning phase, spikes CPA | Increase 20-30% every 5-7 days |
+| Scaling budget 100%+ overnight | Can restart learning and spike CPA | Increase 10-19% a week |
 | Not refreshing creative | Fatigue kills performance within 2 weeks | New creative every 1-2 weeks |
-| Too many ad groups with tiny budgets | Each ad group starved of data | Consolidate — fewer ad groups, more budget each |
+| Too many ad groups with tiny budgets | Each ad group starved of data | Consolidate: fewer ad groups, more budget each |
 | Changing targeting + budget + creative simultaneously | Cannot isolate what caused performance change | Change one variable at a time |
 | Judging performance after 2 days | Not enough data for reliable signal | Wait 5-7 days minimum |
 
@@ -337,12 +356,12 @@ TikTok is a self-attributing network (SAN) — third-party attribution tools (Tr
 
 | Dimension | Meta | TikTok |
 |---|---|---|
-| **CPM** | $9-$15 average | $2.60-$6.60 average — significantly cheaper |
-| **Creative lifespan** | 2-4 weeks | 1-2 weeks — fatigues faster |
+| **CPM** | $9-$15 average | $2.60-$6.60 average, significantly cheaper |
+| **Creative lifespan** | 2-4 weeks | 1-2 weeks: fatigues faster |
 | **Creative style** | Polished UGC, product photos, carousels | Raw, native, creator-style video only |
 | **Targeting** | Broad works, Advantage+ handles it | Broad works, but audience signals help more than on Meta |
-| **Learning phase** | ~50 events in 7 days | ~50 events in 7 days (same) |
-| **Attribution** | 7dc/1dv default | 7dc/1dv default (same) |
+| **Learning phase** | ~50 events in 7 days | About 25 (current page) to 50 (older FAQ) in 7 days |
+| **Attribution** | 7dc/1dv plus 1-day engage-through | Usually 7dc/1dv |
 | **Audience overlap** | High with TikTok (same people use both) | High with Meta |
 | **Best for** | Broad ecommerce, all product types | Visual products, younger demographics, trend-driven products |
 | **Creative production cost** | Moderate (can use statics, carousels) | Higher volume needed (video only, fast fatigue) |
@@ -379,7 +398,7 @@ TikTok Video Viewers (custom audience)
 |---|---|
 | Impressions | Reach and frequency |
 | Video Views (2s, 6s, full) | Creative engagement at each stage |
-| Completion Rate | Creative health — the most important signal |
+| Completion Rate | Creative health: the most important signal |
 | CTR | Click-through intent |
 | CPC | Cost of traffic |
 | Conversions | Volume |
@@ -390,6 +409,6 @@ TikTok Video Viewers (custom audience)
 ### Review Cadence
 
 - **Daily:** Spend pacing, anomaly check
-- **Every 3 days:** Creative performance — kill low performers, note trends
+- **Every 3 days:** Check creative performance, stop clear losers, note trends
 - **Weekly:** Full performance review (7d vs prior 7d), creative refresh planning
 - **Biweekly:** 30-day trend analysis, audience performance review, scaling decisions

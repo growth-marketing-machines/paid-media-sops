@@ -1,4 +1,4 @@
-# 12 — Weekly Optimization Cadence and Budget Management
+# 12: Weekly Optimization Cadence and Budget Management
 
 ## The 7-Day Rhythm: Why We Optimize Weekly, Not Daily
 
@@ -12,7 +12,7 @@ Three platform realities drive this cadence:
 
 **1. Attribution windows are 7 days.** Meta's default attribution is 7-day click. A conversion that happens on day 6 after a click will not appear in your data until day 6. If you make a decision on day 2 based on what you see, you are missing 5 days of conversion data that has not yet materialized. You are making decisions on incomplete information.
 
-**2. The learning phase needs 7 days.** Meta (and TikTok) need approximately 50 conversion events in a 7-day window to exit the learning phase. Every significant change (budget, audience, creative) resets or disrupts learning. Making changes every 2-3 days means the algorithm never stabilizes — it is perpetually learning and never optimizing.
+**2. The learning phase needs 7 days.** Meta (and TikTok) need approximately 50 conversion events in a 7-day window to exit the learning phase. Significant edits (targeting, creative, a new ad, or a large budget change) can restart it. Making changes every 2-3 days means the algorithm never stabilizes. It is perpetually learning and never optimizing.
 
 **3. Emotions are the enemy of optimization.** When a business owner manages their own account, they check it daily, see a bad day, panic, and make changes. Then the next day looks worse (because the change reset learning), so they change again. This spiral is the single most common way accounts get destroyed. The 7-day cadence removes emotion from the process. You evaluate a full week of data, make a deliberate decision, and then leave it alone for another week.
 
@@ -20,43 +20,96 @@ Three platform realities drive this cadence:
 
 ---
 
+## Start With the Business, Not the Ad Account
+
+Before you open Ads Manager, look at the numbers no ad platform can grade for itself. In-platform CPA and ROAS are early indicators. They tell you where to look. They are not a reason, on their own, to scale or kill anything.
+
+| Source-of-truth metric | Formula | What it tells you |
+|---|---|---|
+| **Total revenue and gross profit** | From your store or accounting system | Did the business grow? |
+| **MER** (Marketing Efficiency Ratio) | Total revenue / total ad spend | Overall efficiency, including repeat customers |
+| **aMER** (acquisition MER) | New-customer revenue / total ad spend | Are ads bringing in *new* customers? |
+| **Contribution margin** | Revenue - COGS - variable costs - ad spend | Did we make money? See `10-contribution-margin.md` |
+| **LTGP:CAC** | Lifetime gross profit per customer / cost to acquire a customer | Is a new customer worth what we pay? |
+| **Marginal return** | Change in revenue (or margin) / change in spend | What did the *last* dollar do? |
+
+**Use gross profit, not revenue, in the lifetime number.** A 3:1 ratio on revenue can lose money at a 30% margin.
+
+### Read Spend Against the Business
+
+Every week, plot each channel's spend next to total new-customer revenue. Ask: when we spent more here, did the business move?
+
+**Expect MER to fall as you scale.** Each added dollar usually works a little less hard than the one before it, so a falling MER is not proof that a channel is failing. A rising MER is not proof that it works, either: cutting spend often raises MER while the business shrinks. The better question is whether the *extra* spend paid for itself.
+
+| | Before | After | Change |
+|---|---|---|---|
+| Meta spend | $50,000 | $60,000 | +$10,000 |
+| Total revenue | $250,000 | $280,000 | +$30,000 |
+| MER (Meta is the only channel here) | 5.0x | 4.67x | Down |
+| Marginal return | | | $30,000 / $10,000 = **3.0x** |
+
+MER fell and the decision was still right, provided 3.0x beats your breakeven. At a 50% margin, breakeven is 2.0x.
+
+**This is correlation, not proof.** Sales, seasonality, email and stock levels move revenue too. Treat the pattern as a reason to test, then confirm it with a holdout (`09-incrementality-bridge.md`).
+
+### The High-ROAS Trap
+
+A 9x retargeting campaign sits beside a 1.8x prospecting campaign. The dashboard says move the money. Before you do, ask three questions:
+
+1. **How is each one tracked?** Compare click-only results and new-customer share, not the headline ROAS.
+2. **Who does each one reach?** People who already visited your site, or people who had never heard of you?
+3. **What happens to the business when spend changes?** If retargeting spend doubles and new-customer revenue stays flat, the 9x was credit, not growth.
+
+---
+
 ## The Budget Change Framework
 
-When it is time to make a weekly optimization (once per week, same day each week), use this framework to determine budget changes:
+Once a week, on the same day, use this framework.
 
-### The Rules
+### Step 1: Pass the Business Gate
 
-| Performance vs. Target | Action | Why |
+| Business check (trailing 7 and 28 days) | What it allows |
+|---|---|
+| Contribution margin and aMER on or above plan | Increases are allowed. Go to Step 2. |
+| Mixed or unclear | Hold total budget. You may still move money between ads. |
+| Below plan | No increases, whatever in-platform ROAS says. Diagnose first. |
+
+### Step 2: Set the Size of the Change
+
+"Target" here means the CPA or ROAS target **for that campaign's journey stage**, graded on the attribution setting in `08-attribution-windows.md`. A platform CPA target is usually not the same number as your true CAC, because platforms miss some sales and claim others. Set it from the ratio you have actually observed between the two.
+
+| Performance vs. target (7-day) | Action | Why |
 |---|---|---|
-| **Within +/-10% of target CPA/ROAS** | Increase spend by 10% | Performance is on target. Reward it with modest growth. A 10% increase will not shock the system. |
-| **Below target by 0-10%** (CPA slightly above target, or ROAS slightly below) | Keep spend the same | Performance is close but not quite there. Do not punish it — give it another week to settle. Small fluctuations are normal. |
-| **Above target by 11%+** (CPA well below target, or ROAS well above) | Increase spend by 19% | Performance is strong. Scale more aggressively — but still under the 20% threshold that risks resetting the learning phase. 19% is deliberate: it is the maximum change you can make without significant learning disruption. |
-| **Below target by 11-20%** (CPA moderately above target) | Keep spend the same | Performance is soft but not alarming. Do not cut yet — investigate the cause first (creative fatigue? CPM spike? LP issue?). Use the diagnostic engine (04). Give it one more week while you prepare a fix. |
-| **Below target by 20%+** (CPA significantly above target) | Reduce spend by 10% | Performance has genuinely degraded. A modest 10% cut signals to the algorithm to tighten up without causing a drastic reset. Simultaneously investigate and address the root cause. |
+| **11% or more better** | Increase 19% | Strong. Scale faster in a step the system can absorb. |
+| **On target, up to 10% better** | Increase 10% | Working. Grow it steadily. |
+| **Up to 10% worse** | Hold | Normal week-to-week noise. Do not reward it or punish it. |
+| **11-20% worse** | Hold and investigate | Soft. Find the cause with the diagnostic engine (04) before you touch the budget. |
+| **More than 20% worse** | Reduce 10% and fix the cause | Sustained weakness. Cut gently while you fix the reason. |
+
+**Never cut an upper-funnel campaign (YouTube, CTV, non-brand search, early-stage prospecting) on in-platform CPA alone.** Check surveys, new-customer revenue and any test result first. See `17-ai-assisted-audits.md` for the full checklist.
 
 ### Why These Specific Thresholds
 
-**Why 10% increases, not 20% or 50%:** The platforms' learning algorithms are sensitive to budget changes. Meta's documentation warns that changes greater than 20% can reset the learning phase. Staying at 10-19% keeps you under that threshold while still growing spend meaningfully. Over 4-6 weeks of consistent 10% increases, you are doubling the budget — that is aggressive growth, just done responsibly.
+**Why 10% increases, not 50%:** Small steps let you see what the extra money did before you add more. Six weeks of consistent 10% increases takes the budget to 1.77x. Eight weeks takes it to 2.14x. That is aggressive growth, just done responsibly.
 
-**Why 19% max increase:** This is the maximum change that stays safely under the learning phase reset threshold. At 20%, you risk triggering a reset. At 19%, you are pushing the boundary but staying safe. The 1% difference matters.
+**Why a 19% ceiling:** This is our house rule, not a platform limit. You will often read that a change over 20% "resets the learning phase." Meta's current documentation gives no percentage. It says [the size of the change matters](https://www.facebook.com/business/help/316478108955072), and that a tiny change is unlikely to restart learning while a tenfold one may. We stay under 20% because it keeps weekly results readable, not because 21% trips an alarm.
 
-**Why only 10% decreases:** Cutting budget aggressively (30-50%) is just as disruptive as increasing it aggressively. A 10% cut is enough to signal a pullback without shocking the system. If performance continues to degrade the following week, cut another 10%. Gradual is always better than sudden.
+**Why only 10% decreases:** A sudden 30-50% cut makes the next week's numbers as hard to read as a sudden increase does. A 10% cut is enough to signal a pullback without shocking the system. If performance continues to degrade the following week, cut another 10%. Gradual is always better than sudden.
 
-**Why we keep spend the same in the -10% to -20% range instead of cutting:** Because the cause of the underperformance matters more than the symptom. If CPM spiked because of seasonal competition, cutting budget will not fix the CPM — it will just reduce your volume while the underlying issue persists. Diagnose first, then act. Cutting budget is a response to sustained underperformance after the diagnosis has been addressed, not a first reaction.
+**Why we hold in the 11-20% worse range instead of cutting:** Because the cause of the underperformance matters more than the symptom. If CPM spiked because of seasonal competition, cutting budget will not fix the CPM. It will just reduce your volume while the underlying issue persists. Diagnose first, then act. Cutting budget is a response to sustained underperformance after the diagnosis has been addressed, not a first reaction.
 
 ### Visualization of the Framework
 
 ```
-                    Performance vs. Target (7-day comparison)
-                    
-     ◄── Underperforming ──────────── On Target ──────────── Outperforming ──►
-     
-     -20% or worse     -11% to -20%    -10% to +10%    +11% or better
-          │                  │                │                │
-          ▼                  ▼                ▼                ▼
-     Reduce 10%        Hold steady      Increase 10%    Increase 19%
-     + Diagnose        + Investigate     (steady growth)  (accelerate)
-     the cause         the cause
+                 Performance vs. Target (7-day, after the business gate)
+
+  ◄── Worse ─────────────────── TARGET ─────────────────── Better ──►
+
+  over 20% worse   11-20% worse   0-10% worse │ 0-10% better   11%+ better
+        │               │              │      │       │              │
+        ▼               ▼              ▼      │       ▼              ▼
+    Reduce 10%        Hold           Hold     │  Increase 10%   Increase 19%
+    + fix cause    + investigate   (noise)    │   (steady)      (accelerate)
 ```
 
 ---
@@ -65,7 +118,7 @@ When it is time to make a weekly optimization (once per week, same day each week
 
 ### What Day to Optimize
 
-Pick one day per week and stick to it. We recommend **Monday or Tuesday** — this gives you a full 7-day window (Mon-Sun or Tue-Mon) and aligns with the start of most business reporting cycles.
+Pick one day per week and stick to it. We recommend **Monday or Tuesday**. This gives you a full 7-day window (Mon-Sun or Tue-Mon) and aligns with the start of most business reporting cycles.
 
 **Do not optimize on different days each week.** The point is consistency. The algorithm needs a stable 7-day rhythm.
 
@@ -73,35 +126,41 @@ Pick one day per week and stick to it. We recommend **Monday or Tuesday** — th
 
 Every optimization day, for each client:
 
-**Step 1: Pull 7-day vs. prior 7-day data (5 minutes)**
+**Step 1: Check the business first (5 minutes)**
+- Pull total revenue, new-customer revenue, total ad spend and contribution margin
+- Calculate MER, aMER and the marginal return on any spend change you made
+- Decide whether the business gate is open, on hold or closed
+
+**Step 2: Pull 7-day vs. prior 7-day data (5 minutes)**
 - Pull all five core metrics: Spend, CPM, CTR, CVR, AOV
 - Calculate CPA and ROAS for the current 7-day window
 - Compare to the prior 7-day window and to the target
 
-**Step 2: Diagnose any significant changes (10 minutes)**
+**Step 3: Diagnose any significant changes (10 minutes)**
 - If any core metric moved >15%, use the diagnostic engine (04) to identify the cause
-- Check frequency and CPMr for creative fatigue signals
+- Check frequency, CPMr and cost per 1,000 net new people (`02-metric-definitions.md`)
 - Check the search term report (Google) for query drift
 - Check creative performance for fatigue (declining CTR, rising frequency)
 
-**Step 3: Determine the budget action (2 minutes)**
+**Step 4: Determine the budget action (2 minutes)**
 - Apply the budget change framework above
+- For any large move, ask what would need to be true for it to be wrong, and check (`01-philosophy.md`)
 - Document the decision and the reasoning
 
-**Step 4: Make creative decisions (5 minutes)**
-- Are any creatives fatiguing? (CTR down 15%+ from peak, frequency > 3.0)
+**Step 5: Make creative decisions (5 minutes)**
+- Are any creatives fatiguing? (run the fatigue test in `05-creative-metrics.md`)
 - Are there new creatives ready to launch?
-- Schedule creative refreshes — do not launch new creative AND change budget in the same week if possible. One variable at a time.
+- Schedule creative refreshes. Do not launch new creative AND change budget in the same week if possible. One variable at a time.
 
-**Step 5: Execute changes (5 minutes)**
+**Step 6: Execute changes (5 minutes)**
 - Make the budget change
 - Launch or pause creatives as decided
 - Do NOT touch anything else until next week's optimization
 
-**Step 6: Run /finish-session (2 minutes)**
-- Log everything in the session notes
+**Step 7: Write it down (2 minutes)**
+- Log what changed, why, the numbers behind it and what you expect to happen
 
-**Total time per client: 20-30 minutes per week**
+**Total time per account: about 35 minutes per week**
 
 ---
 
@@ -122,7 +181,7 @@ The 7-day rhythm is the default. These are the situations where faster action is
 
 | Situation | How to Handle |
 |---|---|
-| **BFCM / Major sale event** | Treat as a separate operating mode. Pre-set budgets and bid adjustments before the event. During BFCM, you may optimize daily — this is essentially "day trading." Set seasonality adjustments in Google. Return to weekly cadence after the event. |
+| **BFCM / Major sale event** | Treat as a separate operating mode. Pre-set budgets and bid adjustments before the event. During BFCM, you may optimize daily. This is essentially "day trading." Set seasonality adjustments in Google. Return to weekly cadence after the event. |
 | **Product launch / Movie release / Time-sensitive push** | Pre-scale budgets 7-14 days before the launch to build audience data. During the launch window (3-7 days), you may increase budgets more aggressively (20-30%) if performance supports it. The client's timeline overrides the weekly cadence, but communicate the risk. |
 | **New campaign launch** | Give it a full 7-14 days before evaluating. Do not touch it. The learning phase needs uninterrupted time. |
 | **Client requests an immediate change** | If the client asks for a budget cut or increase outside the weekly cadence, explain the learning phase risk. If they insist, make the change and document that it was client-directed. |
@@ -131,6 +190,7 @@ The 7-day rhythm is the default. These are the situations where faster action is
 
 Black Friday / Cyber Monday is a fundamentally different operating environment. For the 5-7 day window around BFCM:
 
+- **Price the sale from contribution margin first,** and reset your CPA targets to match ("Pricing a Sale" in `10-contribution-margin.md`)
 - Daily optimization is acceptable
 - Budget increases of 50-100%+ may be appropriate
 - Creative refresh cadence compresses to daily
@@ -150,18 +210,18 @@ The client gives you a set monthly budget (e.g., $10,000/month) with no flexibil
 - Calculate the daily target: $10,000 / 30 = $333/day
 - Weekly budget target: $333 × 7 = $2,333/week
 - Apply the budget change framework within the weekly target
-- If performance is strong and you hit the monthly ceiling early, you cannot scale further — communicate this to the client as a missed opportunity
+- If performance is strong and you hit the monthly ceiling early, you cannot scale further: communicate this to the client as a missed opportunity
 
 ### Scenario 2: Performance-Based Budget (Preferred)
 
 The client allows budget to grow as long as incremental contribution margin targets are met. No fixed ceiling.
 
 **How to handle:**
-- Set a CPA or ROAS target tied to contribution margin
+- Set targets for contribution margin, aMER and LTGP:CAC first, then derive a platform CPA or ROAS target from them
 - Apply the budget change framework weekly
 - As long as performance is within target, budget grows 10-19% per week
 - Over 8 weeks of consistent 10% increases: budget doubles
-- This is the ideal client relationship — you are a growth partner, not a vendor spending a fixed allocation
+- This is the ideal client relationship. You are a growth partner, not a vendor spending a fixed allocation
 
 ### Scenario 3: Hybrid
 
@@ -170,7 +230,7 @@ The client has a soft budget range ($8K-$15K/month) with flexibility to exceed i
 **How to handle:**
 - Start at the lower end of the range
 - Scale using the weekly framework
-- When approaching the upper end, proactively show the client the data: "We are at $14K this month. Performance is hitting X ROAS / $Y CPA. Based on the trend, we recommend going to $18K next month. Here is the incremental CM projection."
+- When approaching the upper end, proactively show the client the data: "We are at $14K this month. Contribution margin is $X and the last $2K of spend returned $Y. Based on the trend, we recommend going to $18K next month. Here is the incremental CM projection."
 - Let the data make the case for more budget, not your salesmanship
 
 ---
@@ -189,7 +249,7 @@ The discipline of weekly optimization compounds. Here is what consistent 10% wee
 | Week 12 | $5,706 (~2.85x starting) |
 | Week 16 | $8,354 (~4.2x starting) |
 
-In 16 weeks (4 months) of disciplined 10% weekly increases, you have quadrupled the budget — and done so without ever resetting the learning phase or shocking the algorithm. Every week the algorithm had stable conditions to optimize within, and every week you scaled just enough to grow without breaking what was working.
+In 16 weeks (4 months) of disciplined 10% weekly increases, you have quadrupled the budget in steps small enough to read. That only holds if marginal returns hold too. Most accounts hit a week where the next 10% does not pay. When that happens, stop and add new creative or a new audience before adding budget.
 
 **This is how accounts scale profitably.** Not by doubling budget overnight. By compounding small, disciplined increases that the algorithm can absorb.
 

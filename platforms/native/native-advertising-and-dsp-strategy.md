@@ -4,7 +4,7 @@
 
 Native ads are not a conversion channel. They are an audience building channel that becomes powerful when integrated into a cross-channel surround-sound strategy. This document covers when native makes sense, how to think about it honestly, the platforms available, and the DSP-powered sequencing strategy that turns cheap top-of-funnel impressions into omnipresent brand exposure.
 
-**Last reviewed: March 2026.**
+**Last reviewed: December 2026. The benchmark ranges are older working estimates and were not re-researched, so check them against your own account.**
 
 ---
 
@@ -12,7 +12,7 @@ Native ads are not a conversion channel. They are an audience building channel t
 
 ### What Native Ads Are
 
-Native ads appear as "recommended content" or "sponsored articles" on publisher websites — the "You May Also Like" widgets at the bottom of news articles, listicle-style sponsored content, and in-feed recommendations. They are designed to blend into the editorial environment rather than look like traditional ads.
+Native ads appear as "recommended content" or "sponsored articles" on publisher websites: the "You May Also Like" widgets at the bottom of news articles, listicle-style sponsored content, and in-feed recommendations. They are designed to blend into the editorial environment rather than look like traditional ads.
 
 ### The Reputation Problem
 
@@ -24,13 +24,13 @@ Native advertising has a well-earned reputation for being spammy. The placements
 
 Native ads work for specific situations:
 
-1. **Products that require education.** If your product solves a problem the customer does not yet know they have, native's editorial-style format lets you educate before you sell. A listicle that explains "5 things that spike your blood sugar without you knowing" can warm someone up to a tea product in a way that a Meta ad cannot.
+1. **Products that require education.** If your product solves a problem the customer does not yet know they have, native's editorial-style format lets you educate before you sell. An article like "Why your running shoes wear out on one side" can warm someone up to an insole in a way a Meta ad cannot.
 
 2. **Health, wellness, and supplement products.** These categories naturally align with the editorial/educational content style that native does best. People reading health content are receptive to learning about health products in that context.
 
 3. **Products with a strong story or differentiator.** If the "why" matters more than the "what," native's long-form content capability (landing on an article rather than a product page) gives you space to tell that story.
 
-4. **As an audience-building tool (not a conversion tool).** This is the primary use case we advocate. Native ads are cheap impressions on contextually relevant pages. The goal is not the click — it is the impression pixel that tags those readers for downstream retargeting across other channels.
+4. **As an audience-building tool (not a conversion tool).** This is the primary use case we advocate. Native ads are cheap impressions on contextually relevant pages. The goal is not the click. It is the impression pixel that tags those readers for downstream retargeting across other channels.
 
 ### When Native Ads Do Not Make Sense
 
@@ -50,14 +50,14 @@ Native ads work for specific situations:
 **Publisher network:** NBC News, USA Today, Business Insider, Sky News, Bloomberg, and thousands of mid-tier and long-tail publishers.
 
 **Strengths:**
-- Massive reach and scale — if you need volume, Taboola delivers
+- Massive reach and scale. If you need volume, Taboola delivers
 - AI-driven optimization that is legitimately strong for headline/image testing
 - Broad range of ad formats including video native ads
 - Lower CPCs ($0.30-$0.60 average) make it cost-effective for traffic generation
 - Self-serve platform that is relatively easy to manage
 
 **Weaknesses:**
-- Publisher quality varies widely — your ad may appear on premium news sites or on low-quality content farms
+- Publisher quality varies widely: your ad may appear on premium news sites or on low-quality content farms
 - Higher portion of accidental/low-intent clicks compared to Outbrain
 - Brand safety requires active monitoring and placement exclusion management
 - The "recommended content" environment inherently feels clickbaity
@@ -71,19 +71,19 @@ Native ads work for specific situations:
 
 ### Outbrain
 
-**What it is:** Native advertising platform with a more curated publisher network. Positions itself as the premium alternative to Taboola. Merged with Taboola in a deal announced in 2024 (now operating as Outbrain Direct Response by Teads).
+**What it is:** Native advertising platform with a more curated publisher network. Positions itself as the premium alternative to Taboola. Outbrain [bought Teads in February 2025](https://www.exchangewire.com/blog/2025/02/04/outbrain-completes-the-acquisition-of-teads/), and the combined company now goes by Teads. It is still a competitor to Taboola, not part of it.
 
-**Publisher network:** CNN, The Washington Post, ESPN, The Wall Street Journal, Mashable — generally higher-tier editorial publications.
+**Publisher network:** CNN, The Washington Post, ESPN, The Wall Street Journal, Mashable, generally higher-tier editorial publications.
 
 **Strengths:**
-- More premium publisher placements — better brand safety by default
+- More premium publisher placements: better brand safety by default
 - Slightly higher CTRs (0.3%-0.6%) due to more engaged audiences on premium sites
-- Stronger editorial integration — ads feel more native to the content environment
+- Stronger editorial integration: ads feel more native to the content environment
 - Better for brands that care about placement quality
 
 **Weaknesses:**
 - Higher CPCs ($0.40-$0.80) than Taboola
-- Smaller reach — fewer publishers means less scale
+- Smaller reach: fewer publishers means less scale
 - Approval process is stricter (can be a barrier for some advertisers)
 - Less format flexibility than Taboola
 
@@ -96,21 +96,21 @@ Native ads work for specific situations:
 
 ### StackAdapt (Our Preferred Platform)
 
-**What it is:** A multi-channel demand-side platform (DSP) that includes native ads as one of several ad channels alongside display, video, CTV (connected TV), audio, and in-game advertising. StackAdapt is not just a native ad platform — it is a full programmatic buying platform.
+**What it is:** A multi-channel demand-side platform (DSP) that includes native ads as one of several ad channels alongside display, video, CTV (connected TV), audio, and in-game advertising. StackAdapt is not just a native ad platform. It is a full programmatic buying platform.
 
-**This distinction matters enormously.** Taboola and Outbrain are native-only platforms. StackAdapt lets you run native ads AND then sequence those audiences into CTV, audio, display, and video — all within the same platform, using the same audience data and impression pixels.
+**This distinction matters enormously.** Taboola and Outbrain are native-only platforms. StackAdapt lets you run native ads AND then sequence those audiences into CTV, audio, display, and video, all within the same platform, using the same audience data and impression pixels.
 
 **Publisher network:** Access to premium native inventory through 30+ native ad exchanges, plus display, video, CTV, and audio inventory.
 
 **Strengths:**
-- **Multi-channel sequencing** — the killer feature. Run native → CTV → audio → display as a coordinated sequence using shared audience data and impression pixels. This is not possible on Taboola or Outbrain alone.
-- **Contextual targeting** — target pages by content topic (e.g., "blood sugar management," "A1C levels"), not just audience demographics. Your ads appear alongside content your target customer is already reading.
-- **Impression pixel capabilities** — pixel anyone who saw your native ad (not just clicked), then retarget them across all StackAdapt channels and feed those audiences into Meta/Google.
-- **Advanced programmatic targeting** — first-party data onboarding, lookalike modeling, intent-based segments, IP targeting, and more.
-- Cost-per-engagement (CPE) pricing model — you pay for actual engagement rather than just impressions on some campaign types.
+- **Multi-channel sequencing:** the killer feature. Run native → CTV → audio → display as a coordinated sequence using shared audience data and impression pixels. This is not possible on Taboola or Outbrain alone.
+- **Contextual targeting:** target pages by content topic (e.g., "marathon training," "knee-friendly workouts"), not just audience demographics. Your ads appear alongside content your target customer is already reading.
+- **Impression pixel capabilities:** pixel anyone who saw your native ad (not just clicked), then retarget them across all StackAdapt channels and feed those audiences into Meta/Google.
+- **Advanced programmatic targeting:** first-party data onboarding, lookalike modeling, intent-based segments, IP targeting, and more.
+- Cost-per-engagement (CPE) pricing model. You pay for actual engagement rather than just impressions on some campaign types.
 
 **Weaknesses:**
-- Higher complexity — this is not a beginner platform. Requires programmatic knowledge.
+- Higher complexity. This is not a beginner platform. Requires programmatic knowledge.
 - Higher minimum budgets to feed the algorithm effectively ($3,000-$5,000/month minimum recommended)
 - Native ad quality/placement is comparable to Taboola, not premium like Outbrain
 - Requires more hands-on management than Taboola/Outbrain's automated optimization
@@ -140,13 +140,13 @@ This is where native advertising transforms from a questionable standalone chann
 STAGE 1: CONTEXTUAL NATIVE ADS (Prospecting)
 │  Target: People reading content related to the product's problem
 │  Goal: Impression pixels tag these readers as "problem-aware"
-│  Example: Native ads on articles about blood sugar, A1C management
+│  Example: Native ads on articles about running form and shoe wear
 │  Metric: Impressions, CPM, audience pool size
 │
 ▼
 STAGE 2: CTV ADS (Brand Building)
 │  Target: People who were pixeled from Stage 1
-│  Goal: 15-30 second video ad on their TV — massive brand impact
+│  Goal: 15-30 second video ad on their TV
 │  Example: Brand video plays during streaming content
 │  Metric: Completed views, frequency
 │
@@ -174,7 +174,7 @@ RESULT: "I keep seeing this brand everywhere"
 
 ### Why This Works
 
-1. **Contextual relevance at the top.** Native ads on content about the customer's problem (blood sugar, A1C) mean the first impression happens when the customer is already thinking about the topic. This is not random reach — it is contextually targeted awareness.
+1. **Contextual relevance at the top.** Native ads on content about the customer's problem (worn-out shoes, sore feet) mean the first impression happens when the customer is already thinking about the topic. This is not random reach. It is contextually targeted awareness.
 
 2. **Impression pixels, not clicks.** The goal of Stage 1 is not to generate clicks. It is to fire an impression pixel that adds the reader to your DSP audience pool. This means even people who never click the native ad are captured for downstream targeting. You are building an audience of "people who read content about [problem]."
 
@@ -184,7 +184,7 @@ RESULT: "I keep seeing this brand everywhere"
    - Audio: High-frequency reinforcement during daily routines
    - Display: Direct response retargeting with product/offer focus
 
-4. **Cross-channel frequency without fatigue.** Seeing the same display ad 10 times is annoying. Seeing a native article, then a CTV spot, then an audio ad, then a display ad across 4 different environments feels like omnipresence — not repetition. The medium changes even though the brand is consistent.
+4. **Cross-channel frequency without fatigue.** Seeing the same display ad 10 times is annoying. Seeing a native article, then a CTV spot, then an audio ad, then a display ad across 4 different environments feels like omnipresence, not repetition. The medium changes even though the brand is consistent.
 
 5. **Feeds into Meta and Google.** The audiences built through this sequence can be exported (via pixel data or audience sharing) into Meta Custom Audiences and Google Customer Match or remarketing lists. When someone who went through your native→CTV→audio sequence sees your Meta ad, they are far more likely to convert because they have been pre-educated and pre-exposed.
 
@@ -192,8 +192,8 @@ RESULT: "I keep seeing this brand everywhere"
 
 **Stage 1 Setup: Contextual Native Ads**
 - Campaign type: Native
-- Targeting: Contextual — select content categories and keywords related to the product's problem space
-- Landing page: Educational content (listicle, blog post, or advertorial) — NOT a product page
+- Targeting: Contextual. Select content categories and keywords related to the product's problem space
+- Landing page: Educational content (listicle, blog post, or advertorial), NOT a product page
 - Place an impression pixel on the native ads
 - Budget: 40-50% of DSP budget
 - KPI: Cost per 1,000 impressions, audience pool growth rate
@@ -201,14 +201,14 @@ RESULT: "I keep seeing this brand everywhere"
 **Stage 2 Setup: CTV Retargeting**
 - Campaign type: CTV (Connected TV)
 - Targeting: Retarget audience from Stage 1 impression pixel
-- Creative: 15-30 second brand video — product demonstration, testimonial, or problem/solution
+- Creative: 15-30 second brand video (product demonstration, testimonial, or problem/solution)
 - Budget: 25-30% of DSP budget
 - KPI: Completed view rate, reach within Stage 1 audience
 
 **Stage 3 Setup: Audio Retargeting**
 - Campaign type: Audio (Spotify, podcast inventory, streaming radio)
 - Targeting: Retarget audience from Stage 2 (people who saw the CTV ad)
-- Creative: 15-second audio spot — brand mention, benefit, call to action
+- Creative: 15-second audio spot (brand mention, benefit, call to action)
 - Budget: 10-15% of DSP budget
 - KPI: Listen-through rate, frequency
 
@@ -244,21 +244,23 @@ Native ads live or die by the headline. The image matters, but the headline dete
 
 | Formula | Example |
 |---|---|
-| "Doctors [emotion verb] this [category] trick" | "Doctors can't believe this one thing lowers A1C this much" |
-| "Put [action] and see what happens to [problem]" | "Put this in your water and see what it does for your blood sugar" |
-| "[Number] things that [negative action] your [concern]" | "5 things that spike your blood sugar without you knowing" |
-| "The [adjective] reason your [problem] isn't improving" | "The surprising reason your A1C isn't going down" |
-| "Why [common approach] doesn't work for [problem]" | "Why diet alone doesn't work for blood sugar management" |
+| "[Number] [everyday things] that [surprising effect]" | "5 breakfast foods with more sugar than a donut" |
+| "What [real group] check before buying [product]" | "What baristas check before buying a grinder" |
+| "Why your [problem] keeps coming back" | "Why your kitchen drain keeps smelling" |
+| "[Product A] or [product B]: how to choose" | "Down or synthetic: how to choose a winter jacket" |
+| "I tried [thing] for [period]. Here is what changed." | "I tried a standing desk for 30 days. Here is what changed." |
+
+**Leave the "Doctors can't believe" formula alone.** It is the reason native has a bad name, and in health it is a legal risk. Do not say or imply that a food, supplement or device treats, lowers or prevents a condition unless you have the evidence and the regulatory standing to say it. A curiosity headline does not lower that bar, and neither does an article-style page. Label paid articles as advertising.
 
 **Rules:**
-- Headlines should create a curiosity gap — make the reader need to click to resolve the unanswered question
-- Avoid outright false claims — the landing page must deliver on the headline's promise
+- Headlines should create a curiosity gap: make the reader need to click to resolve the unanswered question
+- Avoid outright false claims: the landing page must deliver on the headline's promise
 - Test 5-10 headline variations per campaign. The difference between a 0.2% CTR and a 0.6% CTR headline is 3x the traffic at the same cost.
-- Images should show real people, real products, or real results — avoid stock photography
+- Images should show real people, real products, or real results: avoid stock photography
 
 ### The Landing Page Is Not a Product Page
 
-When someone clicks a native ad, they expect editorial content — not a hard sell. Sending native traffic to a product page produces terrible bounce rates and near-zero conversion.
+When someone clicks a native ad, they expect editorial content, not a hard sell. Sending native traffic to a product page produces terrible bounce rates and near-zero conversion.
 
 **Landing page structure for native ads:**
 
@@ -291,11 +293,11 @@ Do not evaluate native ads (or the overall DSP strategy) on direct CPA or ROAS. 
 | Cross-channel reach | All stages | How many unique people were exposed across the full sequence? |
 | Branded search lift | Overall | Did branded search volume increase after launching the DSP campaign? |
 | Meta/Google retargeting CVR | Downstream | Did CVR on retargeting campaigns improve after the DSP audience was fed in? |
-| Holdout test (geo) | Overall | The gold standard — suppress DSP in control markets, measure revenue difference |
+| Holdout test (geo) | Overall | The gold standard: suppress DSP in control markets, measure revenue difference |
 
 ### The Client Conversation
 
-> "We use native and programmatic ads to build audiences of people who are already engaging with content about [the problem your product solves]. These people are then exposed to your brand across CTV, audio, and display — so when they see your Meta or Google ad, they already know who you are. The return does not show up in the native ads dashboard. It shows up in your Meta and Google conversion rates, your branded search volume, and your overall revenue growth. We validate the impact through holdout tests."
+> "We use native and programmatic ads to build audiences of people who are already engaging with content about [the problem your product solves]. These people are then exposed to your brand across CTV, audio, and display, so when they see your Meta or Google ad, they already know who you are. The return does not show up in the native ads dashboard. It shows up in your Meta and Google conversion rates, your branded search volume, and your overall revenue growth. We validate the impact through holdout tests."
 
 ---
 

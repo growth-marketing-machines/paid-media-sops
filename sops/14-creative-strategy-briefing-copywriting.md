@@ -1,4 +1,4 @@
-# 14 — Creative Strategy, Briefing, and Copywriting
+# 14: Creative Strategy, Briefing, and Copywriting
 
 ## From Messaging Strategy to Ad Production
 
@@ -19,24 +19,84 @@ Pain/Desire (what problem does the product solve or what desire does it fulfill?
     ↓
 Persona (who specifically experiences this pain/desire, and in what life context?)
     ↓
-Messaging Angle (the core human truth at this pain × persona intersection)
+Messaging Angle (why they would buy: the human truth at this pain × persona intersection)
     ↓
-Awareness Stage (where is this person in their journey from unaware to ready-to-buy?)
+Circumstance (what is happening in their life right now that makes today the day?)
+    ↓
+Journey Stage (early, middle, or late: how much do they already know?)
     ↓
 Creative Mechanic (how does the ad make the viewer arrive at the truth?)
     ↓
 Hook (the opening line or visual that stops the scroll)
     ↓
-Ad Copy (AIDA framework — platform-specific structure)
+Ad Copy (AIDA framework, structured per platform)
     ↓
 Visual Format (the production structure: video, static, carousel, UGC, etc.)
+    ↓
+Landing Page (the page that keeps the promise: advertorial, listicle, product page, offer page)
 ```
 
 Most people start at the bottom (picking a format, writing a hook) without defining the layers above it. That produces random ads. This framework produces systematic creative coverage.
 
+### The Five Diversity Variables
+
+Targeting settings do less every year. The ad itself tells the platform who it is for, so the range of your creative sets the range of people you can reach. Most teams stop at persona × angle. That is two variables, and it is why their "20 new ads" all find the same buyers.
+
+| Variable | The question it answers | Examples |
+|---|---|---|
+| **Persona** | Who is this for? | New mom, marathon runner, night-shift nurse, gift buyer |
+| **Angle** | Why would they buy? | Saves time, stops the pain, looks better, costs less over a year |
+| **Circumstance** | What is happening right now that makes them act? | Just moved, wedding in 8 weeks, old one broke, first cold week of the year, new job |
+| **Format** | What does it look like? | UGC video, polished video, static, carousel, screenshot, meme, founder to camera, text-only |
+| **Journey stage** | How much do they already know? | Early, middle, late (see Step 5) |
+
+**Circumstance is the one almost everyone skips.** Persona and angle explain why someone *might* buy. Circumstance explains why they buy *this week*. The same runner with the same knee pain is a different buyer the day after signing up for a race.
+
+**The math.** Four options for each of the first four variables, across three journey stages:
+
+```
+4 personas × 4 angles × 4 circumstances × 4 formats × 3 stages = 768 combinations
+```
+
+**768 is a map, not a to-do list.** Many cells will make no sense for your product, and you cannot afford to test most of the rest. Use the map to do three things:
+
+1. **See what you have never tried.** Tag every live ad with all five variables. The gaps are usually obvious within ten minutes.
+2. **Make each new ad count as new.** Change at least two variables, and make one of them something a viewer can see. Swapping a headline color changes none.
+3. **Choose cells with evidence.** Fill them from survey answers, reviews, support tickets and past winners, not from a brainstorm.
+
+**Name ads so the map builds itself:** `persona_angle_circumstance_format_stage_version`, for example `runner_kneepain_racesignup_ugc_early_v1`. You can then report results by variable, not only by ad.
+
 ---
 
-## Step 1: Determine Your Primary Anchor — Pain or Desire
+### The Landing Page Is Part of the Ad
+
+You see the page only after a click, so it is easy to forget it when you plan creative. Treat the page as part of the ad. The same ad sent to a listicle and to a product page is two different experiences.
+
+**Match the page to the journey stage:**
+
+| Journey stage | Pages to try | The page's job |
+|---|---|---|
+| **Early** (problem-aware) | Advertorial, blog article, quiz | Explain the problem and introduce a new way to solve it |
+| **Middle** (solution-aware) | Listicle ("7 reasons..."), comparison page, collection page | Help them choose |
+| **Late** (brand-aware) | Product page, offer or promotional page | Remove the last doubt and make buying easy |
+
+If every ad goes to the same product page, this is often the cheapest new test you have. The ads already exist.
+
+**Can the page change your CPM?** We have seen CPMs move in our own accounts when we changed the page. Here is what we can and cannot back up:
+
+| Claim | Status |
+|---|---|
+| Meta measures the visit. Landing page bounce rate and time on page feed into [ad quality](https://www.facebook.com/business/help/1767120243598011), and lower quality makes ads cost more | Meta says so |
+| Meta crawls web pages for advertising. Its [Meta-ExternalAds crawler](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers) exists for uses such as improving ads | Meta says so |
+| Meta reads your page's *content* to decide who sees the ad | Plausible. We found no Meta document that says it |
+
+**How to test it:** run the same ad to two pages, in two ad sets with equal budgets or an A/B test. Change only the page. Compare CPM, CVR and **contribution margin per 1,000 impressions**. That last one catches a page that lowers CPM and also lowers sales.
+
+**Keep it honest.** An advertorial must be recognizable as advertising. Do not dress it up as independent news, and do not invent the reviewer or the ranking in a listicle. Meta also marks down thin pages, pages crowded with ads, pop-ups, and articles split across many clicks.
+
+---
+
+## Step 1: Choose Your Primary Anchor (Pain or Desire)
 
 Every product either solves a problem (pain) or fulfills an aspiration (desire). One of these is your primary anchor. It determines how the entire creative strategy is organized.
 
@@ -116,28 +176,61 @@ A messaging angle is the core truth for a specific pain × persona intersection.
 
 ---
 
-## Step 4: Map Across the 5 Awareness Stages
+## Step 4: Add the Circumstance
+
+A circumstance is an event or condition that turns "someday" into "today." To find yours, read what customers say about the moment they bought (Bucket 2 in Part 4), and add this to your post-purchase survey: "What was going on that made you buy today?"
+
+| Type | Examples |
+|---|---|
+| Life event | New baby, new home, engagement, diagnosis, graduation |
+| Deadline | Wedding, race, vacation, guests arriving, tax date |
+| Breaking point | The old one failed, the third product that did not work, an embarrassing moment |
+| Season or environment | First cold week, allergy season, back to school |
+| Social trigger | A friend has one, a compliment, a comment that stung |
+
+**Same persona, same angle, different circumstance:**
+- Runner, knee pain, *just signed up for a first half marathon*: "16 weeks to race day. Your knees get a vote."
+- Runner, knee pain, *coming back after an injury*: "The first run back is the scary one."
+- Runner, knee pain, *shoes just wore out*: "Same shoes again? Or the ones that don't hurt?"
+
+Those are three different ads for three different moments, even though a targeting brief would call them one audience.
+
+---
+
+## Step 5: Match the Journey Stage
+
+Plan and grade creative in three stages. They fold neatly over the five classic awareness stages:
+
+| Journey stage | What they know | Classic awareness stages | The ad's job |
+|---|---|---|---|
+| **Early** | They have the problem. They may not know a solution exists. | Unaware, Problem-Aware | Name the problem better than they can |
+| **Middle** | They know solutions exist. They do not know which one works. | Solution-Aware | Show why your kind of solution wins |
+| **Late** | They know you. They have not decided you are worth it. | Product-Aware, Most-Aware | Remove the last doubt and ask for the order |
+
+**Decide the stage before launch, because the stage decides how you grade the ad.** Holding an early-stage ad to a late-stage standard is how good prospecting gets killed. See the grading table in `08-attribution-windows.md`.
+
+### The Five Awareness Stages in Detail
 
 Every messaging angle deploys across all five stages. The angle stays the same. What changes is how you express it based on where the person is in their journey.
 
-**Stage 1: Unaware** — Does not know they have a problem
+**Stage 1: Unaware:** Does not know they have a problem
 - Goal: Make them aware the problem exists
 - Approach: Education, revelation, relatable scenarios
 - Do not mention the product
 
-**Stage 2: Problem-Aware** — Knows the problem, has not found a solution
+**Stage 2: Problem-Aware:** Knows the problem, has not found a solution
 - Goal: Agitate the pain, validate their experience
 - Approach: Empathy, pain callouts, "tired of...?" framing
 
-**Stage 3: Solution-Aware** — Knows solutions exist, exploring options
+**Stage 3: Solution-Aware:** Knows solutions exist, exploring options
 - Goal: Position your solution, differentiate from alternatives
 - Approach: Category education, comparison, "there's a better way"
 
-**Stage 4: Product-Aware** — Knows your product, considering it vs. alternatives
+**Stage 4: Product-Aware:** Knows your product, considering it vs. alternatives
 - Goal: Overcome objections, prove superiority
 - Approach: Proof, comparisons, guarantees, reviews
 
-**Stage 5: Most-Aware** — Ready to purchase, needs a final push
+**Stage 5: Most-Aware:** Ready to purchase, needs a final push
 - Goal: Close the sale
 - Approach: Urgency, guarantees, direct CTA, limited offers
 
@@ -155,7 +248,7 @@ Every messaging angle deploys across all five stages. The angle stays the same. 
 
 ---
 
-## Step 5: Choose the Creative Mechanic
+## Step 6: Choose the Creative Mechanic
 
 Before writing the hook, define the creative mechanic. This is the structural mechanism by which the ad makes the viewer arrive at the truth. The mechanic is not what you say (hook) or what it looks like (format). It is the cognitive or emotional move the ad makes.
 
@@ -210,7 +303,7 @@ Describes a problem obviously caused by a specific competitor without ever namin
 
 Why it works: Naming a competitor triggers defensiveness and legal risk. Not naming them but making the reference unmistakable lets the viewer do the conquesting themselves.
 
-Example: "That jittery crash feeling... ingredients you can't pronounce... wondering what you just put in your body." Every Red Bull drinker knows exactly who this is about. Product presented as the obvious alternative.
+Example: "You waited in all day. They came at 5:55. Then they told you it needs a part." Everyone who has booked a big repair company knows exactly who this is about. The local company with one-hour arrival windows is the obvious alternative.
 
 Best for: Solution-Aware, Product-Aware
 
@@ -254,7 +347,7 @@ Best for: Problem-Aware, Solution-Aware
 
 ---
 
-## Step 6: Write the Hook
+## Step 7: Write the Hook
 
 The hook is the opening 1-3 seconds that stops the scroll. It is a tactical expression of the messaging angle at a specific awareness stage, using a specific psychological trigger.
 
@@ -262,31 +355,31 @@ The hook is the opening 1-3 seconds that stops the scroll. It is a tactical expr
 
 Every effective hook leverages at least one. The best combine two.
 
-**1. Pattern Interrupt** — Break mental autopilot. Say something unexpected or counterintuitive.
+**1. Pattern Interrupt:** Break mental autopilot. Say something unexpected or counterintuitive.
 "Stop moisturizing your face."
 
-**2. Identity Call-Out** — Make the right people self-select immediately.
+**2. Identity Call-Out:** Make the right people self-select immediately.
 "If you're a bride with cystic acne, watch this."
 
-**3. Pain Agitation** — Mirror their internal monologue. Make the pain feel acute.
+**3. Pain Agitation:** Mirror their internal monologue. Make the pain feel acute.
 "You've tried everything and your skin is still breaking out."
 
-**4. Curiosity Gap** — Create an open loop they need to close.
-"Nobody's talking about this Meta update."
+**4. Curiosity Gap:** Create an open loop they need to close.
+"The ingredient on your label that nobody explains."
 
-**5. Social Proof / Credibility** — Real people, real results, real specificity.
+**5. Social Proof / Credibility:** Real people, real results, real specificity.
 "I've been breaking out since I was 12. Here's what finally worked at 29."
 
-**6. Contrarian / Myth-Busting** — Challenge a belief they hold.
+**6. Contrarian / Myth-Busting:** Challenge a belief they hold.
 "Retinol is the reason your skin keeps purging."
 
-**7. Aspiration / Desire** — Show them what is possible on the other side.
+**7. Aspiration / Desire:** Show them what is possible on the other side.
 "You're 6 weeks away from not thinking about your skin anymore."
 
-**8. Urgency / Stakes** — Make inaction feel costly.
+**8. Urgency / Stakes:** Make inaction feel costly.
 "Your wedding is in 8 weeks. What are you doing about your skin?"
 
-### Hook Tactics Reference (35 Named Tactics)
+### Hook Tactics Reference
 
 Beyond the 8 psychological triggers, there are specific tactical frames for hooks. Tactics are the frame. Triggers are the mechanism inside the frame. A few high-value tactics worth knowing:
 
@@ -304,6 +397,8 @@ Beyond the 8 psychological triggers, there are specific tactical frames for hook
 | Demographic Callout | Names a specific audience to force self-selection | Niche products, segmented audiences |
 | Storytelling | Drops mid-moment into a personal story | Any stage, especially emotional products |
 
+**Check the policy before you fall in love with the hook.** Several examples above are deliberately sharp. Meta does not allow ads that assert or imply personal attributes, including a medical condition, so "If you're a bride with cystic acne" can be rejected where "Clear skin before the wedding photos" would run. Any health, results or comparison claim needs proof you already hold. The numbers and reviews in this document are placeholders. Never ship one you cannot back up.
+
 **Hook writing standards:**
 - Write in the reader's voice, not the brand's voice
 - Lead with the pain/desire, not the product
@@ -315,7 +410,9 @@ Beyond the 8 psychological triggers, there are specific tactical frames for hook
 
 ## PART 2: THE AIDA COPYWRITING FRAMEWORK
 
-Once the creative strategy is defined (pain, persona, messaging angle, awareness stage, mechanic, hook), the next step is writing the actual ad copy. We use the AIDA framework (Attention, Interest, Desire, Action) but it applies differently depending on the platform.
+Once the creative strategy is defined (pain, persona, messaging angle, awareness stage, mechanic, hook), the next step is writing the actual ad copy. We use AIDA (Attention, Interest, Desire, Action) for the whole ad, and nest PAS (Problem, Agitate, Solution) inside the Interest step. Both are old. Both still work, because they follow the order in which people decide. What changes by platform is which field does which job.
+
+For the persuasion principles underneath the structure, see `15-persuasion-and-copywriting.md`. Before anything ships, run it through `16-de-slop.md`.
 
 ---
 
@@ -335,12 +432,12 @@ Paid social ads have four distinct text fields, and each maps to a specific AIDA
 - Can be longer (2-4 sentences typical)
 - The first sentence must also serve as an attention grabber (because some users read this first)
 - Speak directly to the user with "you" language
-- Expand on the value, benefit, or story
-- This is where the messaging angle comes through most clearly
+- This is where the messaging angle and the circumstance come through most clearly
+- **Nest PAS here:** name the problem, make the cost of leaving it alone feel real, then introduce the solution. One sentence each is often enough.
 
 **3. Headline (below the ad creative) → DESIRE**
 - Short, powerful, outcome-focused
-- Begin with a verb: Get, Stop, Begin, Discover, Feel, Change, etc.
+- Begin with a verb: Get, Stop, Start, Feel, Wear, Sleep, Cook, etc.
 - Describe "what could be" if the user clicks (pleasure vs. pain framing)
 - Examples: "Get Faster Shipping", "Stop Guessing What Works", "Feel the Difference in 7 Days"
 
@@ -371,15 +468,15 @@ Paid social ads have four distinct text fields, and each maps to a specific AIDA
 VARIATION 1
 
 Primary Text (Interest):
-Tired of spending $5K/month on ads and having no idea what's actually working? 
-You're not bad at ads. You're just measuring wrong. Most brands rely on 
-platform ROAS and wonder why the CFO doesn't trust the numbers.
+[Problem]  Meta says 4x. Google says 6x. Your bank account says neither.
+[Agitate]  Every month you pick a number to believe and move budget on it.
+[Solution] Run one holdout test and see which sales your ads actually caused.
 
 Big Creative Headline (Attention):
 Your ROAS Is Lying to You
 
 Headline Below Ad (Desire):
-Stop Guessing. Start Measuring What Matters.
+See What Your Ads Really Drive
 
 Description (Supporting Text):
 Incrementality testing for ecommerce brands.
@@ -395,98 +492,71 @@ Paid search copy follows AIDA but in a fundamentally different way than social. 
 
 ### The Structure
 
-**Headline 1 (H1) → ATTENTION**
-- Always match the searcher's intent
-- Ideally use the exact phrase from the search query or a close match
-- Title Case
-- 28 characters max (not 30, stay safe for truncation)
+Google assembles the ad. You supply up to 15 headlines and 4 descriptions for a Responsive Search Ad, and Google picks the combination. You do not control which headline appears with which description. So **write every asset to do a full job alone:**
 
-**Headline 2 (H2) → INTEREST**
-- Add a feature, benefit, capability, promo, or social proof that strengthens H1
-- Title Case
-- 28 characters max
+| Asset | AIDA job | Rule |
+|---|---|---|
+| **Headlines** | Attention + Interest | About a third match the search intent. The rest add a feature, benefit, proof point or offer. |
+| **Every description** | Desire + Action | Starts with a verb, describes the outcome, ends with a 3-4 word CTA. |
 
-**Headline 3 (H3, optional) → ACTION**
-- Rarely shown by Google, but if used, keep it as a short CTA
-- "Buy Today", "Try It Free", "Shop the Collection"
+Whichever pieces Google combines, the searcher gets attention and interest from the headlines, then desire and action from the description. If only one of your descriptions carries the CTA, most of your impressions will run without one.
 
-**Description → DESIRE + ACTION**
-- 85 characters max (not 90, stay safe)
-- Must start with a verb
-- Describe "what could be" if the user clicks (the positive outcome or pain avoided)
-- End with a unique 3-4 word CTA so the ad always completes the AIDA cycle
+**Limits:** Google allows 30 characters per headline and 90 per description. Write to 28 and 85 to leave room for edits. Performance Max uses the same logic, with 90-character long headlines added.
+
+**The swap test.** Read every headline next to every description. If any pair contradicts, repeats itself or stops making sense, rewrite one of them. Two headlines that name different ages, occasions or audiences will eventually appear together. Put those in separate ad groups or asset groups.
+
+**On pinning:** pinning fixes an asset in place and reduces the combinations Google can test. Use it when legal or brand rules require it, not as a habit.
 
 ### Paid Search Copy Generation
 
-For every keyword or ad group, generate:
+For every ad group, draft more than you need, then keep the best 15 headlines and 4 descriptions:
 
-**Headlines:**
-- 5 Attention options (H1, match intent)
-- 5 Feature options (H2)
-- 5 Benefit options (H2)
-- 5 Capability options (H2)
-- 5 Social Proof options (H2)
-- 3 CTA options (H3)
-
-**Descriptions:**
-- At least 5 options
-- Each starts with a verb
-- Each ends with a unique 3-4 word CTA (different in each variation)
+- 5 headlines that match intent (Attention)
+- 10 headlines across features, benefits, proof and offers (Interest)
+- 4 descriptions, each with a different outcome and a different CTA (Desire + Action)
 
 ### Example Output Format
 
-For keyword: "best running shoes for women"
+For keyword: "best running shoes for women". Items in brackets must be replaced with facts you can prove.
 
 ```
-ATTENTION HEADLINES (H1 — match intent):
+HEADLINES: ATTENTION (match intent)
 1. Women's Running Shoes
-2. Best Running Shoes for Her
-3. Top-Rated Women's Runners
-4. Running Shoes Built for Women
-5. Women's Performance Running
+2. Best Women's Running Shoes
+3. Running Shoes for Women
+4. Top-Rated Women's Runners
+5. Women's Road Running Shoes
 
-INTEREST HEADLINES (H2 — features):
-1. Lightweight & Breathable Design
-2. Advanced Cushion Technology
-3. Available in Wide Widths
-4. Zero Break-In Period
-5. Rated Best by Runners World
+HEADLINES: INTEREST (features, benefits, proof)
+6. Light, Breathable Upper
+7. Cushioned for Long Runs
+8. Available in Wide Widths
+9. No Break-In Period
+10. Comfort Mile After Mile
+11. Fewer Blisters, More Miles
+12. Your Best Run Is Next
+13. [X,XXX] Five-Star Reviews
+14. [Real Award or Rating]
+15. Worn by [X] Runners
 
-INTEREST HEADLINES (H2 — benefits):
-1. Run Further Without Pain
-2. Feel the Difference Instantly
-3. Your Best Run Is Next
-4. Comfort That Lasts for Miles
-5. No More Blisters or Hot Spots
-
-INTEREST HEADLINES (H2 — social proof):
-1. 12,000+ Five-Star Reviews
-2. Worn by Olympic Athletes
-3. #1 Rated by Real Runners
-4. Trusted by 50,000 Women
-5. Award-Winning Comfort
-
-CTA HEADLINES (H3):
-1. Shop the Collection
-2. Find Your Perfect Fit
-3. Order Today
-
-DESCRIPTIONS (Desire + Action):
-1. Run further and recover faster with shoes designed for a woman's stride. Find your pair now.
-2. Feel the difference from your first step with cushioning that adapts to your gait. Shop the collection.
-3. Join 50,000 women who stopped settling for shoes that weren't made for them. Try yours today.
-4. Experience zero break-in comfort and lasting support mile after mile. Get fitted online.
-5. Discover the shoe that runners are calling a game changer for long-distance comfort. Order now.
+DESCRIPTIONS: DESIRE + ACTION (verb first, CTA last)
+1. Run farther in shoes shaped for a woman's stride. Find your pair now.
+2. Feel cushioning that adapts to your gait from step one. Shop the collection.
+3. Stop settling for shoes built around a man's foot. Try yours today.
+4. Skip the break-in and stay comfortable mile after mile. See your size.
 ```
+
+"Best" and "Top-Rated" are claims. Use them only if a real ranking or rating supports them on the landing page.
 
 ### Key Differences: Paid Social vs. Paid Search Copy
 
 | Dimension | Paid Social | Paid Search |
 |---|---|---|
 | User state | Interrupting a scroll (no intent) | Responding to declared intent |
-| ATTENTION job | Stop the scroll, pattern interrupt | Match the search query exactly |
-| Primary text role | Build interest, expand the story | N/A (no equivalent field) |
-| Headline role | Create desire (outcome-focused) | Create interest (features/proof) |
+| ATTENTION job | Stop the scroll, pattern interrupt | Match the searcher's intent |
+| Interest lives in | Primary text, using PAS | Headlines (features, benefits, proof) |
+| Desire lives in | Headline below the ad, starting with a verb | Every description, starting with a verb |
+| Action lives in | The preset CTA button | The last 3-4 words of every description |
 | Tone | Conversational, native to feed | Concise, keyword-rich, direct |
 | Character limits | Flexible (primary text can be long) | Strict (28 char headlines, 85 char descriptions) |
 | CTA matching | Funnel stage determines CTA | Always action-oriented |
@@ -495,7 +565,7 @@ DESCRIPTIONS (Desire + Action):
 
 ## PART 3: CONNECTING CREATIVE TO MEASUREMENT
 
-This is the section Alysha's repo does not have and it is the most important part. Creative strategy without a measurement feedback loop is flying blind.
+This is the part most creative frameworks leave out, and it matters most. Creative strategy without a measurement feedback loop is flying blind.
 
 ### The Creative Feedback Loop
 
@@ -527,7 +597,7 @@ Creative Strategy (this doc)
 - "How did you first hear about us?" reveals which channels and messaging angles are actually resonating (often different from what MTA shows)
 - "What convinced you to buy today?" reveals which messaging angles are driving the final purchase decision. If customers keep saying "I saw the video about X," that is your winning angle.
 - "What almost stopped you from purchasing?" reveals which objections your creative needs to address. This feeds directly into Product-Aware and Most-Aware hooks.
-- Store survey results in `clients/[name]/post-purchase-survey-results/`
+- Keep raw survey responses in one place your whole team can search, with the date range on each export
 
 **Pillar 3: Causal measurement → Channel and budget allocation**
 - Incrementality tests reveal whether a creative approach (or channel) is actually driving conversions that would not have happened otherwise
@@ -547,7 +617,7 @@ Creative Strategy (this doc)
 
 ### Using Data to Prioritize the Creative Matrix
 
-The creative strategy framework above can produce dozens or hundreds of possible messaging angles (every pain × persona × awareness stage × mechanic). You cannot make all of them. Data tells you which to prioritize:
+The creative strategy framework above can produce dozens or hundreds of possible messaging angles (every persona × angle × circumstance × format × journey stage). You cannot make all of them. Data tells you which to prioritize:
 
 **If you have survey data:** Prioritize messaging angles that align with what customers say convinced them. If 30% of survey respondents mention a specific pain point, that pain bucket gets more creative investment.
 
@@ -559,25 +629,25 @@ The creative strategy framework above can produce dozens or hundreds of possible
 
 ---
 
-## PART 4: REVIEW MINING — TURNING CUSTOMER LANGUAGE INTO AD COPY
+## PART 4: REVIEW MINING. TURNING CUSTOMER LANGUAGE INTO AD COPY
 
 Before writing any creative, mine customer reviews. Customers describe their pain, their trigger moment, their objections, and their transformation in language no copywriter can invent. This is the qualitative input that makes ad copy feel real.
 
-### The 5 Buckets
+### The Five Buckets
 
-**Bucket 1: Pain Points** — What problem were they experiencing before the product?
+**Bucket 1: Pain Points:** What problem were they experiencing before the product?
 Look for: descriptions of the problem, how long they had it, what they tried before, how it affected their life, the emotional weight of living with it.
 
-**Bucket 2: Trigger Moments** — What finally made them buy?
+**Bucket 2: Trigger Moments:** What finally made them buy?
 Look for: the specific moment, event, or realization that turned a maybe into a purchase. A life event, a recommendation, hitting a breaking point, running out of patience with other solutions.
 
-**Bucket 3: Objections Before Purchasing** — What almost stopped them?
+**Bucket 3: Objections Before Purchasing:** What almost stopped them?
 Look for: skepticism mentioned in past tense ("I was skeptical but..."), comparisons to products that failed, price hesitation, disbelief that it would work. These are gold for Product-Aware and Most-Aware ad copy.
 
-**Bucket 4: Transformations** — What changed after using the product?
+**Bucket 4: Transformations:** What changed after using the product?
 Look for: specific results, how their life is different, the emotional shift (confidence, relief, freedom), and how they describe the change in their own words.
 
-**Bucket 5: Standout Language** — Exact phrases worth stealing
+**Bucket 5: Standout Language:** Exact phrases worth stealing
 The most vivid, emotionally charged, specific lines from across all buckets. Lines that could be a hook with zero editing. Phrases that capture an emotion in a way you could not have written yourself.
 
 ### How Review Data Feeds the Creative Stack
@@ -597,20 +667,22 @@ The most vivid, emotionally charged, specific lines from across all buckets. Lin
 For each client, the full workflow is:
 
 1. **Define the anchor** (pain or desire) and map personas to it
-2. **Mine reviews** (if available) to extract the 5 buckets of customer language
+2. **Mine reviews and survey answers** to extract the five buckets of customer language
 3. **Define 3-5 messaging angles** at the highest-priority pain × persona intersections
-4. **Choose awareness stages** to prioritize based on budget and funnel health
-5. **Select creative mechanics** for each concept
-6. **Write hooks** using the psychological triggers, varying triggers across the set
-7. **Write ad copy** using the AIDA framework (social or search, platform-specific)
-8. **Choose visual formats** and produce the creative
-9. **Launch, measure, and iterate** — weekly optimization feeds back into the next round
+4. **Add the circumstance** that makes each one urgent now
+5. **Choose the journey stage** and write down how the ad will be graded before it launches
+6. **Select a creative mechanic** for each concept
+7. **Write hooks** using the psychological triggers, varying triggers across the set
+8. **Write ad copy** using AIDA and PAS (social or search, platform-specific)
+9. **Choose visual formats** and produce the creative
+10. **De-slop it** with `16-de-slop.md`: copy, layout and image
+11. **Launch, measure, and iterate.** Weekly optimization feeds back into the next round
 
 ### Priority Order for Smaller Clients ($3-5M revenue)
 
 Not every client needs 50 messaging angles and full-funnel coverage. For smaller brands:
 
-1. Start with 2-3 pain buckets with 1-2 personas each = 4-6 messaging angles
+1. Start with 2-3 pain buckets with 2 personas each = 4-6 messaging angles
 2. Focus on Problem-Aware and Solution-Aware stages first (most efficient at lower budgets)
 3. Use 2-3 creative mechanics max (Reframe and Social Witness are the most versatile)
 4. Write 3-5 hooks per angle, varying psychological triggers
@@ -621,7 +693,9 @@ Not every client needs 50 messaging angles and full-funnel coverage. For smaller
 Once you have creative running, audit the matrix quarterly:
 
 - Which pain × persona intersections have not been tested?
-- Which awareness stages are under-represented? (Most brands over-index on Product-Aware and Most-Aware)
+- Which circumstances have never appeared in an ad?
+- Which formats are missing? (If everything is UGC, that is a gap too)
+- Which journey stages are under-represented? (Most brands over-index on Product-Aware and Most-Aware)
 - Which creative mechanics have not been tried?
 - Are there new personas emerging from survey data?
 - Is the creative winning on MTA also winning on causal measurement?
@@ -634,7 +708,7 @@ Once you have creative running, audit the matrix quarterly:
 |---|---|
 | **Philosophy** (01) | Creative is in service of incremental contribution margin. Every ad decision ties back to profit. |
 | **Creative Metrics** (05) | The diagnostic layer. Hook rate, hold rate, CTR tell you whether the creative is working. This doc tells you what to make. 05 tells you if it worked. |
-| **Attribution Windows** (08) | View-through attribution inflates upper-funnel creative performance. Use causal measurement (Pillar 3) to validate creative that looks weak on MTA. |
+| **Attribution Windows** (08) | View-through can give early-stage creative too much credit, and click-only can give it too little. Use causal measurement (Pillar 3) to settle it. |
 | **Incrementality Bridge** (09) | Upper-funnel creative (Unaware, Problem-Aware stages, Trojan Horse and Overheard Conversation mechanics) is often the most incremental and the most under-credited by MTA. |
 | **Contribution Margin** (10) | The ultimate test of any creative strategy: did it produce incremental CM? |
 | **Creative Volume** (11) | How many ads to run based on budget and CPA. This doc tells you what to make. 11 tells you how many you can afford to test. |

@@ -1,10 +1,10 @@
-# YouTube Advertising — Two Tools for Two Different Jobs
+# YouTube Advertising: Two Tools for Two Different Jobs
 
 ## How We Think About YouTube for Ecommerce Clients
 
 YouTube is not one channel. It is two fundamentally different advertising approaches that happen to share a platform. Understanding which tool to use, when, and what to expect from each is the difference between YouTube being a growth lever and YouTube being a budget drain.
 
-**Last reviewed: March 2026.**
+**Last reviewed: December 2026.**
 
 ---
 
@@ -13,13 +13,13 @@ YouTube is not one channel. It is two fundamentally different advertising approa
 | | Non-Skippable Placement-Targeted | Demand Gen (Conversion YouTube) |
 |---|---|---|
 | **What it is** | 15-second non-skippable ads hand-placed on specific YouTube channels and videos | AI-optimized conversion campaigns running across YouTube, Discover, Gmail, Maps |
-| **Targeting** | Manual — you select the channels, videos, or topics | Audience signals — you provide audiences, the algorithm finds more |
+| **Targeting** | Manual. You select the channels, videos, or topics | Audience signals. You provide audiences, the algorithm finds more |
 | **Format** | 15-second non-skippable in-stream | Skippable in-stream, Shorts, in-feed, plus image ads on Discover/Gmail |
-| **Creative style** | Polished brand/product video — every second counts | UGC-style, direct response, Meta-like creative — hook-driven |
+| **Creative style** | Polished brand/product video: every second counts | UGC-style, hook-driven, direct response, like Meta creative |
 | **Optimization goal** | Brand awareness + consideration; impressions/reach/frequency | Conversions, conversion value, or clicks |
-| **Expected in-platform ROAS** | Little to none — this is upper funnel | Measurable — similar to Meta DR campaigns |
-| **Incrementality profile** | High — you are reaching people who were NOT searching for you | Moderate — algorithm may capture some existing demand |
-| **Difficulty for media buyer** | High — requires research, channel selection, ongoing curation | Moderate — more similar to managing Meta campaigns |
+| **Expected in-platform ROAS** | Little to none. This is upper funnel | Measurable: similar to Meta DR campaigns |
+| **Incrementality profile** | Often high, because you reach people who were not searching for you. Test it | Mixed. The algorithm may capture some existing demand |
+| **Difficulty for media buyer** | High: requires research, channel selection, ongoing curation | Moderate: more similar to managing Meta campaigns |
 | **Feels like** | Buying a TV commercial on a specific show | Running a Meta conversion campaign on Google's inventory |
 
 **Our position:** Both approaches have a place. For most ecommerce clients, we prefer to start with non-skippable placement-targeted campaigns when the goal is genuine brand building and incremental reach. We layer in Demand Gen when the client has strong direct-response creative (UGC, testimonials) and wants to scale conversion volume beyond what Search and Shopping can deliver. They are complementary, not competing.
@@ -30,17 +30,19 @@ YouTube is not one channel. It is two fundamentally different advertising approa
 
 ### Philosophy
 
-This is the most labor-intensive YouTube strategy and the one that shows the least in-platform ROAS. It is also, in our experience, the most incremental and the most valuable for long-term brand building.
+This is the most labor-intensive YouTube strategy and the one that shows the least in-platform ROAS. In our experience it is also among the most incremental, and the most valuable for long-term brand building.
 
 **Why we prefer this approach for brand investment:**
 
-1. **You control exactly where the ad shows.** By hand-selecting channels and videos, you ensure the ad is seen in a relevant, brand-safe context. The algorithm does not decide placement — you do.
+1. **You control exactly where the ad shows.** By hand-selecting channels and videos, you ensure the ad is seen in a relevant, brand-safe context. The algorithm does not decide placement. You do.
 
-2. **Non-skippable means 100% view rate.** Every impression is a completed view. There is no "skipped after 2 seconds" — the viewer watches the full 15-second message. This is the closest thing to a guaranteed impression in digital advertising.
+2. **Non-skippable means 100% view rate.** Every impression is a completed view. There is no "skipped after 2 seconds": the viewer watches the full 15-second message. This is the closest thing to a guaranteed impression in digital advertising.
 
 3. **It reaches people who are not in-market.** Unlike Search or Shopping (which capture existing intent), this approach puts your brand in front of people during content consumption. They are not looking for you. This is demand *creation*, not demand *capture*.
 
-4. **It is highly incremental.** Because you are reaching people outside of active purchase intent, these impressions are far less likely to cannibalize organic or existing paid conversions. A holdout test will typically show strong incremental lift from non-skippable campaigns.
+4. **It is highly incremental.** Because you are reaching people outside of active purchase intent, these impressions are far less likely to cannibalize organic or existing paid conversions. That is a reason to expect lift, not proof of it. Run a holdout.
+
+**What outside data says.** Measurement vendor Haus looked at [190 YouTube tests](https://haus.io/blog/do-youtube-ads-perform-lessons-from-190-incrementality-tests) and found about 3.4x more lift than Google Ads reported. The effect also kept growing after the tests ended. Treat vendor averages as a prompt to test, not a forecast for your brand.
 
 ### The "No ROAS" Problem
 
@@ -48,24 +50,24 @@ Non-skippable placement-targeted campaigns will almost never show direct ROAS in
 
 **Why there is no visible ROAS:**
 
-- The ad is 15 seconds with no click-through option (non-skippable in-stream does not encourage clicks — it encourages watching)
+- Very few people click a 15-second non-skippable ad. The format is built for watching
 - The viewer sees the ad, registers the brand, and may convert days or weeks later through a different channel (organic search, direct visit, branded search, Meta retargeting)
-- Google's attribution model credits the last-click channel, not the YouTube impression that planted the seed
+- Google's default model gives credit mostly to ad interactions, so an impression nobody clicked often gets little or none
 
 **How to measure the true impact:**
 
 | Measurement Method | What It Shows | Reliability |
 |---|---|---|
-| **Branded search lift** | Did branded search volume increase after launching YouTube? | Moderate — directional but affected by other factors |
-| **Direct traffic lift** | Did direct-to-site traffic increase? | Moderate — same caveat |
-| **YouTube → audience → conversion tracking** | Build an audience of YouTube ad viewers, track their downstream conversion rate across other campaigns | High — see "Closing the Loop" section below |
-| **Geo holdout test** | Run YouTube in test markets, suppress in control markets, measure revenue difference | Highest — causal measurement. The gold standard. |
-| **Post-purchase surveys** | "How did you hear about us?" with YouTube as an option | Low-moderate — self-reported, but directional |
-| **Google Brand Lift study** | Google's built-in survey measuring ad recall, consideration, purchase intent | Moderate — useful for large spend ($10K+) |
+| **Branded search lift** | Did branded search volume increase after launching YouTube? | Moderate: directional but affected by other factors |
+| **Direct traffic lift** | Did direct-to-site traffic increase? | Moderate: same caveat |
+| **YouTube → audience → conversion tracking** | Build an audience of YouTube ad viewers, track their downstream conversion rate across other campaigns | Low to moderate: people who watch were already different from people who do not. Useful for building audiences, not for proving cause. See "Closing the Loop" below |
+| **Geo holdout test** | Run YouTube in test markets, suppress in control markets, measure revenue difference | Highest: causal measurement. The gold standard. |
+| **Post-purchase surveys** | "How did you first hear about us?" with YouTube as an option | Moderate. Self-reported, but it often finds YouTube buyers the dashboard cannot see. See the worked example in `/sops/17-ai-assisted-audits.md` |
+| **Google Brand Lift study** | Google's built-in survey measuring ad recall, consideration, purchase intent | Moderate: useful for large spend ($10K+) |
 
 **How to frame this with clients:**
 
-> "This campaign is not designed to show up in the ROAS column of your Google Ads report. It is designed to put your brand in front of [X] thousand targeted viewers per week who have never heard of you. The return shows up in your branded search volume, your direct traffic, and your overall revenue trend — not in a click-through conversion on the YouTube campaign itself. We measure its impact through [holdout test / branded search lift / audience tracking], not through platform attribution."
+> "This campaign is not designed to show up in the ROAS column of your Google Ads report. It is designed to put your brand in front of [X] thousand targeted viewers per week who have never heard of you. The return shows up in your branded search volume, your direct traffic, and your overall revenue trend, not in a click-through conversion on the YouTube campaign itself. We measure its impact through [holdout test / branded search lift / audience tracking], not through platform attribution."
 
 Set this expectation before launch. If you wait until the first report to explain why ROAS is zero, you have already lost the conversation.
 
@@ -86,7 +88,7 @@ Before selecting channels, write down who you are trying to reach:
 - Dermatologist channels (Dr. Dray, Doctorly)
 - Beauty review channels
 - Wellness and self-care content
-- Fitness and health channels (adjacent — people who care about their skin often care about fitness)
+- Fitness and health channels (adjacent, since people who care about their skin often care about fitness)
 
 **Step 2: Research channels**
 
@@ -126,7 +128,7 @@ Start with Tier 1. Expand to Tier 2 after the first month if you need more reach
 - Review placement performance monthly (which channels drove the most impressions, at what CPM)
 - Remove channels that are no longer active or have shifted content
 - Add new channels as you discover them
-- Monitor brand safety — channels can change content direction over time
+- Monitor brand safety: channels can change content direction over time
 
 ### Non-Skippable Creative Guidelines
 
@@ -135,16 +137,16 @@ Every second matters. You have exactly 15 seconds to deliver a complete message.
 **Structure:**
 
 ```
-Seconds 1-3: Hook — Grab attention. Show the product or state the problem.
-Seconds 4-10: Message — Deliver the core value proposition. Show the product in use.
-Seconds 11-13: Proof — Social proof, results, or credibility signal.
-Seconds 14-15: CTA + Brand — Brand name, URL, clear next step.
+Seconds 1-3: Hook. Grab attention. Show the product or state the problem.
+Seconds 4-10: Message. Deliver the core value proposition. Show the product in use.
+Seconds 11-13: Proof. Social proof, results, or credibility signal.
+Seconds 14-15: CTA and brand. Brand name, URL, clear next step.
 ```
 
 **Rules:**
 - No logo intros. You do not have time. Start with the product or the problem.
-- Show the product within the first 3 seconds. This is not a mystery — tell them what this is.
-- Text overlays are mandatory. Most viewers have sound off.
+- Show the product within the first 3 seconds. This is not a mystery: tell them what this is.
+- Design for sound on *and* off. YouTube is more of a sound-on platform than a social feed, so use voice and music, and add text for people who are muted.
 - One message per ad. Do not try to communicate three benefits in 15 seconds. Pick the strongest one.
 - The CTA should be visual (on screen) and specific ("Visit [brand].com" or "Search [brand] on Google").
 - Produce 3-5 variations with different hooks/angles. Rotate to prevent fatigue.
@@ -163,7 +165,7 @@ Seconds 14-15: CTA + Brand — Brand name, URL, clear next step.
 
 ### Philosophy
 
-Demand Gen (which absorbed Video Action Campaigns in July 2025) is Google's answer to Meta-style direct response advertising. It runs conversion-optimized video and image ads across YouTube, Discover, Gmail, and Maps.
+Demand Gen (which has [fully replaced Video Action Campaigns](https://support.google.com/google-ads/answer/15110871)) is Google's answer to Meta-style direct response advertising. It runs conversion-optimized video and image ads across YouTube, Discover, Gmail, and Maps.
 
 **This feels like running Meta ads on Google's inventory.** The creative style is similar (UGC, talking head, product demo), the optimization is similar (conversions, ROAS), and the audience approach is similar (signals and algorithmic expansion).
 
@@ -181,26 +183,26 @@ Demand Gen (which absorbed Video Action Campaigns in July 2025) is Google's answ
 
 This is a critical operational difference between Demand Gen and Meta campaigns:
 
-**On Meta, broad targeting works.** Meta's algorithm (Andromeda + GEM) is extraordinarily good at finding the right person from a broad pool because Meta has deep behavioral data from the social graph — likes, comments, follows, messaging, content consumption, purchase behavior.
+**On Meta, broad targeting works.** Meta's algorithm (Andromeda + GEM) is extraordinarily good at finding the right person from a broad pool because Meta has deep behavioral data from the social graph: likes, comments, follows, messaging, content consumption, purchase behavior.
 
-**On YouTube/Google, targeting still matters significantly.** Google's behavioral signals are different — they come from search history, YouTube watch history, website visits, and app usage. These signals are strong for intent but weaker for the kind of lifestyle/identity profiling that Meta does.
+**On YouTube/Google, targeting still matters significantly.** Google's behavioral signals are different. They come from search history, YouTube watch history, website visits, and app usage. These signals are strong for intent but weaker for the kind of lifestyle/identity profiling that Meta does.
 
 The result: **Demand Gen campaigns with well-defined audience signals consistently outperform broad-targeted Demand Gen campaigns.** This is the opposite of the trend on Meta, where broad often beats narrow.
 
 **Recommended audience signals for Demand Gen (in order of strength):**
 
-1. **Customer Match list** — Your actual buyer list. Strongest signal.
-2. **Website remarketing** — Site visitors, cart abandoners, product page viewers.
-3. **YouTube engagement audiences** — People who watched your YouTube ads (see "Closing the Loop" below).
-4. **Custom Intent segments** — Built from search terms your customers use on Google.
-5. **In-market audiences** — Google's pre-built audiences of people actively shopping in your category.
-6. **Competitor custom segments** — Built from competitor URLs or competitor search terms.
+1. **Customer Match list:** Your actual buyer list. Strongest signal.
+2. **Website remarketing:** Site visitors, cart abandoners, product page viewers.
+3. **YouTube engagement audiences:** People who watched your YouTube ads (see "Closing the Loop" below).
+4. **Custom Intent segments:** Built from search terms your customers use on Google.
+5. **In-market audiences:** Google's pre-built audiences of people actively shopping in your category.
+6. **Competitor custom segments:** Built from competitor URLs or competitor search terms.
 
 **Avoid:** Generic interest audiences ("fitness enthusiasts," "beauty shoppers") without layering more specific signals on top. These are too broad for YouTube to optimize effectively.
 
 ### Demand Gen Creative Guidelines
 
-Demand Gen creative should feel like Meta creative — not like a TV commercial.
+Demand Gen creative should feel like Meta creative, not like a TV commercial.
 
 **What works:**
 - UGC-style talking head testimonials (30-60 seconds)
@@ -222,6 +224,8 @@ Demand Gen creative should feel like Meta creative — not like a TV commercial.
 
 ### Demand Gen Bidding and Budget
 
+**Before you launch,** check two defaults: view-through conversion optimization is [on for new campaigns](https://support.google.com/google-ads/answer/16399666), and channels are set to all. Choose both on purpose. You can run [Shorts only, in-stream only, or any mix](https://support.google.com/google-ads/answer/15973205).
+
 **Bidding strategy:**
 - Start with Maximize Conversions to build data
 - Move to Target CPA once you have 30-50+ conversions
@@ -230,11 +234,11 @@ Demand Gen creative should feel like Meta creative — not like a TV commercial.
 **Budget:**
 - Minimum $100/day (or 10x your target CPA, whichever is higher)
 - Allow 2-4 weeks for the learning phase before evaluating
-- Do not judge Demand Gen on last-click ROAS alone — use data-driven attribution or view-through conversions
+- Do not judge Demand Gen on last-click ROAS alone: use data-driven attribution or view-through conversions
 
 **Realistic expectations:**
 - CPA will typically be 20-50% higher than Meta for similar products (Google's conversion optimization is strong but Meta's social graph gives it an edge for cold prospecting)
-- View-through conversions will be a significant portion of attributed conversions — treat these with the same skepticism as Meta 1dv (see `08-attribution-windows.md`)
+- View-through conversions will be a significant portion of attributed conversions: treat these with the same skepticism as Meta 1dv (see `08-attribution-windows.md`)
 - Demand Gen is best used as a complement to Search and Shopping, not a replacement
 
 ---
@@ -259,12 +263,12 @@ This is one of the most powerful and underutilized YouTube strategies. It turns 
 
 ### Why This Matters
 
-Without this loop, YouTube spend exists in isolation — money goes out, brand impressions happen, but there is no measurable downstream connection to conversions. With this loop:
+Without this loop, YouTube spend exists in isolation: money goes out, brand impressions happen, but there is no measurable downstream connection to conversions. With this loop:
 
 - You can track what percentage of YouTube viewers later appear in your conversion campaigns
 - PMax becomes smarter because it has a richer audience signal
 - Search campaigns can bid more aggressively on users who were primed by YouTube
-- You create a measurable bridge between brand spend and conversion performance
+- You can see the path from YouTube viewer to buyer. To know whether YouTube *caused* the sale, you still need a holdout
 
 ### Setup Steps
 
@@ -296,7 +300,7 @@ This depends on the client's maturity and goals:
 ### Always-On YouTube Budget as % of Total Ad Spend
 - **Starting point:** 10-15% of total ad spend allocated to YouTube
 - **Scaling point:** 15-25% once you have measured incremental impact via holdout or brand lift
-- **Maximum (awareness-heavy brands):** 25-35% — beyond this, ensure Search and Shopping are not under-funded
+- **Maximum (awareness-heavy brands):** 25-35%. Beyond this, ensure Search and Shopping are not under-funded
 
 ---
 
@@ -305,9 +309,9 @@ This depends on the client's maturity and goals:
 | SOP Concept | YouTube Connection |
 |---|---|
 | **CPM** (02) | Primary cost metric for non-skippable. Placement selection directly determines CPM. |
-| **CTR** (02) | Less relevant for non-skippable (no click-through). Critical for Demand Gen — equivalent to Meta CTR. |
+| **CTR** (02) | Less relevant for non-skippable (few clicks). Critical for Demand Gen: equivalent to Meta CTR. |
 | **CVR** (02) | Demand Gen CVR should be benchmarked against Meta, not against Search. Non-skippable CVR is essentially zero (and that is fine). |
 | **Creative Metrics** (05) | Video view rate, view-through rate, and completion rate are the YouTube equivalents of hook rate and hold rate. |
-| **Attribution** (08) | YouTube attribution is overwhelmingly view-through. Evaluate with extreme skepticism. Use holdout tests. |
-| **Incrementality** (09) | Non-skippable placement-targeted is among the most incremental campaign types available. Demand Gen is moderate. Both should be validated with holdout studies. |
+| **Attribution** (08) | Platform numbers can be wrong in both directions: view-through credit can overstate YouTube, and missing clicks can understate it. Use surveys and holdouts. |
+| **Incrementality** (09) | We expect non-skippable placements to be more incremental than Demand Gen. Validate both with holdouts. |
 | **Contribution Margin** (10) | YouTube brand spend should be evaluated on its contribution to overall business CM, not on in-platform ROAS. Frame it as a portfolio investment, not a standalone P&L line. |
