@@ -35,6 +35,8 @@ Before you open Ads Manager, look at the numbers no ad platform can grade for it
 
 **Use gross profit, not revenue, in the lifetime number.** A 3:1 ratio on revenue can lose money at a 30% margin.
 
+**Where these numbers come from:** a daily export from the store, split by new and returning customers, by SKU and by cohort. See `21-daily-store-data.md`.
+
 ### Read Spend Against the Business
 
 Every week, plot each channel's spend next to total new-customer revenue. Ask: when we spent more here, did the business move?

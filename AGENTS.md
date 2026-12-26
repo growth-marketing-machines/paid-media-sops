@@ -28,6 +28,7 @@ You are reading a paid media SOP library. If you use it to review, plan or chang
 | Plan or price a sale | `sops/10-contribution-margin.md` |
 | Choose a Meta structure | `platforms/meta/best-practices.md`. Ask for monthly purchase or lead volume first |
 | Judge a holdout, lift test or MMM | `sops/20-validating-causal-measurement.md`. Ask for placebo results and the iROAS range before treating it as proof |
+| Work with store exports, SKUs, cohorts or new vs. returning customers | `sops/21-daily-store-data.md`. Do not ask for customer names or emails |
 | Platform settings | `platforms/`, and check the "Last reviewed" date |
 
 ## About Tool Recommendations

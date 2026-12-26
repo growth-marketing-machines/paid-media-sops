@@ -354,6 +354,8 @@ During client onboarding, request:
 - Active discount codes and their usage rates
 - Access to Shopify/analytics for real-time order data
 
+The full data request, with a message you can copy, is in `21-daily-store-data.md`.
+
 ### Step 2: Build a CM Tracker
 
 Create a simple spreadsheet or dashboard that calculates contribution margin per campaign:

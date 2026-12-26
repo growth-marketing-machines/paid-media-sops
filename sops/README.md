@@ -48,6 +48,7 @@ If you're new, read them in order. If you're a practitioner, use them as a refer
 |---|---|---|
 | 11 | [Creative Volume](11-creative-volume.md) | How many ads to run based on CPA and budget. Learning phase math. When budget is insufficient. |
 | 12 | [Weekly Optimization Cadence](12-weekly-optimization-cadence.md) | The 7-day optimization rhythm. Budget change thresholds. Exception cases (BFCM, launches). |
+| 21 | [Daily Store Data](21-daily-store-data.md) | The daily Shopify table we build for ecommerce brands: net sales, costs, new vs. returning, SKU, cohorts and sitewide conversion rate. |
 
 ### Creative Strategy and Copywriting
 

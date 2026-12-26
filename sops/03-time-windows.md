@@ -115,6 +115,7 @@ Different time windows answer different questions. Using the wrong window for th
 
 **Pitfalls:**
 
+- **A daily *table* is different from a daily *decision*.** Keeping daily rows shows you when a change began (`21-daily-store-data.md`). Decide on the weekly view.
 - **Do not make strategic decisions based on DoD data.** DoD is for anomaly detection only. It is too noisy for strategic conclusions.
 - **Day-of-week variance is real.** Many ecommerce brands see 20-30% swings between weekdays and weekends. Monday vs. Sunday is not a trend. It is a pattern. Know your account's weekly rhythm.
 - **Low volume amplifies noise.** If a campaign gets 5 conversions per day, going from 5 to 3 is a 40% drop that means nothing statistically. DoD is most useful for accounts with meaningful daily volume (50+ conversions per day for reliable signals).

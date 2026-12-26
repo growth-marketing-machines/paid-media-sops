@@ -22,7 +22,7 @@ Written by **Brenden DelaRua**, who runs **Growth Marketing Machines** (a paid m
 - **How to price a sale** from contribution margin ([10](./sops/10-contribution-margin.md))
 - **Google:** an opt-out checklist, one-product PMax with many angles, new channel priorities ([Google](./platforms/google/best-practices.md))
 - **TikTok and AppLovin:** activation order, GMV Max caveats, AppLovin open to everyone
-- **New SOPs:** persuasion (15), de-slop (16), AI-assisted audits (17), channel expansion and creators (18), lead generation (19), validating causal measurement (20)
+- **New SOPs:** persuasion (15), de-slop (16), AI-assisted audits (17), channel expansion and creators (18), lead generation (19), validating causal measurement (20), daily store data (21)
 - **Corrections:** several worked examples had math errors, and some platform claims were outdated or had no source. Those are fixed
 
 ---
@@ -65,6 +65,7 @@ How to think about paid media, regardless of platform. Read [`01-philosophy.md`]
 | 18 | [Channel Expansion & Creators](./sops/18-channel-expansion-and-creators.md) | Where the next dollar goes, and how to build a creator pipeline. |
 | 19 | [Lead Generation](./sops/19-lead-generation.md) | Qualified leads, CRM signals and predicted value for businesses that sell off the website. |
 | 20 | [Validating Causal Measurement](./sops/20-validating-causal-measurement.md) | How far to trust a holdout or MMM before you move money. |
+| 21 | [Daily Store Data](./sops/21-daily-store-data.md) | The daily store table behind our recommendations: margin, new vs. returning, SKU and cohorts. |
 
 ### [`/platforms`](./platforms): Platform-Specific Playbooks
 
