@@ -22,7 +22,11 @@ You are reading a paid media SOP library. If you use it to review, plan or chang
 | Grade an ad or campaign | `sops/08-attribution-windows.md` |
 | Change a budget | `sops/12-weekly-optimization-cadence.md` |
 | Move money between channels | `sops/18-channel-expansion-and-creators.md`, `sops/09-incrementality-bridge.md` |
-| Brief or write creative | `sops/14` and `sops/15`, then run `sops/16-de-slop.md` |
+| Brief or write creative | `sops/14` and `sops/15`, then run `sops/16-de-slop.md`. For a quick brief, use the `static-ad` or `video-ad` skill in `.claude/skills/` |
+| Choose an ad format | `sops/22-format-library.md`, or `tools/formats.json` for the same list as data |
+| Name ads, campaigns or links | `sops/23-naming-convention.md` |
+| Find gaps in creative | `node tools/pick.js <saved map>`. A saved map comes from `tools/creative-map.html` |
+| Manage a big sale day | `sops/24-running-a-sale.md` |
 | The business sells through leads, not a cart | `sops/19-lead-generation.md`. Ask for CRM outcomes before judging any campaign |
 | An ad seems tired | `sops/05-creative-metrics.md`, with rolling reach from `sops/02-metric-definitions.md` |
 | Plan or price a sale | `sops/10-contribution-margin.md` |

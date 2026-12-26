@@ -248,7 +248,7 @@ The Axon pixel is how AXON learns which users convert. Without it, the algorithm
 1. **Start at a budget that can buy about 10 purchases a day,** with 3-5 creative sets
 2. **Let it run for 7-14 days** without changes. AXON needs a learning period.
 3. **Evaluate at the 14-day mark.** Is CPA or ROAS within acceptable range?
-4. **If yes:** Increase budget 10-19% a week and add new creative. Before any large step up, run a holdout.
+4. **If yes:** Increase budget 10-20% a week and add new creative. Before any large step up, run a holdout.
 5. **If no:** Check creative quality first. Then check pixel health. Then adjust optimization strategy (switch from purchase to ROAS or vice versa).
 6. **Scale creative before scaling budget.** More creative gives AXON more options to test. Scaling budget without new creative leads to fatigue faster.
 

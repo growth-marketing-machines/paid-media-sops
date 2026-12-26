@@ -221,7 +221,7 @@ However, "broad" does not mean "zero inputs." Here is how to think about it:
 **Budget rules:**
 - Minimum $50/day per ad group (TikTok's recommendation)
 - **Learning phase:** TikTok's pages disagree. The [current one](https://ads.tiktok.com/help/article/learning-phase?lang=en) says about 25 results or 7 days. An [older FAQ](https://ads.tiktok.com/resources/help/article/learning-phase-faq) says 50. Plan for 50
-- Raise budgets 10-19% a week, as in `/sops/12-weekly-optimization-cadence.md`
+- Raise budgets 10-20% a week, as in `/sops/12-weekly-optimization-cadence.md`
 - Allow 5-7 days after any change before evaluating
 
 ---
@@ -336,7 +336,7 @@ TikTok is a self-attributing network (SAN): third-party attribution tools (Stell
 1. **Start with only as many ad groups as you can fund,** at target CPA x 50 / 7 per day each. At a $30 CPA that is about $214 a day. Put 5-8 creative variations in each. If you cannot fund one, run one anyway and expect slower, noisier results
 2. **Let the learning phase complete** (7 days or 50 conversions)
 3. **Identify winning creative** (highest completion rate + lowest CPA)
-4. **Scale budget 10-19% a week** on winning ad groups, after the business check in SOP 12
+4. **Scale budget 10-20% a week** on winning ad groups, after the business check in SOP 12
 5. **Continuously add new creative:** scale creative volume before scaling budget
 6. **Launch new ad groups** with new creative angles rather than overloading one ad group
 
@@ -344,7 +344,7 @@ TikTok is a self-attributing network (SAN): third-party attribution tools (Stell
 
 | Mistake | Why It Hurts | Fix |
 |---|---|---|
-| Scaling budget 100%+ overnight | Can restart learning and spike CPA | Increase 10-19% a week |
+| Scaling budget 100%+ overnight | Can restart learning and spike CPA | Increase 10-20% a week |
 | Not refreshing creative | Fatigue kills performance within 2 weeks | New creative every 1-2 weeks |
 | Too many ad groups with tiny budgets | Each ad group starved of data | Consolidate: fewer ad groups, more budget each |
 | Changing targeting + budget + creative simultaneously | Cannot isolate what caused performance change | Change one variable at a time |

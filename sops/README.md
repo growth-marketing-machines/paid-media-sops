@@ -48,6 +48,8 @@ If you're new, read them in order. If you're a practitioner, use them as a refer
 |---|---|---|
 | 11 | [Creative Volume](11-creative-volume.md) | How many ads to run based on CPA and budget. Learning phase math. When budget is insufficient. |
 | 12 | [Weekly Optimization Cadence](12-weekly-optimization-cadence.md) | The 7-day optimization rhythm. Budget change thresholds. Exception cases (BFCM, launches). |
+| 24 | [Running a Sale](24-running-a-sale.md) | Hour-by-hour budget management for Black Friday, Cyber Monday and other big sale days. |
+| 23 | [Naming Convention](23-naming-convention.md) | One ad name for every platform, plus link tracking and how to fix a messy account. |
 | 21 | [Daily Store Data](21-daily-store-data.md) | The daily Shopify table we build for ecommerce brands: net sales, costs, new vs. returning, SKU, cohorts and sitewide conversion rate. |
 
 ### Creative Strategy and Copywriting
@@ -55,6 +57,7 @@ If you're new, read them in order. If you're a practitioner, use them as a refer
 | # | Document | Purpose |
 |---|---|---|
 | 14 | [Creative Strategy, Briefing, and Copywriting](14-creative-strategy-briefing-copywriting.md) | The full creative production system: the five diversity variables, pain/persona mapping, messaging angles, awareness stages, creative mechanics, hook writing, AIDA copywriting, review mining, and the measurement feedback loop. |
+| 22 | [Ad Format Library](22-format-library.md) | 41 formats with sketches, why each one stops people, and how to use them honestly. |
 | 15 | [Persuasion and Copywriting](15-persuasion-and-copywriting.md) | The direct-response classics in plain words, with prompts and checklists. |
 | 16 | [De-Slop](16-de-slop.md) | A ten-minute pass that removes AI tells from copy, design and creative. |
 

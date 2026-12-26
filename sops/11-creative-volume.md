@@ -34,6 +34,16 @@ Max active ads per ad set = Daily ad set budget / Average CPA
 | $1,000/day | $40 | 25 |
 | $2,000/day | $50 | 40 |
 
+**The floor is half a CPA.** One CPA per ad per day is the rule. If you need more ads live for a short test, half a CPA is the lowest we would go, and answers will take about twice as long.
+
+| Daily budget | CPA | At 1 CPA per ad | At half a CPA per ad |
+|---|---|---|---|
+| $1,000 | $500 | 2 ads | 4 ads |
+| $1,000 | $250 | 4 ads | 8 ads |
+| $1,000 | $80 | 12 ads | 25 ads |
+
+The [creative map](../tools/creative-map.html) does this math for you and shows which ads to add.
+
 ### Rule 2: The Ad Set Needs Enough Budget to Exit the Learning Phase
 
 Meta (and TikTok) require approximately 50 conversion events within a 7-day window for an ad set to exit the learning phase and enter stable optimization. Until this threshold is reached, performance is volatile and the algorithm is still figuring out who to show your ads to.

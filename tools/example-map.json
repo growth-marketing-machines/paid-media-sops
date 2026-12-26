@@ -1,0 +1,12 @@
+{
+ "budget": 1000,
+ "cpa": 80,
+ "min": 1,
+ "days": 7,
+ "persona": "night-reader ** | Reads after everyone is asleep\nhome-worker *** | On video calls all day\nstudent | Small desk, small budget\ngift-buyer * | Buying for someone else\nhobbyist | Paints, sews or builds at night\nnew-parent | Up at 3am, needs low light",
+ "angle": "easier-reading ** | Light lands on the page\nbetter-on-calls *** | You look awake on camera\nsaves-space | Clamps on, folds flat\nlooks-good | Nice enough to leave out\nbuy-it-once | Parts can be replaced",
+ "circumstance": "new-remote-job *** | First week working from home\ndark-evenings ** | Clocks just changed\njust-moved | Bare room, no lamps\nexam-weeks | Studying late\nbirthday-soon * | Needs a gift this week",
+ "format": "talking-demo **\nus-vs-them *\nhandwritten-note\ngrid\npoint-of-view\nstep-by-step\ncustomer-quote *\nprice-slash",
+ "rules": "price-slash + early\ngift-buyer + new-remote-job\ngift-buyer + exam-weeks\nhobbyist + better-on-calls\nstudent + new-remote-job\nnight-reader + new-remote-job\nnight-reader + better-on-calls\nnight-reader + exam-weeks\nhobbyist + exam-weeks\nhobbyist + new-remote-job\nhome-worker + exam-weeks\nhome-worker + birthday-soon\nexam-weeks + better-on-calls\nnew-parent + exam-weeks\nnew-parent + better-on-calls",
+ "ads": "home-worker_better-on-calls_new-remote-job_talking-demo_early_v1, 2940\nhome-worker_better-on-calls_new-remote-job_us-vs-them_early_v1, 1540\nhome-worker_better-on-calls_dark-evenings_talking-demo_middle_v2, 910\nnight-reader_easier-reading_dark-evenings_customer-quote_middle_v1, 630\nhome-worker_saves-space_just-moved_grid_middle_v1, 420\nstudent_saves-space_just-moved_step-by-step_middle_v1, 315\nhome-worker_looks-good_dark-evenings_price-slash_late_v1, 175\nnight-reader_easier-reading_dark-evenings_price-slash_late_v1, 70"
+}
