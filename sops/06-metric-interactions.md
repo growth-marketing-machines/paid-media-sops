@@ -81,7 +81,7 @@ Calculate the **marginal CPA**, which is the CPA of only the *incremental* conve
 
 The blended CPA rose from $50 to $57.69 (15% increase), which may seem acceptable. But the marginal CPA of the incremental 30 conversions is $83.33: 67% higher than baseline. The question is whether $83.33 per incremental conversion is profitable for the business.
 
-**Rule:** Always calculate marginal CPA when scaling. Blended CPA masks the true cost of growth. Scale in 10-19% increments and re-evaluate after 7 days at each new level.
+**Rule:** Always calculate marginal CPA when scaling. Blended CPA masks the true cost of growth. Scale in 10-20% increments and re-evaluate after 7 days at each new level.
 
 ---
 

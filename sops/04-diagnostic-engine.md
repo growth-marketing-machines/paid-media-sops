@@ -430,5 +430,5 @@ Blended CPA rose 20%. The conversions you added cost twice what the first 100 di
 **Action sequence:**
 1. Calculate the marginal CPA (not just the blended CPA). If the marginal CPA is within the brand's target CAC, continue scaling.
 2. If the marginal CPA is too high, scale back to the original budget and find efficiencies first (new creative, new audiences, better LP) before attempting to scale again.
-3. Scale in 10-19% weekly steps rather than 50% (`12-weekly-optimization-cadence.md`). Smaller steps let you see what the extra money did before you add more.
+3. Scale in 10-20% weekly steps rather than 50% (`12-weekly-optimization-cadence.md`). Smaller steps let you see what the extra money did before you add more.
 4. Check if the CPM increase is uniform across placements or concentrated in one. You may be able to scale on high-efficiency placements while capping low-efficiency ones.

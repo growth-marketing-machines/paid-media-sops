@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Creative Map</title>
+<style>
+:root{color-scheme:dark;--bg:#07080f;--map:#04050d;--panel:#171b25;--line:#2a3040;--ink:#eef0f5;--soft:#a4abbb;--accent:#ffd166;--idle:#5d6577}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:1560px;margin:0 auto;padding:22px 20px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:0 0 6px}p{margin:0 0 10px}.soft{color:var(--soft)}.small{font-size:13px}
+a{color:var(--accent)}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px}
+button{padding:7px 12px;cursor:pointer}button:hover{border-color:var(--soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select{padding:7px 9px}input[type=number]{width:110px}textarea{width:100%;padding:10px;font:13px/1.5 Menlo,Consolas,monospace;resize:vertical}
+label{font-size:13px;color:var(--soft)}label>input,label>select{display:block;margin-top:3px;color:var(--ink);font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}
+#verdict{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0 6px;font-size:17px}
+#notes{margin:6px 0 14px;padding-left:18px;color:var(--soft)}#notes li{margin:3px 0}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}
+[role=tab]{border:0;background:none;border-radius:0;color:var(--soft);padding:9px 14px;border-bottom:2px solid transparent}
+[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+#mapbox{position:relative;background:var(--map);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#map{display:block;width:100%;height:760px;cursor:grab}#map:focus-visible{outline-offset:-3px}#map.hit{cursor:pointer}
+#mapbox:fullscreen{border:0;border-radius:0;display:flex;flex-direction:column}#mapbox:fullscreen #map{flex:1;height:auto;min-height:0}
+#hud{position:absolute;left:14px;top:12px;font-size:14px;pointer-events:none;text-shadow:0 0 6px #04050d,0 0 6px #04050d}#hud b{font-size:26px;display:block;line-height:1.1}
+#zoom{position:absolute;right:12px;top:12px;display:flex;gap:6px}#zoom button{background:#0b0d16cc;padding:5px 11px}
+#legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+#legend i{display:inline-flex;width:17px;height:17px;border-radius:50%;margin-right:6px;vertical-align:-4px;font:700 10px/17px sans-serif;justify-content:center;color:#04050d}
+#legend .slot{border:2px solid #fff}#legend .dust{width:5px;height:5px;background:#8b94a8;vertical-align:2px}#legend .low{border:2px dashed #a4abbb}#legend .over{background:#8b94a8;opacity:.4}
+#tip{position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);background:#0b0d13;border:1px solid var(--soft);border-radius:10px;padding:12px;pointer-events:none;font-size:13px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}.card svg{width:96px;height:120px;display:block}.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0}
+.card dt{color:var(--soft)}.card dd{margin:0;overflow-wrap:anywhere}
+#pin{margin-bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}#pin .card{grid-template-columns:minmax(0,1fr)}#pin .card svg{width:120px;height:150px}#pin button{padding:4px 9px;margin:3px 4px 0 0}
+code{font:13px Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.side details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.side summary{padding:9px 12px;cursor:pointer;font-weight:600}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 44px 42px;gap:8px;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:5px 12px;font-size:13px;position:relative}
+.opt:hover{background:#1f2431}.opt[aria-pressed=true]{background:#2b3142;box-shadow:inset 3px 0 var(--accent)}.opt span:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}.opt .n{overflow-wrap:anywhere}
+.opt.zero{color:var(--soft)}.opt em{position:absolute;left:12px;bottom:1px;height:2px;background:var(--soft);border-radius:2px}
+.head{display:grid;grid-template-columns:1fr 44px 42px;gap:8px;padding:0 12px 3px;font-size:12px;color:var(--soft)}.head span:nth-child(n+2){text-align:right}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.warn{color:var(--accent)}[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#map{height:460px}#zoom{top:auto;right:8px;bottom:8px;left:auto}#mapbox{display:grid}#zoom{position:static;padding:8px;justify-content:flex-end;order:1}#legend{order:2}#full,#png{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Creative map</h1>
+<p class="soft">See which ideas your ads cover, where the money really goes, and which gaps to think about next. Your data stays in this browser. Nothing is uploaded.</p>
+<p id="demo" class="small warn" hidden>You are looking at a made-up lamp brand. <button id="blank" class="small">Start with my own brand</button></p>
+
+<div class="bar">
+  <label>Daily budget<input id="budget" type="number" min="0" step="any"></label>
+  <label>Average CPA<input id="cpa" type="number" min="0" step="any"></label>
+  <label>Each ad should get at least<select id="min"><option value="1">1 CPA a day (our rule)</option><option value="0.5">Half a CPA a day (the floor)</option></select></label>
+</div>
+<div id="verdict" role="status"></div>
+
+<div role="tablist" aria-label="Views">
+  <button role="tab" data-t="view-map">Map</button><button role="tab" data-t="view-opts">Options</button><button role="tab" data-t="view-ads">Ads</button><button role="tab" data-t="view-combos">Combinations</button>
+</div>
+
+<section id="view-map">
+  <div class="bar">
+    <label>Each patch is a<select id="group"></select></label>
+    <label>Color by<select id="color"></select></label>
+    <button id="clear" hidden>Clear filters</button>
+  </div>
+  <div class="grid">
+    <div>
+      <div id="mapbox"><canvas id="map" tabindex="0" role="img"></canvas><div id="hud"></div>
+        <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset">Reset</button><button id="full">Full screen</button><button id="png">Save picture</button></div>
+        <div id="legend"></div><div id="tip" hidden></div></div>
+      <p class="small soft" style="margin-top:8px">The center is the sale. Late-stage ads sit closest to it, middle-stage ads around them, and early-stage ads on the outside. Drag to move, pinch or press + to zoom, arrow keys to step through the ads.</p>
+      <ul id="notes" class="small"></ul>
+    </div>
+    <div class="side"><div id="pin" class="soft" aria-live="polite"></div><div id="side"></div></div>
+  </div>
+</section>
+
+<section id="view-opts" hidden>
+  <p>One option per line. Add <code>*</code>, <code>**</code> or <code>***</code> when reviews, surveys or past winners back it up. Anything after <code>|</code> is a note to yourself.</p>
+  <div class="cols" id="optboxes"></div>
+  <p class="small soft" id="total" style="margin-top:12px"></p>
+</section>
+
+<section id="view-ads" hidden>
+  <p class="small soft">The saved map is a small file with your options, budget and ads. The <code>/static-ad</code> and <code>/video-ad</code> skills read it to find your gaps.</p>
+  <p>Paste ad names and spend, or load an export from Meta, Google, TikTok or Pinterest. Names need the shape <code>persona_angle_circumstance_format_stage_version</code>.</p>
+  <div class="bar"><label>Days covered by this data<input id="days" type="number" min="1" step="1"></label><label>Load a CSV export or saved map<input id="file" type="file" accept=".csv,.tsv,.txt,.json"></label><button id="json">Save map for my AI assistant</button></div>
+  <textarea id="ads" rows="12" aria-label="Ad names and spend" spellcheck="false"></textarea>
+  <div id="adsum" style="margin-top:12px"></div>
+</section>
+
+<section id="view-combos" hidden>
+  <div class="bar"><label>Search<input id="q" type="search" placeholder="e.g. student talking-demo"></label><button id="csv">Download all as CSV</button></div>
+  <p class="small soft" id="ccount"></p><div class="scroll"><table id="ctable"></table></div>
+</section>
+</main>
+
+<script>/*CORE*/</script>
+<script>
+const SKETCH = /*SKETCHES*/{}, FORMATS = /*FORMATS*/{};
+const LABEL = { persona: 'Persona', angle: 'Angle', circumstance: 'Circumstance', format: 'Format', stage: 'Journey stage' };
+const HINT = { persona: 'Who is this for?', angle: 'Why would they buy?', circumstance: 'What is happening right now that makes them act?', format: 'What does it look like? Use the codes from the format library to see sketches.' };
+const COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'];
+const DEMO = {
+  budget: 1000, cpa: 80, min: 1, days: 7, demo: true,
+  persona: 'night-reader ** | Reads after everyone is asleep\nhome-worker *** | On video calls all day\nstudent | Small desk, small budget\ngift-buyer * | Buying for someone else\nhobbyist | Paints, sews or builds at night\nnew-parent | Up at 3am, needs low light',
+  angle: 'easier-reading ** | Light lands on the page\nbetter-on-calls *** | You look awake on camera\nsaves-space | Clamps on, folds flat\nlooks-good | Nice enough to leave out\nbuy-it-once | Parts can be replaced',
+  circumstance: 'new-remote-job *** | First week working from home\ndark-evenings ** | Clocks just changed\njust-moved | Bare room, no lamps\nexam-weeks | Studying late\nbirthday-soon * | Needs a gift this week',
+  format: 'talking-demo **\nus-vs-them *\nhandwritten-note\ngrid\npoint-of-view\nstep-by-step\ncustomer-quote *\nprice-slash',
+  rules: 'price-slash + early\ngift-buyer + new-remote-job\ngift-buyer + exam-weeks\nhobbyist + better-on-calls\nstudent + new-remote-job\nnight-reader + new-remote-job\nnight-reader + better-on-calls\nnight-reader + exam-weeks\nhobbyist + exam-weeks\nhobbyist + new-remote-job\nhome-worker + exam-weeks\nhome-worker + birthday-soon\nexam-weeks + better-on-calls\nnew-parent + exam-weeks\nnew-parent + better-on-calls',
+  ads: 'home-worker_better-on-calls_new-remote-job_talking-demo_early_v1, 2940\nhome-worker_better-on-calls_new-remote-job_us-vs-them_early_v1, 1540\nhome-worker_better-on-calls_dark-evenings_talking-demo_middle_v2, 910\nnight-reader_easier-reading_dark-evenings_customer-quote_middle_v1, 630\nhome-worker_saves-space_just-moved_grid_middle_v1, 420\nstudent_saves-space_just-moved_step-by-step_middle_v1, 315\nhome-worker_looks-good_dark-evenings_price-slash_late_v1, 175\nnight-reader_easier-reading_dark-evenings_price-slash_late_v1, 70'
+};
+const BLANK = { budget: '', cpa: '', min: 1, days: 7, demo: false, persona: '', angle: '', circumstance: '', format: '', rules: '', ads: '' };
+const KEY = 'creative-map-v1', $ = id => document.getElementById(id), MAXIDEAS = 60, MAXDUST = 2400;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => n.toLocaleString(undefined, { maximumFractionDigits: n < 10 ? 2 : 0 });
+const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
+const load = () => { try { return Object.assign({}, BLANK, JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } };
+let S = (() => { try { return localStorage.getItem(KEY) ? load() : null; } catch (e) { return null; } })() || Object.assign({}, DEMO);
+let view = { group: 'persona', color: 'persona', filter: {}, pinned: null, tab: 'view-map' }, M = {}, idc = 0;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private window: the map still works, it just forgets */ } };
+
+function compute() {
+  const options = {}; for (const k of VARS) options[k] = k === 'stage' ? STAGES.map(code => ({ code, stars: 0, note: '' })) : parseOptions(S[k]);
+  const parsed = parseAds(S.ads), acc = readAccount(parsed.ads, Math.max(1, +S.days || 1)), added = [];
+  for (const a of acc.live) for (const k of VARS) if (!options[k].some(o => o.code === a[k])) { options[k].push({ code: a[k], stars: 0, note: '', extra: true }); added.push([k, a[k]]); }
+  const n = slots(+S.budget, +S.cpa, +S.min), rules = parseRules(S.rules), open = n ? Math.max(0, n - acc.live.length - acc.unread.length) : 0;
+  const total = comboCount(options), show = open ? Math.min(open, MAXIDEAS) : 3, floor = +S.cpa * 0.5;
+  const ideas = total && total <= 200000 ? suggest(options, acc.live, rules, show, view.filter) : [];
+  for (const a of acc.live) a.low = floor > 0 && a.daily < floor;
+  acc.live.forEach((a, i) => { a.over = !!n && i >= n; });
+  M = { options, parsed, ...acc, added, n, open, total, ideas, rules, floor, tally: tally(acc.live, options), twins: nearTwins(acc.live) };
+}
+
+function verdict() {
+  const b = +S.budget, c = +S.cpa, m = +S.min, live = M.live.length + M.unread.length, notes = [];
+  if (!M.n) $('verdict').textContent = 'Enter a daily budget and an average CPA to see how many ads you have room for.';
+  else {
+    const math = `${money(b)} a day ÷ ${money(c)} CPA${m === 1 ? '' : ' × ' + m} = room for ${plural(M.n, 'ad')}.`.replace(/÷ (.*?) CPA × (.*?) =/, '÷ ($1 CPA × $2) =');
+    const rest = live > M.n ? ` You have ${live} live, which is ${live - M.n} too many.` : live === M.n ? ` You have ${live} live, so you are full.` : ` You have ${live} live, so ${plural(M.open, 'slot')} ${M.open === 1 ? 'is' : 'are'} open.`;
+    $('verdict').textContent = math + rest;
+    if (b < c * m) notes.push('The budget does not cover the minimum for even one ad. Run one, and expect answers to take weeks.');
+    const monthly = b / c * 30;
+    if (monthly < 200) notes.push(`At this CPA you would get about ${Math.round(monthly)} conversions a month. Under roughly 200, keep 2 to 4 ads live and put one ad in each ad set, whatever the math allows.`);
+    if (M.n > 40) notes.push(`${M.n} is a ceiling, not a target. Hold 3 to 6 different ads per ad set and add more only when you have more real ideas.`);
+    if (M.open > MAXIDEAS) notes.push(`The map lights the first ${MAXIDEAS} open slots, not all ${M.open}.`);
+    if (!M.open) notes.push('No open slots. The white rings are ideas to swap in when a live ad has had its fair test and missed.');
+  }
+  if (M.live.length > 1) {
+    const t = M.live.reduce((s, a) => s + a.daily, 0), e = effectiveAds(M.live);
+    notes.push(`${plural(M.live.length, 'live ad')}, but spend behaves like ${e.toFixed(1)} equal ones. The top ad takes ${Math.round(M.live[0].daily / t * 100)}%.`);
+    if (+S.budget > 0 && Math.abs(t / +S.budget - 1) > 0.25) notes.push(`Your ads spent ${money(t)} a day in this data, but the budget above says ${money(+S.budget)}. That is fine if you are planning a change. If not, check the budget and the number of days.`);
+  }
+  const low = M.live.filter(a => a.low).length;
+  if (low) notes.push(`${plural(low, 'ad')} (dashed ring) ${low === 1 ? 'gets' : 'get'} less than half a CPA a day. That is too little to call ${low === 1 ? 'it a loser' : 'them losers'}.`);
+  if (M.twins.length) notes.push(`${plural(M.twins.length, 'pair')} of near twins, joined by a yellow line. The two ads differ in one variable or none, so treat each pair as one idea.`);
+  if (M.unread.length) notes.push(`${plural(M.unread.length, 'live ad')} could not be placed because the name does not fit the pattern. See the Ads tab.`);
+  if (M.total > 200000) notes.push('More than 200,000 combinations. Trim your options to get ideas.');
+  else if (!M.total) notes.push('Fill in the Options tab to get ideas.');
+  else if (!M.ideas.length) notes.push('No idea fits these filters and rules.');
+  $('notes').innerHTML = notes.map(x => `<li>${esc(x)}</li>`).join('');
+  $('demo').hidden = !S.demo;
+}
+
+// A color belongs to an option, not to its rank, so filtering never repaints the map.
+function hue(k, code) { const i = M.options[k].findIndex(o => o.code === code); return { i, c: i >= 0 && i < COLORS.length ? COLORS[i] : '#c3c9d6' }; }
+const match = a => VARS.every(k => !view.filter[k] || view.filter[k] === a[k]);
+
+function sketch(code) {
+  if (!Object.hasOwn(SKETCH, code)) return '';
+  const id = 'clip' + (++idc); return SKETCH[code].replace('id="f"', `id="${id}"`).replace('url(#f)', `url(#${id})`);
+}
+function card(a, full) {
+  const live = a.daily > 0, idea = !live, fmt = Object.hasOwn(FORMATS, a.format) ? FORMATS[a.format] : null, note = k => full && (M.options[k].find(o => o.code === a[k]) || {}).note;
+  let h = `<div class="card">${sketch(a.format) || '<span></span>'}<div><h2>${live ? 'Live ad' : a.slot ? (M.open ? 'Open slot: try this next' : 'Idea to swap in') : 'Possible, not live'}</h2><dl>` +
+    VARS.map(k => `<dt>${LABEL[k]}</dt><dd>${esc(a[k])}${note(k) ? `<br><span class="soft">${esc(note(k))}</span>` : ''}</dd>`).join('') + '</dl>';
+  if (a.why && full) h += `<p class="soft" style="margin-top:8px">${a.why.map(esc).join(' ')}</p>`;
+  if (live) h += `<p style="margin-top:8px">${money(a.daily)} a day${+S.cpa > 0 ? `, or ${(a.daily / +S.cpa).toFixed(1)} CPAs` : ''}.${a.low ? ' <span class="warn">Too little to judge yet.</span>' : ''}${a.over ? ' <span class="warn">You have more ads live than the budget can fund.</span>' : ''}</p>`;
+  if (full) h += `<p><code>${esc(a.name)}</code> <button data-copy="${esc(a.name)}">Copy name</button></p>` + (idea ? `<p><button data-copy="/${fmt && fmt.type === 'video' ? 'video' : 'static'}-ad ${esc(a.name)}">Copy brief command</button></p>` + '<p class="small soft">Before you brief it: would this person really be in this situation, and do you have a real review, survey answer or ticket that says so? If not, skip it.</p>' : '');
+  return h + '</div></div>';
+}
+
+// ---------- the galaxy ----------
+// Where a star sits: patch = the "each patch" option, ring = journey stage, spoke inside the patch = angle.
+// The same combination always lands on the same spot, so changing the budget lights stars without moving any.
+const RING = { late: [0.13, 0.31], middle: [0.41, 0.62], early: [0.72, 0.98] };
+let G = { ideas: [], dust: [], hubs: [] }, cam = { z: 1, x: 0, y: 0 }, old = {}, born = 0, hover = null, frame = 0;
+const cv = $('map'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const spoke = () => (view.group === 'angle' ? 'persona' : 'angle');
+
+function place(a) {
+  const g = M.options[view.group], k = M.options[spoke()], i = g.findIndex(o => o.code === a[view.group]), j = k.findIndex(o => o.code === a[spoke()]);
+  const w = 2 * Math.PI / g.length, cell = w * 0.86 / k.length, rnd = rng(hash(VARS.map(v => a[v]).join('_'))), n = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
+  const [lo, hi] = RING[a.stage], t = -Math.PI / 2 + w * i + w * 0.07 + cell * (j + 0.5 + n() * 1.15), r = (lo + hi) / 2 + n() * (hi - lo) * 0.95;
+  return { x: Math.cos(t) * r, y: Math.sin(t) * r };
+}
+
+function build() {
+  const code = a => VARS.map(k => a[k]).join('_'), used = new Set([...M.live, ...M.ideas].map(code));
+  G = { ideas: M.ideas, dust: [], hubs: [], stars: [] };
+  for (const a of M.ideas) { a.slot = true; }
+  const groups = M.options[view.group], spokes = M.options[spoke()];
+  if (M.total && M.total <= 200000) for (const c of combos(M.options)) {
+    const id = code(c);
+    if (M.total > MAXDUST && hash(id + '*') % M.total >= MAXDUST) continue;
+    if (used.has(id) || ruledOut(c, M.rules)) continue;
+    c.name = id + '_v1'; Object.assign(c, place(c)); G.dust.push(c);
+  }
+  const w = 2 * Math.PI / Math.max(1, groups.length);
+  groups.forEach((g, i) => spokes.forEach((k, j) => {
+    const t = -Math.PI / 2 + w * i + w * 0.07 + w * 0.86 / spokes.length * (j + 0.5);
+    for (const st of STAGES) { const r = (RING[st][0] + RING[st][1]) / 2; G.hubs.push({ g: g.code, k: k.code, st, i, j, x: Math.cos(t) * r, y: Math.sin(t) * r }); }
+  }));
+  G.hub = {}; for (const h of G.hubs) G.hub[h.g + '|' + h.k + '|' + h.st] = h;
+  for (const a of [...M.live, ...M.ideas]) Object.assign(a, place(a));
+  // Star area follows spend. Then push the big ones apart so none hides another.
+  const big = M.live.length ? M.live[0].daily : 1, sum = M.live.reduce((s, a) => s + a.daily, 0) || 1, u = Math.min(30 / Math.sqrt(big), 62 / Math.sqrt(sum));
+  for (const a of M.live) a.r = Math.max(6, Math.sqrt(a.daily) * u); for (const a of M.ideas) a.r = 8;
+  const px = 300, all = [...M.live, ...M.ideas];
+  for (let n = 0; n < 60; n++) for (let i = 0; i < all.length; i++) for (let j = 0; j < i; j++) {
+    const a = all[i], b = all[j]; if (i >= M.live.length && j >= M.live.length) continue;
+    const dx = a.x - b.x || 1e-3, dy = a.y - b.y, q = Math.hypot(dx, dy), need = (a.r + b.r + 7) / px;
+    if (q < need) { const m = (need - q) / q, share = i >= M.live.length ? 1 : 0.5; a.x += dx * m * share; a.y += dy * m * share; if (share < 1) { b.x -= dx * m * share; b.y -= dy * m * share; } }
+  }
+  const now = {}; for (const a of all) now[a.name + (a.slot ? '+' : '')] = a.r;
+  for (const a of all) { const id = a.name + (a.slot ? '+' : ''); a.from = id in old ? old[id] : 0; }
+  old = now; born = still.matches ? 0 : performance.now(); hover = null; $('tip').hidden = true;
+  $('hud').innerHTML = M.n ? `<b>${M.n.toLocaleString()}</b>${M.n === 1 ? 'ad fits' : 'ads fit'} this budget<br>${M.live.length + M.unread.length} live, ${M.open} open${M.live.length > M.n ? `, <span class="warn">${M.live.length - M.n} too many</span>` : ''}` : 'Enter a budget and a CPA';
+  cv.setAttribute('aria-label', `Galaxy map. ${M.live.length} live ads, ${M.open} open slots. Use the arrow keys to step through them. The Ads tab lists the same ads as a table.`);
+  const opts = M.options[view.color].map((o, i) => [o, i]);
+  $('legend').innerHTML = opts.slice(0, 12).map(([o, i]) => `<span><i style="background:${hue(view.color, o.code).c}">${i + 1}</i>${esc(o.code)}</span>`).join('') +
+    `<span><i style="background:#c3c9d6;box-shadow:0 0 8px #c3c9d6"></i>live, bigger = more spend</span><span><i class="slot"></i>${M.open ? 'open slot, try next' : 'idea to swap in'}</span>` +
+    (M.live.some(a => a.low) ? '<span><i class="low"></i>under half a CPA a day</span>' : '') + (M.live.some(a => a.over) ? '<span><i class="over"></i>more than the budget can fund</span>' : '') +
+    `<span><i class="dust"></i>possible, not live${G.dust.length < M.total - used.size && M.total > MAXDUST ? ' (a sample)' : ''}</span>`;
+  paint();
+}
+
+const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+function geometry() { const W = cv.clientWidth, H = cv.clientHeight, base = Math.min(W / 2.5, H / 2.42); return { W, H, sx: base * Math.min(1.28, Math.max(1, W / 2.75 / base)) * cam.z, sy: base * cam.z, cx: W / 2 + cam.x, cy: H / 2 + cam.y, big: Math.min(1, base / 260) * Math.sqrt(cam.z) }; }
+function paint() { cancelAnimationFrame(frame); frame = requestAnimationFrame(tick); }
+let sky = null;
+function tick(t) {
+  const age = born ? (t - born) / 700 : 1, g = geometry(); if (!g.W) return;
+  const dpr = Math.min(3, devicePixelRatio || 1); if (cv.width !== Math.round(g.W * dpr) || cv.height !== Math.round(g.H * dpr)) { cv.width = Math.round(g.W * dpr); cv.height = Math.round(g.H * dpr); }
+  const c = cv.getContext('2d');
+  const sig = [cv.width, cv.height, cam.z, cam.x, cam.y].join(); if (!sky || sky.sig !== sig || sky.G !== G) { const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height; const k = o.getContext('2d'); k.scale(dpr, dpr); backdrop(k, g); sky = { sig, G, o }; }
+  c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(sky.o, 0, 0); c.scale(dpr, dpr); stars(c, g, Math.min(1, Math.max(0, age)));
+  if (age < 1) frame = requestAnimationFrame(tick); else born = 0;
+}
+const at = (g, a) => [g.cx + a.x * g.sx, g.cy + a.y * g.sy];
+function glow(c, x, y, r, hex, a) { const q = c.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgba(hex, a)); q.addColorStop(0.35, rgba(hex, a * 0.35)); q.addColorStop(1, rgba(hex, 0)); c.fillStyle = q; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+const line = (c, a, b) => { c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); };
+
+function backdrop(c, g) {
+  c.fillStyle = '#04050d'; c.fillRect(0, 0, g.W, g.H);
+  const far = rng(7); for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(200,210,255,${0.08 + far() * 0.3})`; const z = far() < 0.9 ? 1 : 1.7; c.fillRect(far() * g.W, far() * g.H, z, z); }
+  const groups = M.options[view.group], w = 2 * Math.PI / Math.max(1, groups.length), tint = (group, i) => (view.color === view.group ? hue(view.group, group.code).c : '#66708c');
+  c.globalCompositeOperation = 'lighter';
+  groups.forEach((o, i) => { if (view.filter[view.group] && view.filter[view.group] !== o.code) return; const t = -Math.PI / 2 + w * (i + 0.5); for (const [r, s, a] of [[0.74, 0.62, 0.34], [0.42, 0.4, 0.26]]) { const [x, y] = at(g, { x: Math.cos(t) * r, y: Math.sin(t) * r }); glow(c, x, y, s * g.sy * Math.min(1.25, 0.65 + w / 2.6), tint(o, i), a); } });
+  glow(c, g.cx, g.cy, 0.3 * g.sy, '#fff1cf', 0.5); glow(c, g.cx, g.cy, 0.09 * g.sy, '#ffffff', 0.9);
+  c.globalCompositeOperation = 'source-over';
+  c.lineWidth = 1; for (const r of [0.36, 0.67, 1.04]) { c.strokeStyle = 'rgba(190,200,230,.13)'; c.beginPath(); c.ellipse(g.cx, g.cy, r * g.sx, r * g.sy, 0, 0, 7); c.stroke(); }
+  c.globalCompositeOperation = 'lighter';
+  // Spokes: each angle runs from the outer ring in to the sale.
+  for (const h of G.hubs) {
+    const on = (!view.filter[view.group] || view.filter[view.group] === h.g) && (!view.filter[spoke()] || view.filter[spoke()] === h.k);
+    c.strokeStyle = rgba(tint({ code: h.g }), on ? 0.3 : 0.05); c.lineWidth = 0.9;
+    const next = h.st === 'early' ? G.hub[h.g + '|' + h.k + '|middle'] : h.st === 'middle' ? G.hub[h.g + '|' + h.k + '|late'] : { x: 0, y: 0 }; line(c, at(g, h), at(g, next));
+    const side = G.hubs.find(q => q.i === h.i && q.j === h.j + 1 && q.st === h.st); if (side) { c.strokeStyle = rgba(tint({ code: h.g }), on ? 0.16 : 0.03); line(c, at(g, h), at(g, side)); }
+  }
+  for (const a of G.dust) {
+    const on = match(a), p = at(g, a), col = hue(view.color, a[view.color]).c, h = G.hub[a[view.group] + '|' + a[spoke()] + '|' + a.stage], v = hash(a.name) % 100 / 100;
+    c.lineWidth = 0.6; c.strokeStyle = rgba(col, on ? 0.13 : 0.02); line(c, p, at(g, h));
+    c.fillStyle = rgba(col, on ? 0.5 + v * 0.45 : 0.07); c.beginPath(); c.arc(p[0], p[1], (1 + v * v * 1.6) * Math.max(0.8, g.big), 0, 7); c.fill();
+  }
+  for (const h of G.hubs) { c.fillStyle = rgba(tint({ code: h.g }), 0.75); c.beginPath(); c.arc(...at(g, h), 2.1 * g.big, 0, 7); c.fill(); }
+  c.globalCompositeOperation = 'source-over';
+}
+
+function label(c, text, x, y, W, H, size, col, weight) {
+  c.font = `${weight || 600} ${size}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const w = c.measureText(text).width / 2 + 8; x = Math.max(w, Math.min(W - w, x)); y = Math.max(size, Math.min(H - size, y));
+  c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = 'rgba(4,5,13,.85)'; c.strokeText(text, x, y); c.fillStyle = col; c.fillText(text, x, y);
+}
+const ease = p => 1 - Math.pow(1 - p, 3);
+
+function stars(c, g, age) {
+  const all = [...M.live, ...M.ideas], pos = new Map(all.map(a => [a, at(g, a)]));
+  c.lineWidth = 2; c.strokeStyle = '#ffd166'; for (const [i, j] of M.twins) if (match(M.live[i]) && match(M.live[j])) line(c, pos.get(M.live[i]), pos.get(M.live[j]));
+  all.forEach((a, n) => {
+    const p = a.from ? ease(age) : ease(Math.max(0, Math.min(1, age * 1.8 - (a.slot ? Math.min(0.8, (n - M.live.length) * 0.03) : 0)))), r = (a.from + (a.r - a.from) * p) * g.big, on = match(a) ? 1 : 0.12, [x, y] = pos.get(a), col = hue(view.color, a[view.color]).c;
+    if (r <= 0.3) return;
+    const h = G.hub[a[view.group] + '|' + a[spoke()] + '|' + a.stage]; c.globalAlpha = on; c.lineWidth = 1.2; c.strokeStyle = rgba(a.slot ? '#ffffff' : col, a.slot ? 0.3 : 0.6); if (h) line(c, [x, y], at(g, h));
+    if (a.slot) {
+      glow(c, x, y, r * 3.2, '#ffffff', 0.3 + 0.6 * (1 - p)); c.fillStyle = '#04050d'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      c.lineWidth = 2; c.strokeStyle = '#ffffff'; c.stroke(); c.fillStyle = col; c.beginPath(); c.arc(x, y, r * 0.42, 0, 7); c.fill();
+    } else {
+      const f = a.over ? 0.35 : 1; c.globalAlpha = on * f;
+      c.globalCompositeOperation = 'lighter'; if (!a.over) glow(c, x, y, r * 3.4 + 8, col, 0.75); c.globalCompositeOperation = 'source-over';
+      const q = c.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, '#ffffff'); q.addColorStop(0.32, rgba(col, 1)); q.addColorStop(1, rgba(col, 1)); c.fillStyle = q; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      if (r > 13 && !a.over) { c.strokeStyle = rgba('#ffffff', 0.55); c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, r * 1.18, 0, 7); c.stroke(); c.strokeStyle = rgba(col, 0.5); c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, r * 1.38, 0, 7); c.stroke(); }
+      if (a.low) { c.globalAlpha = on; c.setLineDash([3, 3]); c.strokeStyle = '#c3c9d6'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, r + 4, 0, 7); c.stroke(); c.setLineDash([]); }
+      c.globalAlpha = on; if (view.color !== view.group && r > 8) { c.font = '700 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#04050d'; c.fillText(hue(view.color, a[view.color]).i + 1, x, y + 0.5); }
+    }
+    c.globalAlpha = 1;
+  });
+  const mark = (a, w) => { if (!a) return; const [x, y] = at(g, a); c.strokeStyle = '#ffd166'; c.lineWidth = w; c.beginPath(); c.arc(x, y, (a.r || 3) * g.big + 6, 0, 7); c.stroke(); };
+  mark(view.pinned, 2.5); mark(hover, 1.5);
+  const groups = M.options[view.group], w = 2 * Math.PI / Math.max(1, groups.length), small = g.W < 600;
+  if (cam.z >= 1.7) for (const h of G.hubs) if (h.st === 'middle' && match({ [view.group]: h.g, [spoke()]: h.k, ...Object.fromEntries(VARS.filter(v => v !== view.group && v !== spoke()).map(v => [v, view.filter[v]])) })) { const [x, y] = at(g, { x: h.x * 1.27, y: h.y * 1.27 }); if (x > 0 && x < g.W && y > 0 && y < g.H) label(c, h.k, x, y, g.W, g.H, 11, '#c3c9d6', 500); }
+  groups.forEach((o, i) => { const t = -Math.PI / 2 + w * (i + 0.5), m = M.tally[view.group].find(q => q.code === o.code), [x, y] = at(g, { x: Math.cos(t) * 1.13, y: Math.sin(t) * 1.13 }); if (cam.z > 1.2 && (x < 0 || x > g.W || y < 0 || y > g.H)) return; label(c, o.code, x, y - 8, g.W, g.H - 16, small ? 12 : 15, '#fff', 700); label(c, m.ads ? `${plural(m.ads, 'ad')}, ${Math.round(m.share * 100)}% of spend` : 'nothing live', x, y + 9, g.W, g.H, small ? 10 : 12, '#a4abbb', 500); });
+  if (groups.length) for (const [st, r] of [['late', 0.36], ['middle', 0.67], ['early', 1.04]]) { const [x, y] = at(g, { x: 0, y: -r }); if (y > 0) label(c, st, x, y, g.W, g.H, 12, '#ffd166', 600); }
+  if (!all.length && !G.dust.length) label(c, 'Add your options and ads in the tabs above, and your galaxy forms here.', g.W / 2, g.H / 2, g.W, g.H, 15, '#eef0f5', 500);
+}
+
+function find(x, y) {
+  const g = geometry(); let best = null, bd = Infinity;
+  for (const [list, pad] of [[[...M.live, ...M.ideas], 5], [G.dust, 7]]) { for (const a of list) { if (!match(a)) continue; const [ax, ay] = at(g, a), q = Math.hypot(ax - x, ay - y) - (a.r || 1) * g.big; if (q < pad && q < bd) { bd = q; best = a; } } if (best) return best; }
+  return null;
+}
+function tip(a) {
+  const t = $('tip'); hover = a; paint(); if (!a) { t.hidden = true; return; }
+  t.innerHTML = card(a); t.hidden = false; const g = geometry(), [x, y] = at(g, a), r = (a.r || 2) * g.big + 14, w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.max(8, x + r + w < g.W - 8 ? x + r : x - r - w) + 'px'; t.style.top = Math.max(8, Math.min(g.H - h - 8, y - h / 2)) + 'px';
+}
+function zoom(f, x, y) { const g = geometry(), z = Math.max(1, Math.min(8, cam.z * f)), k = z / cam.z; x = x == null ? g.W / 2 : x; y = y == null ? g.H / 2 : y; cam.x = x - g.W / 2 - (x - g.W / 2 - cam.x) * k; cam.y = y - g.H / 2 - (y - g.H / 2 - cam.y) * k; cam.z = z; hold(); }
+function hold() { const g = geometry(), mx = g.W * (cam.z - 1) / 2 + 1, my = g.H * (cam.z - 1) / 2 + 1; cam.x = Math.max(-mx, Math.min(mx, cam.x)); cam.y = Math.max(-my, Math.min(my, cam.y)); if (cam.z === 1) cam.x = cam.y = 0; cv.style.touchAction = cam.z > 1 ? 'none' : 'pan-y'; $('tip').hidden = true; hover = null; paint(); }
+const spot = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+function keep(a) { view.pinned = a; pinned(a); paint(); }
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false }; });
+cv.addEventListener('pointermove', e => {
+  if (drag && e.buttons) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 4) drag.moved = true; if (drag.moved && cam.z > 1) { cam.x = drag.cx + dx; cam.y = drag.cy + dy; hold(); } return; }
+  const a = find(...spot(e)); cv.classList.toggle('hit', !!a); if (a !== hover) tip(a);
+});
+cv.addEventListener('pointerleave', () => tip(null));
+cv.addEventListener('click', e => { const moved = drag && drag.moved; drag = null; if (moved) return; const a = find(...spot(e)); if (a) keep(a); });
+cv.addEventListener('dblclick', e => zoom(1.8, ...spot(e)));
+cv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.01), ...spot(e)); }, { passive: false });
+cv.addEventListener('keydown', e => {
+  const all = [...M.live, ...M.ideas].filter(match), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (d && all.length) { e.preventDefault(); const i = all.indexOf(view.pinned); keep(all[i < 0 ? 0 : (i + d + all.length) % all.length]); }
+  else if (e.key === '+' || e.key === '=') zoom(1.4); else if (e.key === '-') zoom(1 / 1.4);
+});
+$('zin').onclick = () => zoom(1.5); $('zout').onclick = () => zoom(1 / 1.5); $('zreset').onclick = () => { cam = { z: 1, x: 0, y: 0 }; hold(); };
+$('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else $('mapbox').requestFullscreen().catch(() => { $('full').textContent = 'Not available here'; }); };
+document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+$('png').onclick = () => cv.toBlob(b => give(b, 'creative-map.png'));
+function pinned(a) { const p = $('pin'); p.classList.toggle('soft', !a); p.innerHTML = a ? card(a, true) : 'Hover over a star to see what it is. Click it to keep it here.'; }
+
+function side() {
+  const shut = new Set([...document.querySelectorAll('#side details:not([open])')].map(d => d.dataset.k));
+  $('side').innerHTML = VARS.map(k => `<details data-k="${k}"${shut.has(k) ? '' : ' open'}><summary>${LABEL[k]}</summary><div class="head"><span></span><span>ads</span><span>spend</span></div>` +
+    M.tally[k].map(o => `<button class="opt${o.ads ? '' : ' zero'}" data-k="${k}" data-v="${esc(o.code)}" aria-pressed="${view.filter[k] === o.code}"><span class="n">${esc(o.code)}${o.extra ? ' <span class="warn">(not in Options)</span>' : ''}</span><span>${o.ads}</span><span>${Math.round(o.share * 100)}%</span><em style="width:calc((100% - 24px)*${o.share.toFixed(3)})"></em></button>`).join('') + '</details>').join('');
+  $('clear').hidden = !Object.values(view.filter).some(Boolean);
+}
+
+function adsTab() {
+  const p = M.parsed, bits = [`${plural(M.live.length, 'live ad')} read.`];
+  if (M.off.length) bits.push(`${plural(M.off.length, 'ad')} with no spend left out.`);
+  if (p.bad) bits.push(`${plural(p.bad, 'line')} had no spend number and ${p.bad === 1 ? 'was' : 'were'} skipped.`);
+  let h = `<p>${bits.join(' ')}</p>`;
+  if (M.added.length) h += `<p class="warn">Not in your Options, so check for typos: ${esc([...new Set(M.added.map(([k, v]) => `${v} (${LABEL[k].toLowerCase()})`))].join(', '))}</p>`;
+  if (M.unread.length) h += `<h2>Names that do not fit</h2><ul>${M.unread.map(a => `<li><code>${esc(a.name)}</code> <span class="soft">${esc(a.why)}, ${money(a.daily)} a day</span></li>`).join('')}</ul>`;
+  if (M.live.length) h += `<div class="scroll"><table><tr>${VARS.map(k => `<th>${LABEL[k]}</th>`).join('')}<th>Version</th><th class="r">A day</th><th class="r">CPAs a day</th></tr>${M.live.map(a => `<tr>${VARS.map(k => `<td>${esc(a[k])}</td>`).join('')}<td>${esc(a.version)}</td><td class="r">${money(a.daily)}</td><td class="r">${+S.cpa > 0 ? (a.daily / +S.cpa).toFixed(1) : ''}</td></tr>`).join('')}</table></div>`;
+  $('adsum').innerHTML = h;
+}
+
+function status(c) {
+  const m = M.live.filter(a => differ(a, c) === 0);
+  return m.length ? { s: 'live', d: m.reduce((t, a) => t + a.daily, 0) } : { s: ruledOut(c, M.rules) ? 'ruled out' : 'not live', d: 0 };
+}
+function combosTab() {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), rows = []; let hits = 0;
+  if (M.total <= 200000) for (const c of combos(M.options)) { const t = VARS.map(k => c[k]).join(' '); if (words.every(w => t.includes(w))) { hits++; if (rows.length < 200) rows.push(c); } }
+  $('ccount').textContent = M.total > 200000 ? `${M.total.toLocaleString()} combinations is too many to list. Trim your options.` : `${hits.toLocaleString()} of ${M.total.toLocaleString()} combinations${hits > 200 ? ', showing the first 200' : ''}. This is the whole map, not a to-do list.`;
+  $('ctable').innerHTML = `<tr>${VARS.map(k => `<th>${LABEL[k]}</th>`).join('')}<th>Status</th><th class="r">Spend a day</th></tr>` + rows.map(c => { const s = status(c); return `<tr>${VARS.map(k => `<td>${esc(c[k])}</td>`).join('')}<td>${s.s}</td><td class="r">${s.d ? money(s.d) : ''}</td></tr>`; }).join('');
+}
+function download() {
+  if (M.total > 200000) return;
+  const out = [VARS.join(',') + ',status,spend_per_day,ad_name']; for (const c of combos(M.options)) { const s = status(c); out.push([...VARS.map(k => c[k]), s.s, s.d.toFixed(2), VARS.map(k => c[k]).join('_') + '_v1'].join(',')); }
+  give(new Blob([out.join('\n')], { type: 'text/csv' }), 'creative-combinations.csv');
+}
+function give(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+
+function render() {
+  compute(); verdict(); side(); adsTab();
+  $('total').textContent = M.total ? `${VARS.map(k => M.options[k].length).join(' × ')} = ${M.total.toLocaleString()} combinations. You only ever see the few your budget has room for.` : 'Add at least one option to every box.';
+  if (view.tab === 'view-map') { build(); const keep = view.pinned && [...M.live, ...G.ideas, ...G.dust].find(a => a.name === view.pinned.name); view.pinned = keep || null; pinned(keep); }
+  if (view.tab === 'view-combos') combosTab();
+}
+function fill() {
+  for (const k of ['budget', 'cpa', 'min', 'days', 'ads']) $(k).value = S[k];
+  $('optboxes').innerHTML = ['persona', 'angle', 'circumstance', 'format'].map(k => `<div><h2>${LABEL[k]}</h2><p class="small soft">${HINT[k]}</p><textarea rows="9" data-opt="${k}" aria-label="${LABEL[k]} options" spellcheck="false">${esc(S[k])}</textarea></div>`).join('') +
+    `<div><h2>Never pair these</h2><p class="small soft">Two or more options joined with +, one rule per line.</p><textarea rows="9" data-opt="rules" aria-label="Pairs to rule out" spellcheck="false">${esc(S.rules)}</textarea></div>`;
+}
+function tab(id) { view.tab = id; document.querySelectorAll('[role=tab]').forEach(b => { const on = b.dataset.t === id; b.setAttribute('aria-selected', on); $(b.dataset.t).hidden = !on; }); render(); }
+let timer; const edited = () => { S.demo = false; save(); clearTimeout(timer); timer = setTimeout(render, 200); };
+
+for (const k of ['group', 'color']) { $(k).innerHTML = VARS.filter(v => k === 'color' || v !== 'stage').map(v => `<option value="${v}">${LABEL[v]}</option>`).join(''); $(k).value = view[k]; $(k).onchange = e => { view[k] = e.target.value; if (k === 'group') $('color').value = view.color = view.group; render(); }; }
+for (const k of ['budget', 'cpa', 'min', 'days', 'ads']) $(k).addEventListener('input', e => { S[k] = e.target.value; if (k === 'ads') { const d = parseAds(S.ads).days; if (d) S.days = $('days').value = d; } edited(); });
+$('optboxes').addEventListener('input', e => { S[e.target.dataset.opt] = e.target.value; edited(); });
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; const b = new Uint8Array(await f.arrayBuffer());
+  // Google Ads can export UTF-16.
+  const text = new TextDecoder(b[0] === 0xff && b[1] === 0xfe ? 'utf-16le' : 'utf-8').decode(b); e.target.value = '';
+  const sorry = m => { render(); $('adsum').insertAdjacentHTML('afterbegin', `<p class="warn" role="alert">${m} Nothing was changed.</p>`); };
+  if (/^\s*\{/.test(text)) {
+    let j; try { j = JSON.parse(text); } catch (x) { return sorry('That file is not a saved map.'); }
+    if (!VARS.some(k => typeof j[k] === 'string')) return sorry('That file is not a saved map.');
+    S = Object.assign({}, BLANK); for (const k in BLANK) if (k !== 'demo' && ['string', 'number'].includes(typeof j[k])) S[k] = j[k];
+    view.filter = {}; fill(); save(); render(); return;
+  }
+  const p = parseAds(text);
+  if (!p.header) return sorry('I could not find an ad name column and a spend column in that file. Export at ad level with both, or paste them below.');
+  S.ads = p.ads.map(a => `"${a.name.replace(/"/g, '""')}","${a.spend.toFixed(2)}"`).join('\n'); if (p.days) S.days = p.days; S.demo = false; fill(); save(); render();
+};
+$('side').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; const { k, v } = b.dataset; view.filter[k] = view.filter[k] === v ? null : v; render(); const again = [...document.querySelectorAll('#side .opt')].find(x => x.dataset.k === k && x.dataset.v === v); if (again) again.focus(); });
+$('clear').onclick = () => { view.filter = {}; render(); };
+$('blank').onclick = () => { S = Object.assign({}, BLANK); view.filter = {}; save(); fill(); tab('view-opts'); };
+$('pin').addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch (x) { b.textContent = 'Select the name to copy it'; } });
+$('json').onclick = () => { const { demo, ...rest } = S; give(new Blob([JSON.stringify(rest, null, 1)], { type: 'application/json' }), 'creative-map.json'); };
+$('q').oninput = combosTab; $('csv').onclick = download;
+document.querySelector('[role=tablist]').addEventListener('click', e => { if (e.target.dataset.t) tab(e.target.dataset.t); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => view.tab === 'view-map' && paint(), 60); });
+fill(); tab('view-map');
+</script>
+</body>
+</html>

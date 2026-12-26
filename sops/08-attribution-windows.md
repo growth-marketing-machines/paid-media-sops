@@ -165,6 +165,10 @@ Pick one attribution window as your default reporting view and stick with it. Ch
 
 Ads Manager ranks A first. If these are late-stage ads, B is better by a wide margin, because more than half of A's credit comes from people who only saw it. If they are early-stage ads, A may be doing its job, and a lift test is the way to find out.
 
+**The campaign can still optimize on everything.** Let Meta learn from clicks, engagement and views. This table only changes how *you* read the result.
+
+**A late-stage ad that lives on view credit is a warning sign, not a verdict.** It may be showing up just before people buy, without causing the sale. It may also be doing real work you cannot see. That is a good assumption to test with a holdout (`09-incrementality-bridge.md`).
+
 **This is our operating rule, not a platform standard.** You can build your own version. Write it down before launch, and keep the same rule for ads doing the same job.
 
 ### Rule 2: Always check multiple windows for context

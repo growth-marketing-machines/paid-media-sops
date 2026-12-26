@@ -64,7 +64,9 @@ Targeting settings do less every year. The ad itself tells the platform who it i
 2. **Make each new ad count as new.** Change at least two variables, and make one of them something a viewer can see. Swapping a headline color changes none.
 3. **Choose cells with evidence.** Fill them from survey answers, reviews, support tickets and past winners, not from a brainstorm.
 
-**Name ads so the map builds itself:** `persona_angle_circumstance_format_stage_version`, for example `runner_kneepain_racesignup_ugc_early_v1`. You can then report results by variable, not only by ad.
+**Name ads so the map builds itself:** `persona_angle_circumstance_format_stage_version`, for example `runner_knee-pain_race-signup_talking-demo_early_v1`. You can then report results by variable, not only by ad. The full rules for every platform are in `23-naming-convention.md`.
+
+**See it.** Open the [creative map](../tools/creative-map.html) in a browser. It draws your account as a galaxy, shows where the spend sits, and lights up as many gaps as your budget has room for. For ideas on what an ad can look like, use `22-format-library.md`. Borrow formats from industries far from yours, and not from your competitors.
 
 ---
 

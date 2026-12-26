@@ -310,7 +310,7 @@ If possible, pass actual revenue or contribution margin data with purchase event
 
 ### How to Scale Spend on Meta
 
-1. **Increase budget by 10-19% once a week,** after the business check in `/sops/12-weekly-optimization-cadence.md`. This is our rule. Meta's documentation gives no percentage. It says only that [the size of the change matters](https://www.facebook.com/business/help/316478108955072).
+1. **Increase budget by 10-20% once a week,** after the business check in `/sops/12-weekly-optimization-cadence.md`. This is our rule. Meta's documentation gives no percentage. It says only that [the size of the change matters](https://www.facebook.com/business/help/316478108955072).
 2. **Monitor marginal CPA** (see `06-metric-interactions.md`). Blended CPA will rise, but the question is whether the marginal CPA is acceptable.
 3. **Scale creative before scaling budget.** Adding more budget without new creative leads to faster fatigue and higher CPMs.
 4. **Expand placements and surfaces.** If you have been running Feed-only, add Reels and Stories. If you have been running Facebook-only, add Instagram. More surfaces = more inventory = more room to scale.

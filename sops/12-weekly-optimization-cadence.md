@@ -82,7 +82,7 @@ Once a week, on the same day, use this framework.
 
 | Performance vs. target (7-day) | Action | Why |
 |---|---|---|
-| **11% or more better** | Increase 19% | Strong. Scale faster in a step the system can absorb. |
+| **More than 10% better** | Increase 20% | Strong. Take the bigger step while it is working. |
 | **On target, up to 10% better** | Increase 10% | Working. Grow it steadily. |
 | **Up to 10% worse** | Hold | Normal week-to-week noise. Do not reward it or punish it. |
 | **11-20% worse** | Hold and investigate | Soft. Find the cause with the diagnostic engine (04) before you touch the budget. |
@@ -90,11 +90,27 @@ Once a week, on the same day, use this framework.
 
 **Never cut an upper-funnel campaign (YouTube, CTV, non-brand search, early-stage prospecting) on in-platform CPA alone.** Check surveys, new-customer revenue and any test result first. See `17-ai-assisted-audits.md` for the full checklist.
 
+### When the Whole Business Beats Its Goal
+
+The table above works campaign by campaign. The simplest version works on the total:
+
+> **If the last 7 days beat the business goal, raise total budget 20% this week. If they landed on the goal, raise it 10%.**
+
+It is the same loop we run hourly in a big sale (`24-running-a-sale.md`), slowed down to a week.
+
+**Put the raise behind new ads.** If you add 20% to the same ads, they mostly buy more views from people like the ones they already reach. New, truly different ads give the money somewhere new to go: another persona, another circumstance. The easiest way is a new ABO ad set with its own budget, so the new ads are sure to get spend.
+
+**Example.** Last week the account spent $7,000 and beat its goal by 15%. This week's budget is $8,400. Leave the proven ads at $7,000 and give the extra $1,400 to a new ad set with two or three new ads. That is $200 a day. At a $60 CPA it is room for three ads (`11-creative-volume.md`).
+
+**No new ads ready?** Raise by 10% and make creative the priority. Use the [creative map](../tools/creative-map.html) to find what is missing.
+
+**Some clients want a flat budget every month.** That is their call. Hold the total and move money between ads instead (see "Budget Management" below).
+
 ### Why These Specific Thresholds
 
 **Why 10% increases, not 50%:** Small steps let you see what the extra money did before you add more. Six weeks of consistent 10% increases takes the budget to 1.77x. Eight weeks takes it to 2.14x. That is aggressive growth, just done responsibly.
 
-**Why a 19% ceiling:** This is our house rule, not a platform limit. You will often read that a change over 20% "resets the learning phase." Meta's current documentation gives no percentage. It says [the size of the change matters](https://www.facebook.com/business/help/316478108955072), and that a tiny change is unlikely to restart learning while a tenfold one may. We stay under 20% because it keeps weekly results readable, not because 21% trips an alarm.
+**Why a 20% ceiling:** This is our house rule, not a platform limit. You will often read that a change over 20% "resets the learning phase." Meta's current documentation gives no percentage. It says [the size of the change matters](https://www.facebook.com/business/help/316478108955072), and that a tiny change is unlikely to restart learning while a tenfold one may. We stop at 20% because it keeps weekly results readable, not because 21% trips an alarm.
 
 **Why only 10% decreases:** A sudden 30-50% cut makes the next week's numbers as hard to read as a sudden increase does. A 10% cut is enough to signal a pullback without shocking the system. If performance continues to degrade the following week, cut another 10%. Gradual is always better than sudden.
 
@@ -107,10 +123,10 @@ Once a week, on the same day, use this framework.
 
   ◄── Worse ─────────────────── TARGET ─────────────────── Better ──►
 
-  over 20% worse   11-20% worse   0-10% worse │ 0-10% better   11%+ better
+  over 20% worse   11-20% worse   0-10% worse │ 0-10% better   over 10% better
         │               │              │      │       │              │
         ▼               ▼              ▼      │       ▼              ▼
-    Reduce 10%        Hold           Hold     │  Increase 10%   Increase 19%
+    Reduce 10%        Hold           Hold     │  Increase 10%   Increase 20%
     + fix cause    + investigate   (noise)    │   (steady)      (accelerate)
 ```
 
@@ -152,7 +168,9 @@ Every optimization day, for each client:
 **Step 5: Make creative decisions (5 minutes)**
 - Are any creatives fatiguing? (run the fatigue test in `05-creative-metrics.md`)
 - Are there new creatives ready to launch?
-- Schedule creative refreshes. Do not launch new creative AND change budget in the same week if possible. One variable at a time.
+- Give new ads their own ad set and their own budget. You can then raise the total and launch new creative in the same week and still see what each one did
+- Do not add new ads to a proven ad set in the same week you change its budget. You will not know which one moved the result
+- Read each ad by its job. Early-stage ads should be reaching new people, so look for the lowest frequency. Late-stage ads should be closing, so look for the highest conversion rate. Grade each on its own attribution window (`08-attribution-windows.md`)
 
 **Step 6: Execute changes (5 minutes)**
 - Make the budget change
@@ -183,7 +201,7 @@ The 7-day rhythm is the default. These are the situations where faster action is
 
 | Situation | How to Handle |
 |---|---|
-| **BFCM / Major sale event** | Treat as a separate operating mode. Pre-set budgets and bid adjustments before the event. During BFCM, you may optimize daily. This is essentially "day trading." Set seasonality adjustments in Google. Return to weekly cadence after the event. |
+| **BFCM / Major sale event** | Treat as a separate operating mode. Pre-set budgets and bid adjustments before the event. During BFCM, manage by the hour (`24-running-a-sale.md`). Set seasonality adjustments in Google. Return to weekly cadence after the event. |
 | **Product launch / Movie release / Time-sensitive push** | Pre-scale budgets 7-14 days before the launch to build audience data. During the launch window (3-7 days), you may increase budgets more aggressively (20-30%) if performance supports it. The client's timeline overrides the weekly cadence, but communicate the risk. |
 | **New campaign launch** | Give it a full 7-14 days before evaluating. Do not touch it. The learning phase needs uninterrupted time. |
 | **Client requests an immediate change** | If the client asks for a budget cut or increase outside the weekly cadence, explain the learning phase risk. If they insist, make the change and document that it was client-directed. |
@@ -193,8 +211,8 @@ The 7-day rhythm is the default. These are the situations where faster action is
 Black Friday / Cyber Monday is a fundamentally different operating environment. For the 5-7 day window around BFCM:
 
 - **Price the sale from contribution margin first,** and reset your CPA targets to match ("Pricing a Sale" in `10-contribution-margin.md`)
-- Daily optimization is acceptable
-- Budget increases of 50-100%+ may be appropriate
+- **Manage total budget by the hour** on the biggest days, using store sales over ad spend. The full method is in `24-running-a-sale.md`
+- Total budget may end up 50-100%+ above normal. Get there in steps, under a ceiling you set beforehand
 - Creative refresh cadence compresses to daily
 - Seasonality adjustments should be pre-set in Google (see `platforms/google/advanced-operations.md`)
 - The goal shifts from "steady efficiency" to "capture maximum demand while it exists"
@@ -221,7 +239,7 @@ The client allows budget to grow as long as incremental contribution margin targ
 **How to handle:**
 - Set targets for contribution margin, aMER and LTGP:CAC first, then derive a platform CPA or ROAS target from them
 - Apply the budget change framework weekly
-- As long as performance is within target, budget grows 10-19% per week
+- As long as performance is within target, budget grows 10-20% per week
 - Over 8 weeks of consistent 10% increases: budget doubles
 - This is the ideal client relationship. You are a growth partner, not a vendor spending a fixed allocation
 
@@ -265,5 +283,5 @@ In 16 weeks (4 months) of disciplined 10% weekly increases, you have quadrupled 
 | **Diagnostic Engine** (04) | Every weekly optimization starts with a diagnostic check. Budget decisions follow the diagnosis, not the other way around. |
 | **Metric Interactions** (06) | When scaling budget, expect the scale tax (CPM ↑, CTR ↓, CVR ↓). The 10% increment minimizes this. Monitor marginal CPA. |
 | **Action Playbook** (07) | The playbook actions are executed within the weekly cadence. One change per week. Diagnose → decide → execute → wait 7 days → evaluate. |
-| **Creative Volume** (11) | Creative refreshes should be staggered with budget changes. Do not launch 10 new creatives AND change budget in the same week. One variable at a time. |
+| **Creative Volume** (11) | New ads get their own ad set and budget, so you can add spend and new creative in the same week and still read both. |
 | **Contribution Margin** (10) | Budget scaling decisions should ultimately be validated against contribution margin, not just platform ROAS. The weekly review is where you check whether scaling is still profitable. |

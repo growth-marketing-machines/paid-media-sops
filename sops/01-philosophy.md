@@ -184,7 +184,7 @@ Not every brand will have all three. **Every brand should have at least two.** F
 
 ## The Weekly Optimization Discipline
 
-We optimize accounts on a 7-day cadence, not daily. This aligns with the 7-day attribution window, the 7-day learning phase, and the need to remove emotion from decision-making. Budget changes follow a strict framework tied to performance vs. target, with a maximum 19% increase so each week's results stay readable. See `12-weekly-optimization-cadence.md` for the full protocol.
+We optimize accounts on a 7-day cadence, not daily. This aligns with the 7-day attribution window, the 7-day learning phase, and the need to remove emotion from decision-making. Budget changes follow a strict framework tied to performance vs. target, with a maximum 20% increase so each week's results stay readable. See `12-weekly-optimization-cadence.md` for the full protocol.
 
 ---
 

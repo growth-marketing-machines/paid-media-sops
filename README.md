@@ -22,7 +22,8 @@ Written by **Brenden DelaRua**, who runs **Growth Marketing Machines** (a paid m
 - **How to price a sale** from contribution margin ([10](./sops/10-contribution-margin.md))
 - **Google:** an opt-out checklist, one-product PMax with many angles, new channel priorities ([Google](./platforms/google/best-practices.md))
 - **TikTok and AppLovin:** activation order, GMV Max caveats, AppLovin open to everyone
-- **New SOPs:** persuasion (15), de-slop (16), AI-assisted audits (17), channel expansion and creators (18), lead generation (19), validating causal measurement (20), daily store data (21)
+- **New SOPs:** persuasion (15), de-slop (16), AI-assisted audits (17), channel expansion and creators (18), lead generation (19), validating causal measurement (20), daily store data (21), ad format library (22), naming convention (23), running a sale hour by hour (24)
+- **New tools:** the creative map, and two skills that write ad briefs
 - **Corrections:** several worked examples had math errors, and some platform claims were outdated or had no source. Those are fixed
 
 ---
@@ -35,9 +36,32 @@ You can point Claude, ChatGPT or another assistant at this repo. [`AGENTS.md`](.
 
 ---
 
+## See What Your Ads Are Missing
+
+![The creative map, drawn for a made-up lamp brand](./tools/creative-map.jpg)
+
+**The creative map** draws your ad account as a galaxy. Each patch is a persona. The center is the sale: late-stage ads sit close to it, early-stage ads on the outside. Bright stars are live ads, sized by spend. White rings are gaps worth trying, and you only see as many as your budget can fund.
+
+1. **Download** [`tools/creative-map.html`](./tools/creative-map.html) (open it on GitHub, then use the download button) and open the file in any browser
+2. **List your options:** personas, angles, circumstances and formats
+3. **Load your ads:** a CSV export with ad names and spend. Names need to follow [the naming convention](./sops/23-naming-convention.md)
+
+It runs on your computer. Nothing is uploaded.
+
+**Then brief the gaps.** If you use [Claude Code](https://code.claude.com/docs/en/skills), download this repo, open it there, and type:
+
+| Command | What you get |
+|---|---|
+| `/static-ad` | A one-page brief for an image ad |
+| `/video-ad` | A short video brief and script, with the boring lines cut |
+
+Each one picks a gap from your map, adds a random [format](./sops/22-format-library.md), and writes an ad from your real proof. Treat them as a way to get more variety, not the only way to make ads. The picker needs [Node](https://nodejs.org). Without it, the assistant picks by hand.
+
+---
+
 ## What's Inside
 
-This repo has two halves. Read the SOPs first to learn the framework, then use the platform playbooks as a reference when you're working in a specific channel.
+This repo has two main halves, plus the [tools](./tools) above. Read the SOPs first to learn the framework, then use the platform playbooks as a reference when you're working in a specific channel.
 
 ### [`/sops`](./sops): The Framework
 
@@ -66,6 +90,9 @@ How to think about paid media, regardless of platform. Read [`01-philosophy.md`]
 | 19 | [Lead Generation](./sops/19-lead-generation.md) | Qualified leads, CRM signals and predicted value for businesses that sell off the website. |
 | 20 | [Validating Causal Measurement](./sops/20-validating-causal-measurement.md) | How far to trust a holdout or MMM before you move money. |
 | 21 | [Daily Store Data](./sops/21-daily-store-data.md) | The daily store table behind our recommendations: margin, new vs. returning, SKU and cohorts. |
+| 22 | [Ad Format Library](./sops/22-format-library.md) | 41 ways to make an ad look different, each with a sketch. |
+| 23 | [Naming Convention](./sops/23-naming-convention.md) | One ad name that works on Meta, Google, TikTok, Pinterest and the rest. |
+| 24 | [Running a Sale](./sops/24-running-a-sale.md) | How to manage budgets hour by hour on Black Friday and other big sale days. |
 
 ### [`/platforms`](./platforms): Platform-Specific Playbooks
 
