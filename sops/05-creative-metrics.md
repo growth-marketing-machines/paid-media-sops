@@ -1,14 +1,14 @@
-# 05 — Creative Metrics (The Layer Beneath CTR)
+# 05: Creative Metrics (The Layer Beneath CTR)
 
 ## Video and Ad-Level Diagnostics
 
-CTR tells you *whether* people are clicking. Creative metrics tell you *why* — or why not. This document covers the sub-metrics that explain CTR performance, particularly for video ads.
+CTR tells you *whether* people are clicking. Creative metrics tell you *why*, or why not. This document covers the sub-metrics that explain CTR performance, particularly for video ads.
 
 ---
 
 ## The Creative Funnel
 
-Every ad — especially video — has its own internal funnel:
+Every ad (especially video) has its own internal funnel:
 
 ```
 Impression
@@ -63,7 +63,7 @@ When CTR is low, the answer is somewhere in this funnel. A media buyer who only 
 
 ### Hold Rate (Retention Rate)
 
-**Definition:** The percentage of hooked viewers who continue watching to a meaningful midpoint (usually 50% of the video, or to the 15-second mark — whichever is more relevant for the video length).
+**Definition:** The percentage of hooked viewers who continue watching to a meaningful midpoint (usually 50% of the video, or to the 15-second mark, whichever is more relevant for the video length).
 
 **Common formulas:**
 - `(15-Second Video Views / 3-Second Video Views) × 100`
@@ -75,7 +75,7 @@ When CTR is low, the answer is somewhere in this funnel. A media buyer who only 
 **Benchmarks (15-second hold rate):**
 - Below 20%: Content is losing people immediately after the hook. The transition from hook to message is weak.
 - 20%–35%: Average. There is a story but it is not compelling enough to retain most viewers.
-- 35%–50%: Strong. The narrative is working — viewers are engaged through the value proposition.
+- 35%–50%: Strong. The narrative is working: viewers are engaged through the value proposition.
 - Above 50%: Exceptional. Usually indicates highly relevant, entertaining, or informative content.
 
 **What drives hold rate:**
@@ -89,7 +89,7 @@ When CTR is low, the answer is somewhere in this funnel. A media buyer who only 
 - Hook promises something the body does not deliver
 - Long, static talking-head segments without visual variety
 - Repetitive messaging (same point made three times = viewer leaves)
-- No progression — the viewer at second 10 has not learned anything new since second 3
+- No progression: the viewer at second 10 has not learned anything new since second 3
 
 ---
 
@@ -99,7 +99,7 @@ When CTR is low, the answer is somewhere in this funnel. A media buyer who only 
 
 **Formula:** `(View-Through Conversions / Video Views) × 100`
 
-**What it measures:** The "passive" conversion power of a video ad — whether the ad influenced a purchase even when the viewer did not click on the ad itself. This is particularly relevant for awareness and upper-funnel campaigns.
+**What it measures:** The "passive" conversion power of a video ad, whether the ad influenced a purchase even when the viewer did not click on the ad itself. This is particularly relevant for awareness and upper-funnel campaigns.
 
 **Important context:** View-through conversions are the most debated metric in digital advertising. They are real (people do see ads and later buy), but they are also the most easily inflated by attribution (the ad may get credit for conversions that would have happened anyway). See `08-attribution-windows.md` for more on this.
 
@@ -116,11 +116,11 @@ When CTR is low, use this matrix to pinpoint where the creative funnel is breaki
 
 | Hook Rate | Hold Rate | CTR | Diagnosis | Action |
 |---|---|---|---|---|
-| Low | Low | Low | Ad is invisible — no one stops, no one watches, no one clicks | Start over. New concept, new hook, new format. |
+| Low | Low | Low | Ad is invisible. No one stops, watches or clicks | Start over. New concept, new hook, new format. |
 | Low | High | Low | The few who stop are engaged, but most people scroll past | The hook is weak but the content is strong. Test 5-10 new opening frames on the same body. |
 | High | Low | Low | Hook grabs attention but the content loses them | The hook-to-body transition is broken. Restructure the first 10 seconds after the hook. |
 | High | High | Low | People watch but do not click | The CTA is weak or missing. The ad entertains but does not drive action. Add a clear, urgent CTA. |
-| High | Low | High | Hook drives clicks before people watch the full video | The hook itself is the CTA. This works for direct response but may indicate the video body is unnecessary — test shorter formats. |
+| High | Low | High | Hook drives clicks before people watch the full video | The hook itself is the CTA. This works for direct response but may indicate the video body is unnecessary: test shorter formats. |
 | High | High | High | Everything is working | Protect this creative. Scale it. Do not touch it. Start building variations to extend its lifespan. |
 
 ---
@@ -131,7 +131,7 @@ When CTR is low, use this matrix to pinpoint where the creative funnel is breaki
 
 The hook is the highest-leverage variable. Test it systematically:
 
-1. **Create 3-5 hook variations for the same video body.** Change only the first 3 seconds. Same product, same message, same CTA — different opening.
+1. **Create 3-5 hook variations for the same video body.** Change only the first 3 seconds. Same product, same message, same CTA: different opening.
 2. **Run all variations in the same ad set** with equal budget distribution (or use dynamic creative if the platform supports it).
 3. **Evaluate after 1,000+ impressions per variation** (minimum for directional signal on hook rate).
 4. **Kill variations with hook rate below 20%** after 2,000 impressions.
@@ -170,7 +170,7 @@ Not all ads are video. For static images, the diagnostic is simpler but still fo
 **Key metrics for static ads:**
 - **CTR (outbound):** The primary creative performance metric. Is the image + copy + CTA combination driving clicks?
 - **Engagement rate:** Likes, comments, shares, saves. Not a conversion metric, but a signal of resonance.
-- **Frequency:** How many times each person has seen this image. Static ads fatigue faster than video — typically after 3-4 exposures.
+- **Frequency:** How many times each person has seen this image. Static ads fatigue faster than video, typically after 3-4 exposures.
 
 **Static ad diagnostic:**
 
@@ -185,24 +185,72 @@ Not all ads are video. For static images, the diagnostic is simpler but still fo
 
 ## Creative Lifespan and Refresh Cadence
 
-All creative fatigues. The question is when.
+All creative fatigues. The question is when, and whether fatigue is really the problem.
 
-**Signals that a creative is fatiguing:**
-- Hook rate declining over 2+ weeks
-- CTR declining while frequency is rising
-- CPM rising on a specific ad (platform is working harder to deliver it)
-- Comment sentiment shifting from positive to "I've seen this 100 times"
+### First: Is It the Ad or the Audience?
 
-**Typical lifespans (rough ranges):**
-- **Meta (high-spend account, $1K+/day on a single ad):** 2-4 weeks
-- **Meta (moderate spend, $200-$500/day):** 4-8 weeks
+These look the same in Ads Manager, and they need different fixes.
+
+- **Creative fatigue:** people are tired of *this ad*
+- **Audience fatigue:** you keep reaching *the same people*, even with new ads. The ads are fine. The room is the same
+
+| | Net new reach is steady | Net new reach is falling |
+|---|---|---|
+| **New ads perform well, the old ad fades** | **Creative fatigue.** Remake the ad | Early audience fatigue. Remake the ad for a *different* person |
+| **New ads fade fast too** | Weak concepts or a weak offer. Fix the idea, not the edit | **Audience fatigue.** More versions will not help. You need a new persona, circumstance, market or channel |
+
+If *every* ad dropped in the same week, it is probably neither. Check tracking, the site, stock, price and competitor sales first (`04-diagnostic-engine.md`). See `02-metric-definitions.md` for how to calculate net new reach.
+
+### The Fatigue Test
+
+Do not call an ad fatigued because it had a bad week. Check all five:
+
+1. **It used to win.** It beat your target for at least two weeks. An ad that never worked is not tired. It is weak, so stop it
+2. **It has a fair baseline.** Use its average over the first 2-4 stable weeks, *not its best week*. Every ad looks fatigued next to its best week
+3. **The drop has lasted.** Two full 7-day periods in a row below baseline
+4. **Repetition is the cause.** Frequency on that ad is rising, or its first time impression ratio is falling
+5. **The rest of the account held up.** If your other ads fell by the same amount, the cause is somewhere else
+
+**The metrics, in the order they usually move:**
+
+| Metric | Early sign | Fatigued | Why |
+|---|---|---|---|
+| **Hook rate** (video) | 10-15% below baseline | 20%+ below | People recognize the opening and scroll |
+| **Outbound CTR** | 10-15% below | 20%+ below | Fewer people have a reason to click |
+| **Frequency** (7-day, that ad) | Rising | Rising while CTR falls | The same people are seeing it again |
+| **CPM on that ad** | Up more than the account average | Still climbing | The platform expects less from it |
+| **Cost per result** | Up to 30% above baseline | 30%+ above and over target | The money finally shows it |
+
+These cut-offs are our working rules. For comparison, Meta labels an ad "creative limited" when it costs more than your past ads, and "creative fatigue" at [twice the cost or more](https://www.facebook.com/business/help/1346816142327858). That is a late warning.
+
+**CVR is the clue that separates causes.** If CTR holds and CVR falls, the ad is still doing its job. Look at the landing page, price or stock.
+
+### What to Do With a Fatigued Winner
+
+**A tired winner is the best brief you will ever get.** You already know the message sells. Work down this list:
+
+1. **Keep it running while it still beats target.** Fatigued does not mean unprofitable. Meta also suggests leaving the original active when you add a new ad. Lower the budget as it slips
+2. **Remake it.** Keep the angle that worked and change what people see:
+   - New first three seconds
+   - New person on camera
+   - New format (video to static, static to carousel)
+   - New circumstance ("moving house" becomes "first winter in the new place")
+   - New landing page
+3. **Take it to people who have not seen it.** This means a new country, a new placement, or a new platform such as TikTok, Pinterest or YouTube
+4. **Rest it.** Pause for 60-90 days, then bring it back as a test against current ads. Seasonal winners are good candidates
+5. **Retire it** when the remakes fail too. The message is used up, so go back to customer research
+
+**Should you just move it to a new ad set?** Usually not. If both ad sets are broad, they draw on the same people. You restart delivery and show a tired ad to the same audience. Moving only helps when the audience is truly new.
+
+**Typical lifespans (our rules of thumb, not platform data; your own decay curve beats all of these):**
+- **Meta:** depends mostly on spend per ad. Use the table in `11-creative-volume.md`
 - **TikTok:** 1-3 weeks (faster creative churn)
 - **YouTube:** 4-12 weeks (longer-form content fatigues slower)
 - **Google Display:** 4-8 weeks
 
 **Refresh strategy:**
 - Always have 2-3 creative concepts in testing while 1-2 proven concepts carry the majority of spend
-- Do not wait for creative to fully fatigue before launching replacements. Start testing new concepts when the current winner shows the first signs of decline (hook rate or CTR down 10-15% from peak).
+- Do not wait for creative to fully fatigue before launching replacements. Start testing new concepts when the current winner shows the first signs of decline (hook rate or CTR down 10-15% from its baseline).
 - Keep a "creative library" of winning hooks, angles, and formats. When building new creative, remix winning elements from past performers rather than starting from scratch every time.
 
 ---
@@ -215,13 +263,13 @@ All creative fatigues. The question is when.
 - Dynamic Creative Testing (DCT) can automate hook/body/CTA combinations but reduces your ability to isolate variables. Use structured testing for learning, DCT for scaling.
 
 ### TikTok
-- Hook rate is even more critical — the platform's UX is pure vertical scroll. You have 1-2 seconds to stop the thumb.
+- Hook rate is even more critical: the platform's UX is pure vertical scroll. You have 1-2 seconds to stop the thumb.
 - "Spark Ads" (boosted organic posts) often outperform traditional ads because they feel native to the feed.
 - Sound-on is more common on TikTok than Meta. Audio hooks matter more here.
 
 ### YouTube
-- Different creative model — users chose to watch (or are waiting through a pre-roll). Hook rate is less about stopping the scroll and more about preventing the "Skip" button click.
-- Retention curves are available in YouTube analytics — use them to identify exact drop-off points in the video.
+- Different creative model: users chose to watch (or are waiting through a pre-roll). Hook rate is less about stopping the scroll and more about preventing the "Skip" button click.
+- Retention curves are available in YouTube analytics: use them to identify exact drop-off points in the video.
 - Longer-form creative (30-60 seconds) performs better on YouTube than on Meta or TikTok.
 
 ### Google (Display, Demand Gen)

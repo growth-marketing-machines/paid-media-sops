@@ -1,4 +1,4 @@
-# 04 — Diagnostic Engine
+# 04: Diagnostic Engine
 
 ## Identifying What Broke and Why
 
@@ -37,19 +37,26 @@ Which metric(s) moved?
 ```
 CPM is up
     │
-    ├── Is CPMr also up?
+    ├── What did CPMr do? (CPMr = CPM × frequency)
     │      │
-    │      ├── YES → Market-level inflation
+    │      ├── UP BY ABOUT THE SAME % → Impressions cost more (frequency is flat)
     │      │         • Auction competition increased (seasonal, new competitors)
-    │      │         • You are reaching new people, but they cost more
+    │      │           or placement mix shifted
     │      │         • Action: Check placement breakdown, test new placements,
     │      │           evaluate if the cost increase is sustainable given CPA
     │      │
-    │      └── NO → Frequency creep
-    │               • You are paying more per impression but NOT reaching new people
-    │               • The algorithm is re-serving to exhausted audiences
-    │               • Action: Check frequency metrics, broaden targeting,
-    │                 refresh creative, exclude high-frequency audiences
+    │      ├── UP MUCH MORE THAN CPM → Frequency creep on top of cost
+    │      │         • You are paying more to reach the same people again
+    │      │         • Action: Refresh creative with new concepts, broaden
+    │      │           targeting, exclude recent buyers
+    │      │
+    │      └── FLAT OR DOWN → Frequency fell
+    │                • You pay more per impression but reach more unique people
+    │                • Often healthy. Action: judge it on new-customer cost
+    │                  before you "fix" anything
+    │
+    │   Note: frequency creep can also happen while CPM is FLAT.
+    │   Check CPMr every week, not only when CPM moves.
     │
     └── Did you change targeting or budget recently?
            │
@@ -101,7 +108,7 @@ CTR is down
     │      ├── YES → Creative fatigue
     │      │         • The audience has seen these ads too many times
     │      │         • Action: Introduce new creative variations.
-    │      │           Do not just change the thumbnail — change the hook,
+    │      │           Do not just change the thumbnail: change the hook,
     │      │           the angle, or the format entirely.
     │      │
     │      └── NO → Audience or offer issue
@@ -150,7 +157,7 @@ CVR is down
     ├── Check click-to-LP-view drop-off first
     │      │
     │      ├── Drop-off increased (>20% of clicks not reaching LP)
-    │      │   • This is NOT a conversion problem — it is a delivery problem
+    │      │   • This is NOT a conversion problem. It is a delivery problem
     │      │   • Action: Check page load speed (target <3 seconds).
     │      │     Check for broken redirects. Check mobile experience.
     │      │     Verify tracking pixel placement.
@@ -278,7 +285,7 @@ When two or more metrics shift simultaneously, the question is: which is the *ro
 | CPM ↑, CVR ↓ | Higher CPMs buying lower-quality impressions | Less-qualified traffic converts less | Check placement mix; exclude low-quality placements |
 | CTR ↑, CVR ↓ | Creative change attracting broader audience | More curious (but less intent) clicks | Tighten creative messaging to qualify clicks better |
 | CTR ↓, CVR ↑ | Fewer but more qualified clicks | Only high-intent users are clicking | If CPA improved, this is fine. If volume is too low, loosen creative. |
-| CPM ↓, CTR ↑ | Better ad relevance OR cheaper placements | Algorithm rewarding engaging ads | Verify quality — check if CVR held. If so, scale. |
+| CPM ↓, CTR ↑ | Better ad relevance OR cheaper placements | Algorithm rewarding engaging ads | Verify quality: check if CVR held. If so, scale. |
 | CVR ↓, AOV ↓ | Site-wide issue or audience degradation | Both fewer conversions and lower value per conversion | Urgent. Check site first, then audience quality. |
 | CTR ↑, AOV ↓ | Creative attracting deal-seekers | Lower-intent traffic buys cheaper items | Adjust creative to feature hero products, not just deals. |
 
@@ -286,7 +293,7 @@ When two or more metrics shift simultaneously, the question is: which is the *ro
 
 When multiple metrics move, look for the metric that is *earliest in the chain* (Spend → CPM → CTR → CVR → AOV). That is most likely the root cause, and metrics later in the chain are downstream effects.
 
-**Example:** CPM rose 20% and CVR dropped 15%. The root cause is likely CPM — the algorithm is buying more expensive (and potentially lower-quality) impressions, which is degrading the quality of traffic reaching the site. Fix the CPM issue first; CVR may self-correct.
+**Example:** CPM rose 20% and CVR dropped 15%. The root cause is likely CPM: the algorithm is buying more expensive (and potentially lower-quality) impressions, which is degrading the quality of traffic reaching the site. Fix the CPM issue first; CVR may self-correct.
 
 **Exception:** If a metric later in the chain changed due to an independent cause (e.g., the site team changed the checkout flow, crashing CVR), it is not downstream of CPM. Always cross-reference with known changes before assuming causality.
 
@@ -319,13 +326,13 @@ Yesterday's metrics vs. day before:
 | CVR | 0.3% | 2.1% | -86% ⚠️ |
 | AOV | $55 | $62 | -11% |
 
-**Diagnosis:** CVR collapsed 86% in one day. CPM and CTR are essentially flat. This is not a media issue — this is a site or tracking issue.
+**Diagnosis:** CVR collapsed 86% in one day. CPM and CTR are essentially flat. This is not a media issue. This is a site or tracking issue.
 
 **Action sequence:**
-1. Check the website — is the checkout functional? Test it yourself on mobile.
-2. Check the pixel — is it firing on the conversion page? Use the platform's pixel helper or check real-time events.
-3. Check the payment processor — any outages or errors?
-4. Check for site changes — did the dev team push a new build? Did a plugin update break something?
+1. Check the website: is the checkout functional? Test it yourself on mobile.
+2. Check the pixel: is it firing on the conversion page? Use the platform's pixel helper or check real-time events.
+3. Check the payment processor: any outages or errors?
+4. Check for site changes: did the dev team push a new build? Did a plugin update break something?
 
 **Resolution:** The checkout page had a JavaScript error introduced in a site update at 11 PM the previous night. Mobile users could not complete purchase. Dev team rolled back the change. CVR returned to normal the next day.
 
@@ -352,16 +359,16 @@ Yesterday's metrics vs. day before:
 | CPM | $24.00 | $21.50 | +12% |
 | CTR | 1.2% | 1.5% | -20% |
 
-**Diagnosis:** Two metrics moved: CPM is up significantly and CTR is declining. CVR and AOV are essentially stable. The 7-day data shows the trend is *accelerating* — CPM continues to rise and CTR continues to fall.
+**Diagnosis:** Two metrics moved: CPM is up significantly and CTR is declining. CVR and AOV are essentially stable. The 7-day data shows the trend is *accelerating*: CPM continues to rise and CTR continues to fall.
 
 This is a classic **audience saturation + creative fatigue** pattern. The algorithm has exhausted the current audience (driving CPM up via frequency) and the creative has been seen too many times (driving CTR down).
 
 **Check:** Pull CPMr and frequency data.
-- CPMr: Up 40% over 30 days (confirming some frequency, but also genuine CPM inflation)
-- Frequency: 3.8 over the last 30 days (up from 2.4 in the prior period)
+- Frequency: 3.8 over the last 30 days (up from 2.4 in the prior period, +58%)
+- CPMr: $85.50 vs. $43.20 (CPM × frequency), up 98%. CPM alone rose 25%, so repeat exposure is the bigger half of the problem
 
 **Action sequence:**
-1. **Immediate (Day 1):** Launch 3-5 new creative variations with different hooks and angles. Do not just swap images — change the message.
+1. **Immediate (Day 1):** Launch 3-5 new creative variations with different hooks and angles. Do not just swap images: change the message.
 2. **Short-term (Day 2-3):** Expand audience targeting. If running interest-based, test broad. If running lookalikes, test new seed audiences. If running broad, test new geos or demographics.
 3. **Medium-term (Week 2):** Monitor CPM and CTR in the 7-day window. If CPM stabilizes with new audiences and CTR recovers with new creative, the issue is resolved.
 4. **If CPM stays elevated despite audience expansion:** This may be market-level inflation (Q4, competitive pressure). Evaluate whether the account can sustain the higher CPMs or if budget should be reallocated to lower-CPM platforms/placements.
@@ -380,10 +387,10 @@ This is a classic **audience saturation + creative fatigue** pattern. The algori
 | CVR | 0.8% | 2.1% | -62% ⚠️ |
 | AOV | $70 | $68 | +3% |
 
-**Diagnosis:** CTR spiked and CVR cratered — the inverse relationship is stark. New creative launched 6 days ago that is getting significantly more clicks, but those clicks are not converting.
+**Diagnosis:** CTR spiked and CVR cratered. The inverse relationship is stark. New creative launched 6 days ago that is getting significantly more clicks, but those clicks are not converting.
 
 **Deeper investigation:**
-- Click-to-LP-view rate: 92% (normal — people are reaching the page)
+- Click-to-LP-view rate: 92% (normal, people are reaching the page)
 - LP bounce rate: 68% (up from 45% in the prior period)
 - Time on page: Down 40%
 
@@ -404,22 +411,24 @@ This is a classic **audience saturation + creative fatigue** pattern. The algori
 | Metric | Post-Scale 7d | Pre-Scale 7d | Change |
 |---|---|---|---|
 | Spend | $7,500 | $5,000 | +50% (intentional) |
-| CPM | $21.00 | $17.00 | +23.5% ⚠️ |
-| CTR | 1.5% | 1.7% | -12% |
-| CVR | 1.8% | 2.0% | -10% |
+| CPM | $18.50 | $17.00 | +8.8% |
+| CTR | 1.62% | 1.70% | -4.7% |
+| CVR | 1.9% | 2.0% | -5.0% |
 | AOV | $64 | $65 | -1.5% |
 
-**Diagnosis:** All three efficiency metrics degraded: CPM +23%, CTR -12%, CVR -10%. This is the **scale tax** — when you increase budget, the algorithm must push into more expensive inventory and broader audiences to spend the additional dollars.
+**Diagnosis:** All three efficiency metrics slipped a little: CPM +8.8%, CTR -4.7%, CVR -5%. None of them would trip an alert alone. This is the **scale tax**: when you increase budget, the algorithm must push into more expensive inventory and broader audiences to spend the additional dollars.
 
 This is expected. The question is: **is the marginal CPA acceptable?**
 
 **Calculation:**
-- Pre-scale CPA: ~$28.50
-- Post-scale CPA: ~$38.90
-- Marginal CPA (cost of the incremental conversions from the budget increase): ~$55.60
+- Pre-scale CPA: $17.00 / (1,000 × 1.70%) / 2.0% = **$50.00**, so $5,000 bought 100 conversions
+- Post-scale CPA: $18.50 / (1,000 × 1.62%) / 1.9% = **$60.10**, so $7,500 bought about 125 conversions
+- Marginal CPA: $2,500 extra spend / 24.8 extra conversions = **about $101**
+
+Blended CPA rose 20%. The conversions you added cost twice what the first 100 did. The blended number hides that.
 
 **Action sequence:**
 1. Calculate the marginal CPA (not just the blended CPA). If the marginal CPA is within the brand's target CAC, continue scaling.
-2. If the marginal CPA is too high, scale back to the original budget and find efficiencies first — new creative, new audiences, better LP — before attempting to scale again.
-3. Consider scaling in 15-20% increments rather than 50%. Smaller increases give the algorithm time to learn without forcing it into poor inventory.
+2. If the marginal CPA is too high, scale back to the original budget and find efficiencies first (new creative, new audiences, better LP) before attempting to scale again.
+3. Scale in 10-19% weekly steps rather than 50% (`12-weekly-optimization-cadence.md`). Smaller steps let you see what the extra money did before you add more.
 4. Check if the CPM increase is uniform across placements or concentrated in one. You may be able to scale on high-efficiency placements while capping low-efficiency ones.

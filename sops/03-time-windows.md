@@ -1,4 +1,4 @@
-# 03 — Time Window Framework
+# 03: Time Window Framework
 
 ## How to Read Performance Across Different Time Horizons
 
@@ -39,7 +39,7 @@ Different time windows answer different questions. Using the wrong window for th
 | CVR | 2.1% | 2.3% | -8.7% |
 | AOV | $65 | $63 | +3.2% |
 
-**Reading:** CPM rose 14% — this is the primary driver. CTR dipped slightly and CVR dropped almost 9%. The CPM increase means we are paying more for impressions (likely competitive pressure or audience saturation). The CVR drop could be downstream of worse impression quality (CPM up → lower-quality placements → lower-intent users → lower CVR). AOV is slightly up, which is a partial offset but not enough.
+**Reading:** CPM rose 14%. This is the primary driver. CTR dipped slightly and CVR dropped almost 9%. The CPM increase means we are paying more for impressions (likely competitive pressure or audience saturation). The CVR drop could be downstream of worse impression quality (CPM up → lower-quality placements → lower-intent users → lower CVR). AOV is slightly up, which is a partial offset but not enough.
 
 **Action:** Investigate CPM drivers (audience overlap, frequency, placement mix). Check CPMr to see if this is a frequency issue. Review CVR alongside landing page view rate to separate LP issues from audience quality.
 
@@ -90,7 +90,7 @@ Different time windows answer different questions. Using the wrong window for th
 
 **When to use:** Daily monitoring, when something looks "off" in the account, investigating delivery issues, catching tracking breaks.
 
-**What it tells you:** DoD is a noise detector. Most day-to-day fluctuations are normal variance — auction dynamics shift, user behavior varies by day of week, algorithm exploration causes swings. DoD is useful for catching *anomalies* — things that are clearly outside normal variance.
+**What it tells you:** DoD is a noise detector. Most day-to-day fluctuations are normal variance: auction dynamics shift, user behavior varies by day of week, algorithm exploration causes swings. DoD is useful for catching *anomalies*: things that are clearly outside normal variance.
 
 **How to use it:**
 
@@ -109,14 +109,15 @@ Different time windows answer different questions. Using the wrong window for th
 | CVR | 0.4% | 2.1% | -81.0% ⚠️⚠️ |
 | AOV | $58 | $64 | -9.4% |
 
-**Reading:** CVR dropped 81% in a single day. This is almost certainly not a performance issue — it is a tracking or site issue. A real CVR decline would be gradual (10-20% over a week). An 81% single-day drop means: the site went down, the checkout broke, the tracking pixel stopped firing, or there was a payment processing issue.
+**Reading:** CVR dropped 81% in a single day. This is almost certainly not a performance issue. It is a tracking or site issue. A real CVR decline would be gradual (10-20% over a week). An 81% single-day drop means: the site went down, the checkout broke, the tracking pixel stopped firing, or there was a payment processing issue.
 
 **Action:** Check the site immediately. Verify the pixel is firing. Check the checkout flow. Review server logs. Do not make any ad account changes until you have confirmed the site and tracking are functioning.
 
 **Pitfalls:**
 
+- **A daily *table* is different from a daily *decision*.** Keeping daily rows shows you when a change began (`21-daily-store-data.md`). Decide on the weekly view.
 - **Do not make strategic decisions based on DoD data.** DoD is for anomaly detection only. It is too noisy for strategic conclusions.
-- **Day-of-week variance is real.** Many ecommerce brands see 20-30% swings between weekdays and weekends. Monday vs. Sunday is not a trend — it is a pattern. Know your account's weekly rhythm.
+- **Day-of-week variance is real.** Many ecommerce brands see 20-30% swings between weekdays and weekends. Monday vs. Sunday is not a trend. It is a pattern. Know your account's weekly rhythm.
 - **Low volume amplifies noise.** If a campaign gets 5 conversions per day, going from 5 to 3 is a 40% drop that means nothing statistically. DoD is most useful for accounts with meaningful daily volume (50+ conversions per day for reliable signals).
 
 ---
@@ -132,7 +133,7 @@ The three windows form a hierarchy. Start wide, then narrow in:
 > "In the last 7 days specifically, CPM jumped another 6% and CVR stabilized. The CPM increase is accelerating but the CVR issue may have been resolved by the LP changes we made last week."
 
 ### Step 3: Scan for anomalies with DoD data
-> "Yesterday, everything looked normal except spend was 30% below target. Check the daily budget — it may have been accidentally reduced, or a campaign hit a spend cap."
+> "Yesterday, everything looked normal except spend was 30% below target. Check the daily budget. It may have been accidentally reduced, or a campaign hit a spend cap."
 
 ### Decision Matrix: Which Window Drives the Action?
 

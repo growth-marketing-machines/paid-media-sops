@@ -1,4 +1,4 @@
-# Google Ads — How the Algorithm Works
+# Google Ads: How the Algorithm Works
 
 ## Official Sources and Last Updated
 
@@ -9,15 +9,15 @@ This document is sourced primarily from Google Ads Help Center documentation, Go
 - [Google Ads Highlights of 2025](https://support.google.com/google-ads/answer/16756291) (Google Ads Help)
 - [About Performance Max Campaigns](https://support.google.com/google-ads/answer/10724817) (Google Ads Help)
 - [About Ad Rank](https://support.google.com/google-ads/answer/1722122) (Google Ads Help)
-- [2026: AI Drives Performance — Google Ads](https://blog.google/products/ads-commerce/) (Google Blog)
+- [2026: AI Drives Performance, Google Ads](https://blog.google/products/ads-commerce/) (Google Blog)
 
-**Last reviewed: March 2026.** Google Ads updates frequently. Verify against current documentation before relying on this for strategic decisions.
+**Last reviewed: December 2026.** Google Ads updates frequently. Verify against current documentation before relying on this for strategic decisions.
 
 ---
 
 ## Why Google Is Different From Meta
 
-On Meta, you are working with essentially one system — a feed-based algorithm that decides which ads to show in a social content stream. You provide creative and let the system find the audience.
+On Meta, you are working with essentially one system: a feed-based algorithm that decides which ads to show in a social content stream. You provide creative and let the system find the audience.
 
 On Google, you are working with **multiple distinct systems** that share a bidding infrastructure but operate on fundamentally different logic:
 
@@ -28,7 +28,7 @@ On Google, you are working with **multiple distinct systems** that share a biddi
 | Performance Max (PMax) | All Google properties (Search, Shopping, YouTube, Display, Gmail, Maps, Discover) | Algorithm decides where and when to show your ad | **AI-driven:** you provide assets and signals, Google handles everything |
 | YouTube | YouTube video (in-stream, in-feed, Shorts) | User watches video → your ad plays before/during/alongside | **Interest + intent:** targeting by audience, topic, or search behavior |
 | Display | Websites in Google Display Network | User browses a website → your banner/image ad appears | **Audience-based:** targeting by interest, remarketing, or placement |
-| Demand Gen | YouTube, Discover, Gmail | User browses content → your visual ad appears in feed | **Interest + behavior:** similar to Meta, visual-first, discovery-oriented |
+| Demand Gen | YouTube, Discover, Gmail, Maps, Display (you can choose) | User browses content → your visual ad appears in feed | **Interest + behavior:** similar to Meta, visual-first, discovery-oriented |
 
 **This means a single diagnostic framework won't work for all Google campaign types.** A CTR problem in Search is a completely different beast from a CTR problem in Display. This document covers the shared systems first, then breaks down each campaign type individually.
 
@@ -40,9 +40,9 @@ Smart Bidding is Google's auction-time machine learning system that sets bids fo
 
 ### How It Works
 
-For every search, every YouTube impression, every Display placement — Smart Bidding runs a prediction:
+For every search, every YouTube impression, every Display placement, Smart Bidding runs a prediction:
 
-> "How likely is this specific user, at this specific moment, on this specific device, in this specific location, to take the desired action — and what should we bid?"
+> "How likely is this specific user, at this specific moment, on this specific device, in this specific location, to take the desired action, and what should we bid?"
 
 **Signals Smart Bidding uses (partial list from Google's documentation):**
 
@@ -72,9 +72,9 @@ For every search, every YouTube impression, every Display placement — Smart Bi
 
 1. **Conversion tracking must be accurate.** Smart Bidding optimizes toward whatever you tell it is a "conversion." If your tracking is broken, duplicated, or tracking the wrong event, the algorithm optimizes toward garbage.
 
-2. **Minimum conversion volume.** Google recommends 30-50 conversions in the past 30 days for Smart Bidding to work effectively. Below this threshold, the algorithm does not have enough data to make reliable predictions. Use Maximize Conversions (unconstrained) or Manual CPC for low-volume campaigns.
+2. **Conversion volume.** Our working minimum is 30-50 conversions in the past 30 days. Below this threshold, the algorithm does not have enough data to make reliable predictions. Start low-volume campaigns on Manual CPC or Maximize Clicks, then move to Maximize Conversions once you pass it.
 
-3. **Learning phase is real.** After launching or making significant changes (budget >20%, bid strategy change, conversion action change), the campaign enters a learning phase of approximately 7-14 days. Performance may fluctuate. Do not make additional changes during this period.
+3. **Learning phase is real.** After launching or making significant changes (a large budget change, a new bid strategy, a new conversion action), the campaign enters a learning phase of approximately 7-14 days. Performance may fluctuate. Do not make additional changes during this period.
 
 4. **Do not set aggressive targets too early.** A Target CPA that is 50% below your current average will cause the algorithm to stop spending because it cannot find conversions at that price. Start targets at or slightly above your current average, then tighten gradually.
 
@@ -114,7 +114,7 @@ Ad Rank = Bid × Quality Score × Expected Impact of Extensions
 
 ### How It Works
 
-Search campaigns show text ads to people actively searching for specific terms on Google. This is **intent-based advertising** — the user has declared what they want by typing a query.
+Search campaigns show text ads to people actively searching for specific terms on Google. This is **intent-based advertising**. The user has declared what they want by typing a query.
 
 **The search ads pipeline:**
 
@@ -143,7 +143,9 @@ User sees the ad, decides whether to click
 | **Phrase Match** | "running shoes" | Triggers on searches that include the meaning of your keyword |
 | **Broad Match** | running shoes | Triggers on searches related to your keyword, including synonyms, related topics, and inferred intent |
 
-**The trend in 2025-2026:** Google is pushing hard toward Broad Match + Smart Bidding. The logic is that Smart Bidding can evaluate each query individually and bid appropriately, even on queries you wouldn't have thought to target. Broad Match gives the algorithm more queries to bid on; Smart Bidding ensures you only pay for the ones likely to convert.
+**The trend:** Google is pushing hard toward Broad Match, Smart Bidding and AI Max. The logic is that Smart Bidding can evaluate each query individually and bid appropriately, even on queries you wouldn't have thought to target. Broad Match gives the algorithm more queries to bid on; Smart Bidding ensures you only pay for the ones likely to convert.
+
+**Exact match is looser than it sounds.** With AI Max on, [one analysis of European ecommerce accounts](https://ppc.land/exact-match-loses-1-in-4-impressions-to-ai-max-smec-finds/) found that about 29% of exact match impressions had been broadened by July 2026. Another reason to know whether it is on.
 
 **The risk:** Broad Match can match to irrelevant queries if Smart Bidding doesn't have enough data. For low-volume accounts or new campaigns, start with Exact and Phrase match, then expand to Broad once you have 50+ conversions/month.
 
@@ -156,7 +158,7 @@ User sees the ad, decides whether to click
 
 ### What to Watch for in Search
 
-- **Brand search cannibalization:** If you're bidding on your own brand name, check what percentage of those clicks would have gone to your organic listing for free. Brand search ROAS is almost always inflated. See `09-incrementality-bridge.md`.
+- **Brand search cannibalization:** If you're bidding on your own brand name, check what percentage of those clicks would have gone to your organic listing for free. Brand search ROAS usually overstates its value, most of all when no competitors bid on your name. See "Is Brand Search Worth It?" in `best-practices.md`.
 - **Query sculpting with negatives:** Regularly review the search term report and add negative keywords to prevent spend on irrelevant queries. This is one of the highest-ROI activities in Search management.
 - **Ad copy testing:** Test 2-3 RSA (Responsive Search Ad) variations per ad group. Google's system tests combinations of headlines and descriptions, but you control the messaging inputs. Test different value propositions, CTAs, and proof points.
 
@@ -166,7 +168,7 @@ User sees the ad, decides whether to click
 
 ### How It Works
 
-Shopping campaigns display product listing ads (PLAs) — the product images with price, name, and store name that appear in search results and the Shopping tab. The targeting is driven by your **product feed**, not keywords.
+Shopping campaigns display product listing ads (PLAs): the product images with price, name, and store name that appear in search results and the Shopping tab. The targeting is driven by your **product feed**, not keywords.
 
 **The Shopping pipeline:**
 
@@ -188,7 +190,7 @@ Your product listing appears (or doesn't) in Shopping results
 
 In Shopping, there are no keywords. Google reads your product feed to determine when to show your products. This means:
 
-- **Product titles** are the most important optimization lever. A title of "Blue Widget" will match far fewer queries than "Blue Widget — Wireless Bluetooth Speaker for Home Office, 20-Hour Battery"
+- **Product titles** are the most important optimization lever. A title of "Blue Widget" will match far fewer queries than "Blue Widget: Wireless Bluetooth Speaker for Home Office, 20-Hour Battery"
 - **Product descriptions** provide additional matching signals
 - **Product images** directly impact CTR (clear, high-quality, white-background images outperform lifestyle shots in Shopping)
 - **Price competitiveness** affects both click-through and conversion rate. Google surfaces your price alongside competitors.
@@ -200,11 +202,11 @@ In Shopping, there are no keywords. Google reads your product feed to determine 
 |---|---|---|
 | **Targeting** | Query matching via product feed; manual bid adjustments | AI-driven across all surfaces |
 | **Transparency** | Full search term visibility, product-level bidding | Improved but still limited vs. Standard |
-| **Control** | High — bid by product, query, device, location | Lower — algorithm makes most decisions |
+| **Control** | High: bid by product, query, device, location | Lower: algorithm makes most decisions |
 | **Inventory** | Search and Shopping tab only | Search, Shopping, YouTube, Display, Gmail, Maps, Discover |
 | **Best for** | Precise product-level control, high-value SKUs | Maximum reach, discovery, scaling |
 
-**Recommendation for ecommerce:** Many sophisticated advertisers run both — Standard Shopping for top products where you want granular control, and PMax for broader reach and discovery. Monitor for cannibalization between the two.
+**Recommendation for ecommerce:** Many sophisticated advertisers run both: Standard Shopping for top products where you want granular control, and PMax for broader reach and discovery. Monitor for cannibalization between the two.
 
 ---
 
@@ -228,7 +230,7 @@ who are likely to convert (using Smart Bidding + audience modeling)
        │
        ▼
 Ads are served across Search, Shopping, YouTube, Display,
-Gmail, Maps, and Discover — wherever the algorithm predicts
+Gmail, Maps, and Discover: wherever the algorithm predicts
 the highest conversion probability
        │
        ▼
@@ -243,7 +245,7 @@ Asset groups are PMax's creative building blocks. Each asset group contains:
 - Up to 5 long headlines (90 characters each)
 - Up to 5 descriptions (90 characters each)
 - Up to 20 images (various aspect ratios)
-- Up to 5 videos (if you don't provide video, Google will auto-generate low-quality ones — always upload your own)
+- Up to 5 videos (if you don't provide video, Google will auto-generate low-quality ones: always upload your own)
 - Up to 5 logos
 - A final URL and display path
 
@@ -251,7 +253,7 @@ Asset groups are PMax's creative building blocks. Each asset group contains:
 
 ### Audience Signals
 
-Audience signals are *directional hints*, not hard targeting. They tell Google "people like this tend to convert for us" — and the algorithm starts there, then expands.
+Audience signals are *directional hints*, not hard targeting. They tell Google "people like this tend to convert for us", and the algorithm starts there, then expands.
 
 **Strongest signals (in order of value):**
 1. Customer Match lists (email list of actual buyers)
@@ -262,7 +264,7 @@ Audience signals are *directional hints*, not hard targeting. They tell Google "
 
 ### Search Themes
 
-Added in 2024-2025, search themes let you specify up to 25-50 keyword themes per asset group. These act like broad match keywords — they guide PMax toward relevant search queries.
+Search themes let you specify [up to 50 themes per asset group](https://support.google.com/google-ads/answer/16451273). These act like broad match keywords. They guide PMax toward relevant search queries.
 
 **Always add search themes.** Without them, PMax relies entirely on the algorithm's interpretation of your assets and signals, which can lead to irrelevant query matching.
 
@@ -277,10 +279,10 @@ For ecommerce, a critical decision:
 
 ### PMax Pitfalls
 
-1. **Brand cannibalization:** PMax can claim credit for branded search queries that your Search campaign (or organic results) would have captured. Use brand exclusions and campaign-level negative keywords.
-2. **Budget allocation opacity:** You cannot control how much PMax spends on YouTube vs. Display vs. Search. Use channel-level reporting (available since 2025) to monitor where budget is going.
+1. **Brand cannibalization:** PMax can claim credit for branded search queries that your Search campaign (or organic results) would have captured. Use brand exclusions and campaign-level negative keywords. Both are self-serve.
+2. **Limited channel control:** The [channel report](https://support.google.com/google-ads/answer/16260130) shows where money goes. New channel priorities (rolling out from late 2026) let you hold back Display and Search partners. You still cannot separate YouTube from Search inside PMax.
 3. **Auto-generated creative:** If you don't upload video, Google creates low-quality auto-generated videos from your images. Always upload your own.
-4. **Learning period:** PMax needs 2-4 weeks and 50+ conversions to stabilize. Do not make major changes during this period.
+4. **Learning period:** Google advises [at least 6 weeks](https://support.google.com/google-ads/answer/11385582) for a new campaign, and 1-2 weeks after a major change.
 
 ---
 
@@ -295,7 +297,7 @@ YouTube ads appear before, during, or alongside YouTube videos. The targeting co
 | Format | How It Works | When It's Skippable | Best For |
 |---|---|---|---|
 | **Skippable In-Stream** | Plays before/during a video; user can skip after 5 seconds | After 5 seconds | Brand awareness + consideration; pay only when watched 30 seconds or clicked |
-| **Non-Skippable In-Stream** | 15-second ad that must be watched | Not skippable | Reach and frequency; pure awareness |
+| **Non-Skippable In-Stream** | 15-second ad that must be watched. Google also sells [6, 15 and 30-second non-skippable mixes](https://blog.google/products/ads-commerce/vrc-non-skip-ads-generally-available/), with 30 seconds on TV screens only | Not skippable | Reach and frequency; pure awareness |
 | **In-Feed (Discovery)** | Appears in search results and related videos | N/A (user chooses to click) | Consideration; drives to your YouTube content |
 | **YouTube Shorts** | Appears between Shorts videos | Swipeable | Reaching younger audiences on mobile |
 | **Bumper** | 6-second non-skippable ad | Not skippable | High-frequency awareness at low cost |
@@ -318,7 +320,7 @@ YouTube is primarily an upper/mid-funnel channel. It drives awareness and consid
 
 ### How It Works
 
-Display campaigns show image and responsive ads across Google's Display Network — millions of websites, apps, and Google properties.
+Display campaigns show image and responsive ads across Google's Display Network: millions of websites, apps, and Google properties.
 
 **Display is primarily a reach and remarketing channel.** Prospecting on Display tends to have very low CVR and should be evaluated with incrementality in mind.
 
@@ -340,9 +342,9 @@ Prospecting on Display reaches people who have not visited your site. Targeting 
 
 ### How It Works
 
-Demand Gen is Google's answer to Meta's feed-based advertising. It serves visual ads (images and video) across YouTube, Discover, and Gmail — environments where users are browsing content rather than searching with intent.
+Demand Gen is Google's answer to Meta's feed-based advertising. It serves visual ads (images and video) across YouTube, Discover, Gmail and more, and lets you choose channels per ad group. These are environments where users are browsing content rather than searching with intent.
 
-**Demand Gen feels most like Meta advertising** — you provide creative, target audiences, and the algorithm finds people in a content consumption mindset. It is designed for mid-funnel consideration and discovery.
+**Demand Gen feels most like Meta advertising:** you provide creative, target audiences, and the algorithm finds people in a content consumption mindset. It is designed for mid-funnel consideration and discovery.
 
 ### When to Use Demand Gen
 
@@ -355,7 +357,7 @@ Demand Gen is Google's answer to Meta's feed-based advertising. It serves visual
 
 | | Demand Gen | PMax |
 |---|---|---|
-| **Inventory** | YouTube, Discover, Gmail only | All Google properties |
+| **Inventory** | YouTube, Discover, Gmail, Maps, Display. You choose | All Google properties. Limited control |
 | **Control** | More creative and audience control | Less control, more automation |
 | **Optimization** | Conversions, clicks, or conversion value | Conversions or conversion value only |
 | **Best for** | Mid-funnel, visual storytelling, brand awareness | Full-funnel, maximum reach, direct response |
@@ -366,11 +368,13 @@ Demand Gen is Google's answer to Meta's feed-based advertising. It serves visual
 
 Google now recommends running three campaign types together:
 
-1. **Performance Max** — Full-funnel performance across all inventory
-2. **Demand Gen** — Mid-funnel awareness and consideration
-3. **AI Max for Search** — Enhanced Search with AI-driven query matching and creative
+1. **Performance Max:** Full-funnel performance across all inventory
+2. **Demand Gen:** Mid-funnel awareness and consideration
+3. **AI Max for Search:** Enhanced Search with AI-driven query matching and creative
 
-**Our take:** For most ecommerce accounts, PMax + standard Search is the core. Demand Gen is additive if you have the creative and budget for upper-funnel investment. AI Max for Search is still maturing — test cautiously.
+**Our take:** For most ecommerce accounts, PMax + standard Search is the core. Demand Gen is additive if you have the creative and budget for upper-funnel investment. We leave AI Max off by default and test it on purpose. See the opt-out checklist in `best-practices.md`.
+
+**Ads in AI Overviews and AI Mode.** Search, Shopping and PMax campaigns are [eligible automatically](https://support.google.com/google-ads/answer/18826097). There is no separate opt-out and no separate report.
 
 ---
 

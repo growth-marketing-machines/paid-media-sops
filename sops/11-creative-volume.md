@@ -1,4 +1,4 @@
-# 11 — Creative Volume and Scaling Framework
+# 11: Creative Volume and Scaling Framework
 
 ## How Many Ads to Run, How Much Budget You Need, and Why the Math Matters
 
@@ -54,14 +54,18 @@ Minimum daily ad set budget = (50 × Average CPA) / 7
 | $120 | $6,000 | $857/day |
 | $200 | $10,000 | $1,429/day |
 
-**This is the minimum budget for the ad set to learn — not the minimum for the account.** If you have multiple ad sets, each one needs this minimum independently.
+**This is the minimum budget for the ad set to learn, not the minimum for the account.** If you have multiple ad sets, each one needs this minimum independently.
+
+**Many good businesses will never reach it, and that is fine.** With 100 conversions a month you will not leave the learning phase in any structure. Use the low-volume structure in `/platforms/meta/best-practices.md`: one ad per ad set, so you decide what gets tested.
+
+**TikTok's own pages disagree.** The [current page](https://ads.tiktok.com/help/article/learning-phase?lang=en) says results steady after about 25 conversions or 7 days, while an older FAQ says 50. Plan for 50 and treat 25 as the point where you may start to look.
 
 ### Rule 3: The Algorithm Will Not Spend Evenly
 
 Even when you give each ad the *opportunity* to spend 1 CPA per day, Meta's algorithm will concentrate spend on the ads it predicts will perform best. In a typical ad set with 7 ads, spend distribution looks something like:
 
 ```
-Ad 1: ████████████████████  $95  (top performer — gets the lion's share)
+Ad 1: ████████████████████  $95  (top performer, gets the lion's share)
 Ad 2: ████████████          $52
 Ad 3: ████████              $38
 Ad 4: ████                  $18
@@ -72,16 +76,18 @@ Ad 7:                       $1
                            $215/day total
 ```
 
-**This is not a problem — this is the algorithm working.** It is concentrating spend on what it believes will convert. The framework does not guarantee even spend. It guarantees that each ad has a *seat at the table* — the budget headroom exists for the algorithm to test it if early signals warrant it.
+**This is not a problem. This is the algorithm working.** It is concentrating spend on what it believes will convert. The framework does not guarantee even spend. It guarantees that each ad has a *seat at the table*: the budget headroom exists for the algorithm to test it if early signals warrant it.
 
-**When ads get zero spend, the algorithm is telling you something:**
-- The ad's predicted engagement rate is too low to compete in the auction
-- Other ads in the ad set are significantly stronger
-- The ad's creative does not match the audience the ad set is targeting
+**When an ad gets almost no spend, it can mean two things:**
+- The system predicts it will do worse than its neighbors, and it may be right
+- The system settled early on another ad, and this one never got a fair look. This is common when conversions are scarce
 
-**The response is NOT to force spend** (increasing budget does not fix a bad ad). The response is:
-- Accept the verdict and replace the low-spend ad with new creative, OR
-- Move the underperforming ad to a fresh ad set where it gets a clean evaluation without competing against proven winners
+**You cannot tell which from inside the same ad set.** Raising that ad set's budget mostly feeds the winner. Instead:
+- **If the ad was a small variation,** accept the verdict and replace it
+- **If it was a genuinely new concept,** give it its own ABO ad set with its own budget. That is how you force a fair test
+- **Set the limit first.** Decide how much you will spend to find out, then respect the answer
+
+This is the main reason we lean toward ABO for new creative (`/platforms/meta/best-practices.md`).
 
 ---
 
@@ -105,15 +111,13 @@ Step 3: Can the client afford that budget per ad set?
      │             │
      ▼             ▼
 Step 4a:       Step 4b:
-Max ads =      Options:
-Budget / CPA   • Run fewer ad sets (consolidate)
-               • Optimize for a higher-funnel event
-                 (Add to Cart instead of Purchase)
-                 to lower the effective "CPA" and
-                 hit 50 events faster
-               • Increase budget before scaling creative
-               • Accept permanent learning phase and
-                 focus on finding 1-2 winners before scaling
+Max ads =      • Accept that you will stay in the
+Budget / CPA     learning phase
+               • Run one ad per ad set (ABO), 2-4 live
+               • Keep optimizing for purchases or leads
+               • Stop an ad at 3x target CPA with
+                 no conversions
+               • Raise budget on winners, step by step
 ```
 
 ### Worked Examples
@@ -127,7 +131,7 @@ Budget / CPA   • Run fewer ad sets (consolidate)
 - Minimum ad set budget: (50 × $25) / 7 = **$179/day**
 - Can afford 2-3 ad sets at this budget ($500 / $179 = 2.8)
 - Max ads per ad set: $179 / $25 = **7 ads per ad set**
-- **Recommendation:** 2 ad sets with 5-7 ads each. One prospecting, one retargeting (or one ASC with 10-14 ads total).
+- **Recommendation:** 2 ad sets with 3-6 different ads each. Make them two broad ad sets holding different concepts. Skip a separate retargeting ad set at this budget.
 
 #### Example 2: Premium Product, Modest Budget
 - **Product AOV:** $250
@@ -138,7 +142,8 @@ Budget / CPA   • Run fewer ad sets (consolidate)
 - Minimum ad set budget: (50 × $80) / 7 = **$571/day**
 - Client's total budget ($200) is less than the minimum for ONE ad set
 - Cannot exit learning phase at current budget
-- **Recommendation:** Run 1 ad set with 2-3 proven ads. Do not creative test aggressively — you cannot afford it. Focus on finding 1-2 winning creatives through slow, patient testing. Scale budget to $600+/day before trying to scale creative volume. Alternatively, optimize for Add to Cart (lower CPA event) to help the algorithm learn faster.
+- $200 / $80 = 2.5 purchases a day, about 76 a month
+- **Recommendation:** Two ABO ad sets at $100/day with one ad in each, both optimized for purchase. The two ads should be completely different ideas. Stop an ad that reaches $240 (3x CPA) with no sales, once those sales have had time to be reported. Judge the rest after a full week. Move budget to the winner and put a new idea in the empty slot.
 
 #### Example 3: High-Volume Scaling Brand
 - **Product AOV:** $45
@@ -147,10 +152,9 @@ Budget / CPA   • Run fewer ad sets (consolidate)
 
 **Calculations:**
 - Minimum ad set budget: (50 × $15) / 7 = **$107/day**
-- Can afford many ad sets, but consolidation is better for Andromeda
-- Max ads per ad set: With $3,000 in a single ASC → $3,000 / $15 = 200 ads theoretical max
-- **But** Meta's Andromeda will only meaningfully test 20-30 ads regardless. Beyond that, most ads get zero spend.
-- **Recommendation:** 1 ASC campaign with 20-30 diverse ads. Separate testing campaign with $500/day and 10-15 new tests per cycle. Graduate winners to ASC.
+- Theoretical max: $3,000 / $15 = 200 ads. Do not do this. In one large ad set, most of them would get little or no spend.
+- $3,000 / $107 = 28 ad sets could each be funded to learn. You do not need that many either.
+- **Recommendation:** an ABO core campaign with 6-8 broad ad sets at $300-$400/day, each holding 3-6 different ads. Put the remaining $500-$600/day into a scale campaign with proven winners. See `/platforms/meta/best-practices.md`.
 
 #### Example 4: Small Brand, Just Starting
 - **Product AOV:** $35
@@ -159,8 +163,8 @@ Budget / CPA   • Run fewer ad sets (consolidate)
 
 **Calculations:**
 - Cannot calculate minimum ad set budget without CPA data
-- $50/day is below Meta's recommended minimum ($50/day per ad group is TikTok's rec; Meta recommends enough to generate 50 events/week)
-- **Recommendation:** Run 1 ad set with 3-4 ads maximum. Optimize for Add to Cart or View Content initially to build data faster. Once you know your CPA, use the framework above. At this budget, focus on product-market fit validation, not creative scaling.
+- At $50/day you would need a CPA of about $7 to reach 50 events a week ($350 / 50), so expect to stay in the learning phase
+- **Recommendation:** Work out the most you can pay for a customer from your margin (`10-contribution-margin.md`) and use that as your target CPA. Run one or two ABO ad sets with one ad in each, optimized for purchase. Test one big idea at a time. At this budget you are finding out whether people want the product, not scaling creative.
 
 ---
 
@@ -181,9 +185,9 @@ This is not a creative problem. It is a budget sufficiency problem. Here is how 
 
 | Situation | Response |
 |---|---|
-| Budget < minimum for learning phase | Be honest with the client: "At this budget, Meta cannot optimize effectively. We can run awareness campaigns or test very carefully with 2-3 ads, but meaningful creative testing requires $X/day." |
-| Budget covers learning phase for 1 ad set but not multiple | Consolidate everything into 1 ASC or 1 CBO with a single ad set. Do not fragment. |
-| CPA is very high relative to budget | Optimize for a higher-funnel event (ATC, Initiate Checkout) to give the algorithm more conversion signals. Once you have enough purchase data, switch back to purchase optimization. |
+| Budget < minimum for learning phase | Be honest with the client: "At this budget, Meta cannot optimize effectively. We can test two or three very different ads, one at a time or side by side, and learn slowly. Faster testing requires $X/day." |
+| Budget covers learning phase for 1 ad set but not multiple | Run one campaign with a single ad set of 3-6 different ads. |
+| CPA is very high relative to budget | Keep optimizing for purchases or leads. Use one ad per ad set, fewer ads at a time, and judge on spend (3x target CPA) instead of days. |
 | Client expects 20 ad tests on $100/day | Show them the math. Each ad needs $X/day (1 CPA). At $100/day, that means X ads maximum. More ads = each ad gets less data = nothing learns. |
 
 ### The Uncomfortable Truth
@@ -191,9 +195,9 @@ This is not a creative problem. It is a budget sufficiency problem. Here is how 
 A brand selling a $400 product with a $100 CPA and a $100/day budget cannot meaningfully test creative on Meta. The math says 1 ad. The learning phase requires $714/day. The budget is 14% of what's needed.
 
 This does not mean they should not advertise. It means:
-1. Start with 2-3 high-conviction creatives (not a test — a bet)
-2. Optimize for Add to Cart to feed the algorithm more signals
-3. Be patient — learning will take weeks, not days
+1. Start with one or two high-conviction creatives, one per ad set
+2. Optimize for purchase. Cheaper events bring people who do not buy
+3. Be patient: an answer will take weeks, not days
 4. Scale budget before scaling creative volume
 5. Consider this a channel validation phase, not a scaling phase
 
@@ -201,7 +205,7 @@ This does not mean they should not advertise. It means:
 
 ## Creative Refresh Cadence (When to Introduce New Ads)
 
-Creative fatigues. The speed of fatigue depends on spend level:
+Creative fatigues. The speed depends on spend level. These lifespans are our rules of thumb. **The refresh signal means "start making replacements."** It does not mean the ad is finished. To decide that, use the fatigue test in `05-creative-metrics.md`:
 
 | Daily Spend on a Single Creative | Average Lifespan Before Fatigue | Refresh Signal |
 |---|---|---|
@@ -212,10 +216,10 @@ Creative fatigues. The speed of fatigue depends on spend level:
 
 **The refresh process:**
 1. Monitor CTR, CPM, and frequency for each active creative
-2. When fatigue signals appear, do NOT kill the fatigued creative immediately — let it run while you launch replacements
-3. Launch 3-5 new creatives in the ad set (within the max-ads-per-ad-set limit from Rule 1)
-4. Let the algorithm reallocate spend naturally. The fatigued creative will get less spend as the new creatives outperform it.
-5. Kill the fatigued creative only after the new creatives have proven themselves (5-7 days)
+2. When fatigue signals appear, do NOT kill the fatigued creative immediately: let it run while you launch replacements
+3. Launch 3-5 new creatives in their own ad set (within the max-ads-per-ad-set limit from Rule 1). At low volume, use one ad per ad set
+4. Lower the old ad's budget as it slips. Keep it running while it still beats target
+5. Stop it when it misses target for two full weeks, not just because something newer exists
 
 ---
 
@@ -242,11 +246,11 @@ Iterations have their place (testing hooks on a proven body, for example). But t
 
 | Platform | Max Ads Per Ad Set | Learning Phase Requirement | Fatigue Speed | Creative Need |
 |---|---|---|---|---|
-| **Meta** | Daily budget / CPA | 50 conversions in 7 days | 2-4 weeks | High — need constant testing |
-| **TikTok** | 5-8 per ad group | 50 conversions in 7 days | 1-2 weeks | Very high — fastest fatigue |
-| **Axon** | 3-5 creative sets | Learning phase ~7-14 days | 2-4 weeks | Moderate — less competition |
-| **Google PMax** | 15 headlines, 20 images, 5 videos per asset group | 50 conversions in ~2-4 weeks | 4-8 weeks | Moderate — slower fatigue |
-| **YouTube (Demand Gen)** | 3-5 video variations per ad group | 50 conversions in ~2-4 weeks | 4-8 weeks | Lower — video fatigues slower |
+| **Meta** | Daily budget / CPA | 50 conversions in 7 days | 2-4 weeks | High: need constant testing |
+| **TikTok** | 5-8 per ad group | 50 conversions in 7 days | 1-2 weeks | Very high: fastest fatigue |
+| **Axon** | 3-5 creative sets | Learning phase ~7-14 days | 2-4 weeks | Moderate: less competition |
+| **Google PMax** | 15 headlines, 20 images, 5 videos per asset group | 50 conversions in ~2-4 weeks | 4-8 weeks | Moderate: slower fatigue |
+| **YouTube (Demand Gen)** | 3-5 video variations per ad group | 50 conversions in ~2-4 weeks | 4-8 weeks | Lower: video fatigues slower |
 
 ---
 
@@ -254,9 +258,9 @@ Iterations have their place (testing hooks on a proven body, for example). But t
 
 | SOP Concept | Creative Volume Connection |
 |---|---|
-| **CPM** (02) | Creative fatigue directly causes CPM increases. Fresh creative resets CPM. Monitor CPM alongside creative lifespan. |
-| **CTR** (02) | Declining CTR is the primary fatigue signal. When CTR drops 15%+ from peak, the creative is fatiguing. |
-| **Diagnostic Engine** (04) | When CPM rises and CTR drops simultaneously, creative fatigue is the most likely cause. This doc tells you how many replacement creatives you need and how fast. |
+| **CPM** (02) | Creative fatigue can push up CPM on that ad. Fresh creative often helps. Monitor CPM alongside creative lifespan. |
+| **CTR** (02) | Declining CTR is the primary fatigue signal. When CTR sits 15%+ below its baseline for two weeks and frequency is rising, run the fatigue test in 05. |
+| **Diagnostic Engine** (04) | When CPM rises and CTR drops simultaneously, creative or audience fatigue is a likely cause. This doc tells you how many replacement creatives you need and how fast. |
 | **Creative Metrics** (05) | Hook rate and completion rate determine whether a creative is a "winner" worth scaling. Only winners should occupy the limited ad slots in your ad set. |
 | **Metric Interactions** (06) | Adding new creative can temporarily raise CTR while dropping CVR (broader audience attracted). Evaluate new creative on CPA, not just CTR. |
 | **Contribution Margin** (10) | Creative testing budget is a cost. Factor it into contribution margin calculations. A brand spending 30% of budget on testing has different margin math than one spending 10%. |

@@ -1,4 +1,4 @@
-# 07 — Action Playbook
+# 07: Action Playbook
 
 ## What to Do When You Know What Broke
 
@@ -26,9 +26,9 @@ Pull a placement breakdown for the affected campaigns. Identify which placements
 
 ### Step 3a: Fix frequency-driven CPM (Days 2-5)
 
-1. **Exclude high-frequency audiences.** Create an exclusion for users who have seen the ad 4+ times (if the platform supports frequency-based exclusions). On Meta, you can create a custom audience of people who engaged with the ad and exclude them.
-2. **Refresh creative.** Launch 3-5 new ad variations with different hooks and visual styles. Keep the offer the same — you are fighting ad fatigue, not changing the strategy.
-3. **Expand the audience.** If running interest-based targeting, add adjacent interests or switch to broad. If running lookalikes, test a larger seed (1-3% → 5-10%) or a new seed audience (purchasers → top 25% LTV customers).
+1. **Launch genuinely new creative.** Change at least two of the five variables in SOP 14 (persona, angle, circumstance, format, journey stage). A new hook on the same ad mostly reaches the same people.
+2. **Go broad.** If you still use interest or lookalike targeting as a hard limit, open it up.
+3. **Exclude people who already bought or engaged,** where it makes sense. Meta cannot exclude people by how many times they saw an ad, but it can exclude recent purchasers, site visitors and people who engaged with your page.
 4. **Test new placements.** If you have been running Feed-only, add Reels and Stories. Different placements reach different users even within the same audience.
 
 ### Step 3b: Fix market-driven CPM (Days 2-7)
@@ -37,7 +37,7 @@ Pull a placement breakdown for the affected campaigns. Identify which placements
 2. **Test alternative placements.** Move 20-30% of budget to lower-CPM placements and measure whether CPA improves despite potential CTR/CVR differences.
 3. **Test alternative platforms.** If Meta CPMs are inflated, test allocating budget to TikTok, Google Display, or YouTube where auction dynamics may be more favorable.
 4. **Reduce spend temporarily.** If CPMs are seasonal and you cannot maintain target CPA, reducing spend during peak-cost periods and reinvesting during the post-peak dip is a legitimate strategy.
-5. **Optimize bid strategy.** On Meta, test switching from "lowest cost" to "cost cap" at your target CPA. This tells the algorithm you would rather spend less than pay inflated CPMs. On Google, test target CPA or target ROAS bidding if not already using them.
+5. **Optimize bid strategy.** On Meta, if the ad set gets 50-100+ conversions a week, test a cost per result goal set 10-20% above your current platform CPA. This tells the algorithm you would rather spend less than pay inflated CPMs. Below that volume, stay on highest volume. On Google, test target CPA or target ROAS bidding if not already using them.
 
 ---
 
@@ -49,13 +49,13 @@ Pull a placement breakdown for the affected campaigns. Identify which placements
 
 - **All campaigns affected?** Likely a creative fatigue issue across the account or a broad audience problem.
 - **Specific campaigns affected?** Isolate to those campaigns. The creative or audience within them is the issue.
-- **Specific ads affected?** The individual ad is fatigued or underperforming. Kill it and replace.
+- **Specific ads affected?** The ad is either weak or fatigued. If it never won, stop it. If it used to win, remake it (see "What to Do With a Fatigued Winner" in `05-creative-metrics.md`).
 
 ### Step 2: Check creative health (Day 1)
 
 - For video ads, pull hook rate and hold rate. See `05-creative-metrics.md` for the diagnostic matrix.
 - For static ads, check engagement metrics (saves, shares, comments). Low engagement alongside low CTR confirms the creative is not resonating.
-- **Check ad frequency at the ad level.** An ad with frequency > 4 over 14 days is almost certainly fatigued. Replace it.
+- **Check ad frequency at the ad level.** A frequency above 4 over 14 days is a warning, not a verdict. Run the fatigue test in `05-creative-metrics.md`, then check net new reach (`02-metric-definitions.md`) to see whether the ad or the audience is tired.
 
 ### Step 3: Launch new creative (Days 2-4)
 
@@ -69,7 +69,7 @@ Pull a placement breakdown for the affected campaigns. Identify which placements
    - New format (if UGC worked before, try product demo; if demo worked, try UGC)
    - New text overlay with a different curiosity hook
 3. **Pair new hooks with the best-performing body and CTA** from existing creative. You are testing hooks, not rebuilding the entire video.
-4. **Launch in the existing ad set** alongside the fatigued creative. Let the algorithm allocate based on performance. Kill the fatigued ad after 3-5 days if new creative is performing.
+4. **Give the new versions their own ad set** so they are guaranteed spend. Keep the old ad running while it still beats target. Lower its budget as it slips, and stop it when it misses target for two full weeks.
 
 **For static ads:**
 
@@ -91,10 +91,10 @@ If new creative does not recover CTR within 5-7 days:
 
 **Diagnosis:** People are clicking through to the landing page but not converting.
 
-### Step 1: Rule out technical issues (Day 1 — do this first, always)
+### Step 1: Rule out technical issues (Day 1, always first)
 
 1. **Click the ad yourself.** On mobile. With a slow connection if possible. Does the page load? Is the checkout functional? Can you complete a test purchase?
-2. **Check page load speed.** Use Google PageSpeed Insights or the platform's LP quality tools. Target < 3 second load time on mobile. Every second above 3 costs you ~7% CVR.
+2. **Check page load speed.** Use Google PageSpeed Insights or the platform's LP quality tools. Target < 3 second load time on mobile. Slower pages convert worse, and mobile visitors feel it most. Measure the cost on your own site by comparing CVR across load-time bands.
 3. **Check click-to-LP-view drop-off.** If more than 20% of clicks are not registering as LP views, you have a load speed or redirect issue that is killing conversions before they have a chance to happen.
 4. **Check the pixel/conversion tracking.** Verify conversions are firing correctly. Use the platform's event testing tools (Meta Events Manager test events, Google Tag Assistant, etc.).
 
@@ -112,10 +112,12 @@ Side-by-side the ad and the landing page:
 If the LP itself is the problem:
 
 1. **Simplify the page.** Remove navigation bars, footer links, and anything that distracts from the conversion action. The LP's job is one thing: convert the click into a sale.
-2. **Add trust signals above the fold.** Reviews, ratings, "as seen in" logos, money-back guarantee — whatever reduces purchase anxiety for a first-time buyer.
+2. **Add trust signals above the fold.** Reviews, ratings, "as seen in" logos, money-back guarantee: whatever reduces purchase anxiety for a first-time buyer.
 3. **Test a dedicated LP for the campaign.** Rather than sending ad traffic to the homepage or a generic product page, create a purpose-built page that continues the ad's story. This is high-effort but high-impact.
 4. **Optimize for mobile first.** Check button sizes (minimum 44x44px tap targets), form field usability, image load times, and scroll depth on mobile.
-5. **A/B test changes.** Use a tool like Google Optimize, VWO, or the platform's built-in LP testing if available. Test one change at a time for clean learnings. Minimum 100 conversions per variant before calling a winner.
+5. **Watch before you test.** Use Microsoft Clarity (free) or Hotjar to see recordings and heatmaps of where people hesitate, rage-click or leave. That tells you what is worth testing.
+6. **A/B test changes.** For Shopify stores we use Intelligems, which can test prices, offers and shipping thresholds as well as pages. VWO is a good general option. (Google Optimize, which older guides still recommend, shut down in 2023.) Test one change at a time and set the sample size before you start. Treat 100 conversions per variant as a bare floor: it will only catch very large differences.
+7. **Judge the test on profit per visitor,** not conversion rate alone. A discount can win on CVR and lose money (see `06-metric-interactions.md`).
 
 ### Step 4: Evaluate audience quality (Days 3-7)
 
@@ -144,9 +146,9 @@ If the LP is functional and congruent but CVR is still low:
 
 ### Step 3: On-site AOV optimization (Days 3-14)
 
-These are not ad account changes — they are site changes. But the media buyer should advocate for them:
+These are not ad account changes. They are site changes. But the media buyer should advocate for them:
 
-1. **Free shipping threshold.** Set it at 10-15% above current AOV. If AOV is $45, offer free shipping at $50-$55. This is one of the most reliable AOV levers.
+1. **Free shipping threshold.** Set it at 10-15% above current AOV. If AOV is $45, offer free shipping at about $50-$52. This is one of the most reliable AOV levers.
 2. **Post-add-to-cart upsell.** After someone adds a product to cart, show a relevant upsell ("Complete the set for 15% off"). This is high-conversion because intent is already established.
 3. **Bundle pricing.** Show the per-unit savings of buying 2-3 at a time. "1 for $29 / 3 for $69 (save 20%)" encourages larger baskets.
 4. **Minimum order incentives.** "Spend $75, get a free [accessory]" creates a concrete AOV target for the shopper.
@@ -166,7 +168,7 @@ These are not ad account changes — they are site changes. But the media buyer 
 
 1. **Ad disapprovals.** Check if any ads were disapproved by the platform. A disapproved ad in a single-ad ad set means zero delivery.
 2. **Audience size.** Is the target audience large enough to support the daily budget? A $100/day budget against a 10,000-person audience will exhaust quickly.
-3. **Bid cap too restrictive.** If using cost cap or bid cap, the ceiling may be too low for the current auction environment. Raise it by 20-30% or switch to lowest cost temporarily to understand the current market clearing price.
+3. **Bid cap too restrictive.** If using cost cap or bid cap, the ceiling may be too low for the current auction environment. Raise it by 5-10% a week, or switch to highest volume temporarily to understand the current market clearing price.
 
 ### Step 2: Expand the opportunity set (Days 2-3)
 
@@ -191,7 +193,7 @@ This is the gap between platform metrics and business reality. See `09-increment
 
 ### Step 1: Check attribution settings (Day 1)
 
-- Confirm the attribution window has not changed. A shift from 7dc/1dv to 7dc/7dv can inflate reported conversions without any real change.
+- Confirm the attribution window has not changed. Adding view-based credit to a click-only setting raises reported conversions without any real change in sales.
 - Compare platform-reported conversions to actual orders in the client's system (Shopify, backend database, etc.).
 
 ### Step 2: Check for cannibalization (Days 1-3)
@@ -211,7 +213,7 @@ Not every diagnosis requires the same urgency:
 
 | Situation | Response Time | Why |
 |---|---|---|
-| Site/checkout broken (CVR collapse) | Immediate — within hours | Every hour of downtime = lost revenue |
+| Site/checkout broken (CVR collapse) | Immediate: within hours | Every hour of downtime = lost revenue |
 | Tracking break (conversions not firing) | Same day | Cannot optimize without data |
 | Creative fatigue (gradual CTR decline) | Within 3-5 days | Not urgent but will get worse. Start new creative. |
 | CPM inflation (seasonal) | Monitor for 1-2 weeks | May be temporary. Do not overreact to seasonal patterns. |
