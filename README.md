@@ -23,7 +23,7 @@ Written by **Brenden DelaRua**, who runs **Growth Marketing Machines** (a paid m
 - **Google:** an opt-out checklist, one-product PMax with many angles, new channel priorities ([Google](./platforms/google/best-practices.md))
 - **TikTok and AppLovin:** activation order, GMV Max caveats, AppLovin open to everyone
 - **New SOPs:** persuasion (15), de-slop (16), AI-assisted audits (17), channel expansion and creators (18), lead generation (19), validating causal measurement (20), daily store data (21), ad format library (22), naming convention (23), running a sale hour by hour (24)
-- **New tools:** the creative map, and two skills that write ad briefs
+- **New tools:** the creative map, two skills that write ad briefs, and one that audits an account against 420 days of store data
 - **Corrections:** several worked examples had math errors, and some platform claims were outdated or had no source. Those are fixed
 
 ---
@@ -56,6 +56,22 @@ It runs on your computer. Nothing is uploaded.
 | `/video-ad` | A short video brief and script, with the boring lines cut |
 
 Each one picks a gap from your map, adds a random [format](./sops/22-format-library.md), and writes an ad from your real proof. Treat them as a way to get more variety, not the only way to make ads. The picker needs [Node](https://nodejs.org). Without it, the assistant picks by hand.
+
+---
+
+## Audit an Account Against the Business
+
+In the same setup, type `/account-audit`. It asks what you use (Shopify, WooCommerce, HubSpot, which ad channels), tells you exactly what to export, and matches every day of ad spend to every day of sales for the last 420 days.
+
+You get:
+
+- **What changed lately,** and whether it is bigger than this business's normal ups and downs
+- **The rhythm:** weekdays, weeks of the month, and each month, with weak patterns marked as weak
+- **The big days,** and which products caused them
+- **What happened when spend changed**
+- **Five findings at most,** each with the case against it
+
+It is not a media mix model and it cannot prove what your ads caused. It is good at showing you which questions to ask. Your exports stay in a folder that git ignores, but your AI assistant does read them, so leave out customer names and emails.
 
 ---
 

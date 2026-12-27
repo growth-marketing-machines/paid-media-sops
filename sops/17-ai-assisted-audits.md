@@ -167,6 +167,8 @@ Sales, stockouts, price changes or site issues:
 
 ## What a Good Audit Looks Like
 
+**Want a head start?** The [`/account-audit` skill](../.claude/skills/account-audit/SKILL.md) follows these rules. It lines up 420 days of store and ad data and reports at most five findings.
+
 **1. Measurement first.** Tracking health, attribution settings, survey, testing history. If this is broken, stop here and fix it.
 
 **2. The business.** Contribution margin, aMER, MER, LTGP:CAC and new-customer trend.

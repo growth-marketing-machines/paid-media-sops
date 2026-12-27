@@ -198,4 +198,4 @@ function suggest(options, live, rules, n, filter) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { VARS, STAGES, slug, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };
+if (typeof module !== 'undefined') module.exports = { VARS, STAGES, slug, splitRows, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };
