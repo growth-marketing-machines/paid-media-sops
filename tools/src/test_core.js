@@ -41,6 +41,14 @@ assert.equal(c.coverage(o, acc.live).ideas, 1, 'a new format alone is not a new 
 const sheet = c.parseOptionSheet('Persona,Angle,Circumstance,Format,Stage\np2,a1,c1,f1,early\nNew One,,c2,,middle\np2,,,,late\n', { persona: 'p1\np2 ** | kept' });
 assert.deepEqual(sheet, { persona: 'p2 ** | kept\nnew-one', angle: 'a1', circumstance: 'c1\nc2', format: 'f1' }); assert.equal(c.parseOptionSheet('Ad name,Spend\na,1'), null);
 assert.deepEqual(Object.keys(c.STAGE_GUIDE), c.STAGES);
+// Colors: neighbors stay far apart, every shade can be seen on the map background, light to dark holds, and a seed repeats
+const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+for (let n = 1; n <= 40; n++) for (let seed = 0; seed < 6; seed++) {
+  const p = c.palette(n, seed); assert.equal(new Set(p.map(x => x.middle)).size, n); assert.deepEqual(p, c.palette(n, seed));
+  if (n > 2) p.forEach((x, i) => { const d = Math.abs(x.hue - p[(i + 1) % n].hue), g = Math.min(d, 360 - d); assert(g >= (n > 6 ? 100 : 59), `neighbors too close: ${n} slices, ${g}`); });
+  for (const x of p) { assert(lum(x.early) > lum(x.middle) && lum(x.middle) > lum(x.late)); assert((lum(x.late) + 0.05) / (lum('#04050d') + 0.05) >= 3, 'late shade is visible'); }
+}
+assert.notDeepEqual(c.palette(8, 1), c.palette(8, 2));
 console.log('all core tests pass');
 
 // The picker

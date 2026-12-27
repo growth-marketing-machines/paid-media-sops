@@ -82,7 +82,7 @@ Read ad names and the last 7 days of spend, from a connected ad account (read on
 
 Write one line per ad: `real ad name => persona_angle_circumstance_format_stage`. Tag what a stranger would understand, not what the brand meant. Pick the stage from what the ad assumes they already know: if it opens by teaching the problem, it is `early`. If nothing in the ad says why to buy now, the circumstance is `none`. Show the tags and let them correct you before they count.
 
-Put the ads in `ads` as `name, spend`, and the tags in `tags`. Put quotes around a name that has a comma. Run step 3's command again. Live ads now show in color by journey stage, and everything gray has no ad. Fix anything in `not_in_options` (often a typo) and `needs_a_tag`.
+Put the ads in `ads` as `name, spend`, and the tags in `tags`. Put quotes around a name that has a comma. Run step 3's command again. Each live ad gets the color of its persona, light for early and dark for late. Everything gray has no ad. Fix anything in `not_in_options` (often a typo) and `needs_a_tag`.
 
 Offer a list of new names they can use from the next ad on. They do the renaming themselves.
 
