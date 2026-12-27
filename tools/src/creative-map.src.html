@@ -18,6 +18,7 @@ button{padding:7px 12px;cursor:pointer}button:hover{border-color:var(--soft)}
 input,select{padding:7px 9px}input[type=number]{width:110px}textarea{width:100%;padding:10px;font:13px/1.5 Menlo,Consolas,monospace;resize:vertical}
 label{font-size:13px;color:var(--soft)}label>input,label>select{display:block;margin-top:3px;color:var(--ink);font-size:15px}
 .tick{align-self:center;color:var(--ink);font-size:14px}.tick>input{display:inline-block;margin:0 7px 0 0;vertical-align:-2px;width:16px;height:16px}
+#stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}#stages>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid;border-radius:8px;padding:10px 12px}#stages p{margin:4px 0 0}
 #cover{margin:0 0 4px}#cover .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#cover .chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px}#cover .chip b{font-size:20px;margin-right:5px;font-variant-numeric:tabular-nums}#cover .chip i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
 #cover ul{margin:0 0 6px;padding-left:18px}#cover li{margin:4px 0}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}
@@ -81,6 +82,7 @@ code{font:13px Menlo,Consolas,monospace;overflow-wrap:anywhere}
         <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset">Reset</button><button id="full">Full screen</button><button id="png">Save picture</button></div>
         <div id="legend"></div><div id="tip" hidden></div></div>
       <p class="small soft" style="margin-top:8px">The center is the sale. Late-stage ads sit closest to it, middle-stage ads around them, and early-stage ads on the outside. Drag to move, pinch or press + to zoom, arrow keys to step through the ads.</p>
+      <div id="stages" class="small"></div>
       <ul id="notes" class="small"></ul>
     </div>
     <div class="side"><div id="pin" class="soft" aria-live="polite"></div><div id="side"></div></div>
@@ -196,7 +198,7 @@ const match = a => VARS.every(k => !view.filter[k] || view.filter[k] === a[k]);
 function card(a, full) {
   const live = a.daily > 0, idea = !live, fmt = Object.hasOwn(FORMATS, a.format) ? FORMATS[a.format] : null, note = k => full && (M.options[k].find(o => o.code === a[k]) || {}).note;
   let h = `<div class="card"><h2>${live ? 'Live ad' : a.slot ? (M.open || !M.live.length ? 'Idea to try next' : 'Idea to swap in') : M.live.length ? 'No ad here yet' : 'An ad you could make'}</h2><dl>` +
-    VARS.map(k => `<dt>${LABEL[k]}</dt><dd>${esc(a[k])}${note(k) ? `<br><span class="soft">${esc(note(k))}</span>` : ''}</dd>`).join('') + '</dl>';
+    VARS.map(k => `<dt>${LABEL[k]}</dt><dd>${esc(a[k])}${k === 'stage' ? ` (${STAGE_GUIDE[a.stage].aware})${full ? `<br><span class="soft">${STAGE_GUIDE[a.stage].know} <b>Do:</b> ${STAGE_GUIDE[a.stage].job} <b>Skip:</b> ${STAGE_GUIDE[a.stage].skip}</span>` : ''}` : ''}${note(k) ? `<br><span class="soft">${esc(note(k))}</span>` : ''}</dd>`).join('') + '</dl>';
   if (a.why && full) h += `<p class="soft" style="margin-top:8px">${a.why.map(esc).join(' ')}</p>`;
   if (live) h += `<p style="margin-top:8px">${money(a.daily)} a day${+S.cpa > 0 ? `, or ${(a.daily / +S.cpa).toFixed(1)} CPAs` : ''}.${a.low ? ' <span class="warn">Too little to judge yet.</span>' : ''}${a.over ? ' <span class="warn">You have more ads live than the budget can fund.</span>' : ''}</p>`;
   if (full) h += `<p><code>${esc(a.name)}</code> <button data-copy="${esc(a.name)}">Copy name</button></p>` + (idea ? `<p><button data-copy="/${fmt && fmt.type === 'video' ? 'video' : 'static'}-ad ${esc(a.name)}">Copy brief command</button></p>` + '<p class="small soft">Before you brief it: would this person really be in this situation, and do you have a real review, survey answer or ticket that says so? If not, skip it.</p>' : '');
@@ -455,6 +457,7 @@ $('json').onclick = () => { const { demo, ...rest } = S; give(new Blob([JSON.str
 $('q').oninput = combosTab; $('csv').onclick = download;
 document.querySelector('[role=tablist]').addEventListener('click', e => { if (e.target.dataset.t) tab(e.target.dataset.t); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => view.tab === 'view-map' && paint(), 60); });
+$('stages').innerHTML = STAGES.map(t => `<div style="border-top-color:${STAGE[t]}"><b>${t[0].toUpperCase() + t.slice(1)}</b> <span class="soft">(${STAGE_GUIDE[t].aware})</span><p>${STAGE_GUIDE[t].know}</p><p><b>The ad should:</b> ${STAGE_GUIDE[t].job}</p><p><b>Skip:</b> ${STAGE_GUIDE[t].skip}</p></div>`).join('');
 fill(); tab('view-map');
 </script>
 </body>

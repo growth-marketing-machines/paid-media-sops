@@ -1,6 +1,12 @@
 // Pure logic for the creative map. No page access here, so it can be tested on its own (tools/src/test_core.js).
 const VARS = ['persona', 'angle', 'circumstance', 'format', 'stage'];
 const STAGES = ['early', 'middle', 'late'];
+// Same meaning as SOP 14, Step 5. The map shows these and the picker passes them to the ad skills.
+const STAGE_GUIDE = {
+  early: { aware: 'unaware or problem-aware', know: 'They feel the problem, or have not noticed it yet. They may not know anything fixes it.', job: 'Name the problem better than they can.', skip: 'Discounts and the hard sell.' },
+  middle: { aware: 'solution-aware', know: 'They know the problem and that solutions exist. They have not picked one.', job: 'Show why your kind of solution wins.', skip: 'Explaining the problem. They already know it.' },
+  late: { aware: 'brand-aware', know: 'They know you, but have not bought.', job: 'Remove the last doubt and give a reason to buy now.', skip: 'Introducing the problem or the type of product.' }
+};
 
 function slug(s) {
   return String(s == null ? '' : s).toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
@@ -232,4 +238,4 @@ function suggest(options, live, rules, n, filter) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { VARS, STAGES, slug, parseTags, parseOptionSheet, coverage, splitRows, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };
+if (typeof module !== 'undefined') module.exports = { VARS, STAGES, STAGE_GUIDE, slug, parseTags, parseOptionSheet, coverage, splitRows, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };

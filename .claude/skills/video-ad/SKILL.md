@@ -37,6 +37,7 @@ Write how the persona talks. Follow `format_guide`, including `careful`, and the
 Read the script as someone with a thumb on the screen. Test each line:
 
 - **Delete it.** Does the ad still make sense? Then it stays deleted.
+- **Do they already know it?** Read `stage_guide`, and cut lines that explain it. A middle ad does not open by teaching the problem.
 - **Swap the brand.** Could a competitor say it word for word? Make it specific, or cut it.
 - **"And?"** Does it leave the viewer wanting the next line? If not, reorder or rewrite it.
 - **Watch it muted.** Does something new happen on screen at least every 3 seconds?

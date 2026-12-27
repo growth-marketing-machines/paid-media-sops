@@ -22,7 +22,7 @@ runner_knee-pain_race-signup_talking-demo_early_v1
 | **angle** | Why would they buy? | `knee-pain`, `saves-time` |
 | **circumstance** | What is happening right now? | `race-signup`, `just-moved` |
 | **format** | What does it look like? | A code from `22-format-library.md` |
-| **stage** | How much do they know? | `early`, `middle` or `late`, nothing else |
+| **stage** | How much do they know? | `early` (problem-aware or unaware), `middle` (solution-aware) or `late` (brand-aware). Use only the one word. See Step 5 of SOP 14 |
 | **version** | Which cut? | `v1`, `v2` |
 
 You can add more after the version, and the map will ignore it. A useful order is length, talent, then launch date: `..._early_v1_30s_jo_270105`.
