@@ -137,6 +137,8 @@ Read it to someone. If you would be embarrassed to say a line to a customer's fa
 
 ## Prompt You Can Paste
 
+In Claude Code, type [`/de-slop`](../.claude/skills/de-slop/SKILL.md) instead.
+
 ```
 Act as a strict editor. Do not rewrite yet.
 

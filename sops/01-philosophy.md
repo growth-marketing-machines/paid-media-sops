@@ -114,6 +114,8 @@ Then go and look for it. Most people do the opposite. They have an idea, find th
 
 ### The Five Steps
 
+In Claude Code, [`/final-pass`](../.claude/skills/final-pass/SKILL.md) walks you through these.
+
 1. **Write the claim so it can fail.** "YouTube helps the brand" cannot fail. "Adding $10K a month to YouTube will bring in new-customer revenue at 2x or better within 8 weeks" can
 2. **List what would make it wrong.** Aim for at least three ways. Include the boring ones: bad tracking, a sale, seasonality, stock
 3. **Check what you can today.** Look in your own data for the evidence that would sink the idea, not the evidence that supports it

@@ -23,7 +23,7 @@ Written by **Brenden DelaRua**, who runs **Growth Marketing Machines** (a paid m
 - **Google:** an opt-out checklist, one-product PMax with many angles, new channel priorities ([Google](./platforms/google/best-practices.md))
 - **TikTok and AppLovin:** activation order, GMV Max caveats, AppLovin open to everyone
 - **New SOPs:** persuasion (15), de-slop (16), AI-assisted audits (17), channel expansion and creators (18), lead generation (19), validating causal measurement (20), daily store data (21), ad format library (22), naming convention (23), running a sale hour by hour (24)
-- **New tools:** the creative map, two skills that write ad briefs, and one that audits an account against 420 days of store data
+- **New tools:** the creative map, two skills that write ad briefs, one that audits an account against 420 days of store data, and two that check work before it ships
 - **Corrections:** several worked examples had math errors, and some platform claims were outdated or had no source. Those are fixed
 
 ---
@@ -72,6 +72,15 @@ You get:
 - **Five findings at most,** each with the case against it
 
 It is not a media mix model and it cannot prove what your ads caused. It is good at showing you which questions to ask. Your exports stay in a folder that git ignores, but your AI assistant does read them, so leave out customer names and emails.
+
+---
+
+## Check It Before It Ships
+
+| Command | What it does |
+|---|---|
+| `/de-slop` | Finds what sounds or looks AI-made, cuts it, and asks for the real details that are missing |
+| `/final-pass` | Tries to prove your plan wrong before you spend money on it |
 
 ---
 
