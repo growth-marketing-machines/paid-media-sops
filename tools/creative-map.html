@@ -55,7 +55,7 @@ code{font:13px Menlo,Consolas,monospace;overflow-wrap:anywhere}
 <body>
 <main>
 <h1>Creative map</h1>
-<p class="soft">Every dot is one ad you could make. Add your live ads if you want to see the gaps: they turn a color for their journey stage, and everything else stays gray. Your data stays in this browser. Nothing is uploaded.</p>
+<p class="soft">Every dot is one ad you could make. Add your live ads if you want to see the gaps: each one gets the color of its persona, and every ad you do not have stays gray. Your data stays in this browser. Nothing is uploaded.</p>
 <p id="demo" class="small warn" hidden>You are looking at a made-up lamp brand. <button id="blank" class="small">Start with my own brand</button></p>
 
 <div class="bar">
@@ -72,8 +72,9 @@ code{font:13px Menlo,Consolas,monospace;overflow-wrap:anywhere}
 <section id="view-map">
   <div id="cover"></div>
   <div class="bar">
-    <label>Each patch is a<select id="group"></select></label>
+    <label>Each slice is a<select id="group"></select></label>
     <label class="tick"><input id="showideas" type="checkbox">Circle ideas to try next</label>
+    <button id="shuffle">New colors</button>
     <button id="clear" hidden>Clear filters</button>
   </div>
   <div class="grid">
@@ -353,14 +354,36 @@ function suggest(options, live, rules, n, filter) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { VARS, STAGES, STAGE_GUIDE, slug, parseTags, parseOptionSheet, coverage, splitRows, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };
+// ---------- colors ----------
+// Lightness, chroma, hue to hex, in OKLCH so that equal steps look equal. Chroma drops until the color fits the screen.
+function oklch(L, C, H) {
+  for (let ch = C; ; ch -= 0.005) {
+    const a = Math.max(0, ch) * Math.cos(H * Math.PI / 180), b = Math.max(0, ch) * Math.sin(H * Math.PI / 180);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+    if (ch <= 0 || rgb.every(v => v >= -0.0005 && v <= 1.0005)) return '#' + rgb.map(v => { v = Math.max(0, Math.min(1, v)); return Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)).toString(16).padStart(2, '0'); }).join('');
+  }
+}
+const SHADE = { early: [0.88, 0.1], middle: [0.69, 0.16], late: [0.5, 0.17] };
+const shades = (hue, gray) => Object.fromEntries(STAGES.map(s => [s, oklch(SHADE[s][0], gray ? 0 : SHADE[s][1], hue)]));
+// One main color per slice, arranged in a circle so that similar colors are never neighbors. A new seed gives a new scheme.
+function palette(n, seed) {
+  const r = rng(seed), start = r() * 360, gap = (a, b) => { const d = Math.abs(a - b) % n; return Math.min(d, n - d); };
+  const worst = o => o.reduce((m, v, i) => Math.min(m, gap(v, o[(i + 1) % n])), n), ids = Array.from({ length: n }, (_, i) => i), tries = [];
+  for (let k = 1; k < n; k++) { const seen = new Set(), o = []; let v = 0; while (o.length < n) { while (seen.has(v)) v = (v + 1) % n; seen.add(v); o.push(v); v = (v + k) % n; } tries.push(o); }
+  for (let t = 0; t < 400; t++) { const o = ids.slice(); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } tries.push(o); }
+  const best = Math.max(...tries.map(worst)), good = tries.filter(o => worst(o) === best), order = n < 2 ? ids : good[Math.floor(r() * good.length)];
+  return order.map(v => { const hue = (start + v * 360 / n) % 360; return { hue, ...shades(hue) }; });
+}
+
+if (typeof module !== 'undefined') module.exports = { palette, shades, oklch, VARS, STAGES, STAGE_GUIDE, slug, parseTags, parseOptionSheet, coverage, splitRows, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };
 </script>
 <script>
 const FORMATS = {"text-thread": {"type": "static"}, "app-screen": {"type": "video"}, "social-post": {"type": "static"}, "handwritten-note": {"type": "static"}, "whiteboard": {"type": "static"}, "ugly-on-purpose": {"type": "static"}, "bold-text": {"type": "static"}, "announcement": {"type": "static"}, "apology": {"type": "static"}, "headline-promise": {"type": "static"}, "checklist": {"type": "static"}, "big-stat": {"type": "static"}, "customer-quote": {"type": "static"}, "press-line": {"type": "static"}, "partner-handle": {"type": "static"}, "speaker-invite": {"type": "static"}, "us-vs-them": {"type": "static"}, "before-after": {"type": "static"}, "grid": {"type": "static"}, "stacked-bands": {"type": "static"}, "split-frame": {"type": "static"}, "callouts": {"type": "static"}, "range": {"type": "static"}, "hero-object": {"type": "static"}, "frozen-motion": {"type": "static"}, "point-of-view": {"type": "static"}, "flat-lay": {"type": "static"}, "output-collage": {"type": "static"}, "lifestyle": {"type": "static"}, "prop-concept": {"type": "static"}, "receipt": {"type": "static"}, "price-slash": {"type": "static"}, "designed-catalog": {"type": "static"}, "connected-carousel": {"type": "static"}, "talking-demo": {"type": "video"}, "green-screen": {"type": "video"}, "comment-reply": {"type": "video"}, "montage": {"type": "video"}, "inside-view": {"type": "video"}, "odd-prop-hook": {"type": "video"}, "step-by-step": {"type": "video"}};
 const LABEL = { persona: 'Persona', angle: 'Angle', circumstance: 'Circumstance', format: 'Format', stage: 'Journey stage' };
 const HINT = { persona: 'Who is this for?', angle: 'Why would they buy?', circumstance: 'What is happening right now that makes them act?', format: 'What does it look like? The format library (SOP 22) has 41 to choose from.' };
-// One color per journey stage, and nothing else on the map gets a color. Checked for color blindness on the dark background.
-const STAGE = { early: '#3d8bfd', middle: '#c98500', late: '#f0568f' }, GRAY = '#8b94a8';
+// Each slice gets its own color, and the journey stage is the shade: light early, dark late. Nothing without an ad gets a color.
+const NEUTRAL = shades(0, true), GRAY = '#8b94a8';
 const MINE = /*MINE*/null; // tools/matrix.js puts a brand's own map here
 const DEMO = {
   budget: 1000, cpa: 80, min: 1, days: 7, demo: true,
@@ -371,14 +394,14 @@ const DEMO = {
   rules: 'price-slash + early\ngift-buyer + new-remote-job\ngift-buyer + exam-weeks\nhobbyist + better-on-calls\nstudent + new-remote-job\nnight-reader + new-remote-job\nnight-reader + better-on-calls\nnight-reader + exam-weeks\nhobbyist + exam-weeks\nhobbyist + new-remote-job\nhome-worker + exam-weeks\nhome-worker + birthday-soon\nexam-weeks + better-on-calls\nnew-parent + exam-weeks\nnew-parent + better-on-calls',
   ads: 'home-worker_better-on-calls_new-remote-job_talking-demo_early_v1, 2940\nhome-worker_better-on-calls_new-remote-job_us-vs-them_early_v1, 1540\nhome-worker_better-on-calls_dark-evenings_talking-demo_middle_v2, 910\nnight-reader_easier-reading_dark-evenings_customer-quote_middle_v1, 630\nhome-worker_saves-space_just-moved_grid_middle_v1, 420\nstudent_saves-space_just-moved_step-by-step_middle_v1, 315\nhome-worker_looks-good_dark-evenings_price-slash_late_v1, 175\nnight-reader_easier-reading_dark-evenings_price-slash_late_v1, 70'
 };
-const BLANK = { budget: '', cpa: '', min: 1, days: 7, demo: false, persona: '', angle: '', circumstance: '', format: '', rules: '', ads: '', tags: '' };
+const BLANK = { budget: '', cpa: '', min: 1, days: 7, demo: false, persona: '', angle: '', circumstance: '', format: '', rules: '', ads: '', tags: '', scheme: 1 };
 const KEY = 'creative-map-v1' + (MINE ? '-' + hash(JSON.stringify(MINE)) : ''), $ = id => document.getElementById(id), MAXIDEAS = 60, MAXDUST = 60000;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => n.toLocaleString(undefined, { maximumFractionDigits: n < 10 ? 2 : 0 });
 const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
 const load = () => { try { return Object.assign({}, BLANK, JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } };
 let S = (() => { try { return localStorage.getItem(KEY) ? load() : null; } catch (e) { return null; } })() || Object.assign({}, MINE ? BLANK : DEMO, MINE);
-let view = { group: 'circumstance', ideas: false, filter: {}, pinned: null, tab: 'view-map' }, M = {};
+let view = { group: 'persona', ideas: false, filter: {}, pinned: null, tab: 'view-map' }, M = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private window: the map still works, it just forgets */ } };
 
 function compute() {
@@ -424,14 +447,20 @@ function verdict() {
 }
 
 // The plain-language answer to "do we have creative diversity?"
+function paint_scheme() {
+  const list = M.options[view.group].filter(o => o.code !== 'none'), p = palette(list.length, +S.scheme || 1);
+  M.color = { none: NEUTRAL }; list.forEach((o, i) => { M.color[o.code] = p[i]; });
+  M.lit = new Set(M.live.map(a => a[view.group] + '|' + a.stage)); M.areas = list.length * 3; M.areasLit = [...M.lit].filter(x => !x.startsWith('none|')).length;
+}
+const shade = a => M.color[a[view.group]][a.stage];
 function cover() {
   const v = M.cover, li = [], n = v.live, top = STAGES.reduce((a, b) => v.stages[b] > v.stages[a] ? b : a);
-  if (!n) { $('cover').innerHTML = M.total ? `<p><b>This is every ad you could make: ${VARS.map(k => `${M.options[k].length} ${LABEL[k].toLowerCase()}s`).join(' × ')}.</b> Pick a patch, zoom in, and click a dot to see the idea.</p><p class="soft">Want to see what you are missing? Add your live ads in the Ads tab. This step is optional, and messy ad names are fine.</p>` : ''; return; }
+  if (!n) { $('cover').innerHTML = M.total ? `<p><b>This is every ad you could make: ${VARS.map(k => `${M.options[k].length} ${LABEL[k].toLowerCase()}s`).join(' × ')}.</b> Pick a slice, zoom in, and click a dot to see the idea.</p><p class="soft">Want to see what you are missing? Add your live ads in the Ads tab. This step is optional, and messy ad names are fine.</p>` : ''; return; }
   if (v.ideas < n) li.push(`<b>${plural(n, 'live ad')}, but only ${plural(v.ideas, 'different idea')}.</b> Ads for the same person, reason and moment count as one idea, even with a new model or setting.`);
-  if (n >= 4 && v.stages[top] / n >= 0.6) li.push(`<b>${v.stages[top]} of ${n} ads are ${top} stage.</b> One color on the map means you are talking to people at one point in their decision.`);
+  if (n >= 4 && v.stages[top] / n >= 0.6) li.push(`<b>${v.stages[top]} of ${n} ads are ${top} stage.</b> You are mostly talking to people at one point in their decision.`);
   if (v.none.circumstance) li.push(`<b>${plural(v.none.circumstance, 'ad')} ${v.none.circumstance === 1 ? 'has' : 'have'} no circumstance.</b> Nothing in ${v.none.circumstance === 1 ? 'it' : 'them'} says why someone would buy now.`);
   for (const k of ['persona', 'angle', 'circumstance']) { const e = v.empty[k]; if (e.length) li.push(`<b>No ad for ${e.length} of ${M.options[k].filter(o => o.code !== 'none').length} ${k}s:</b> ${e.slice(0, 8).map(esc).join(', ')}${e.length > 8 ? `, and ${e.length - 8} more` : ''}.`); }
-  $('cover').innerHTML = `<div class="chips">${STAGES.map(t => `<span class="chip"><i style="background:${STAGE[t]}"></i><b>${v.stages[t]}</b>${t}</span>`).join('')}<span class="chip"><b>${v.ideas}</b>different ${v.ideas === 1 ? 'idea' : 'ideas'} in ${plural(n, 'live ad')}</span></div><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  $('cover').innerHTML = `<div class="chips"><span class="chip"><b>${M.areasLit} of ${M.areas}</b>areas have an ad</span>${STAGES.map(t => `<span class="chip"><i style="background:${NEUTRAL[t]}"></i><b>${v.stages[t]}</b>${t}</span>`).join('')}<span class="chip"><b>${v.ideas}</b>different ${v.ideas === 1 ? 'idea' : 'ideas'} in ${plural(n, 'live ad')}</span></div><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>`;
 }
 
 const match = a => VARS.every(k => !view.filter[k] || view.filter[k] === a[k]);
@@ -447,8 +476,8 @@ function card(a, full) {
 }
 
 // ---------- the galaxy ----------
-// Where a dot sits: patch = the "each patch" option, ring = journey stage, spoke inside the patch = circumstance.
-// So a circumstance with no ads is a gray strand you can see at a glance.
+// Where a dot sits: slice = the "each slice" option, ring = journey stage, spoke inside the slice = the second variable.
+// Only live ads get a color, so a slice with no ads stays gray.
 // The same combination always lands on the same spot, so changing the budget lights stars without moving any.
 const RING = { late: [0.13, 0.31], middle: [0.41, 0.62], early: [0.72, 0.98] };
 let G = { ideas: [], dust: [], hubs: [] }, cam = { z: 1, x: 0, y: 0 }, old = {}, born = 0, hover = null, frame = 0;
@@ -485,7 +514,7 @@ function build() {
   const big = M.live.length ? M.live[0].daily : 1, sum = M.live.reduce((s, a) => s + a.daily, 0) || 1, u = Math.min(30 / Math.sqrt(big), 62 / Math.sqrt(sum));
   for (const a of M.live) a.r = Math.max(6, Math.sqrt(a.daily) * u); for (const a of M.ideas) a.r = 8;
   const px = 300, all = [...M.live, ...M.ideas];
-  // Pushing dots apart must never move an ad into another patch or stage, or the map would lie.
+  // Pushing dots apart must never move an ad into another slice or stage, or the map would lie.
   const stay = a => {
     const i = groups.findIndex(o => o.code === a[view.group]), mid = -Math.PI / 2 + w * (i + 0.5), [lo, hi] = RING[a.stage], r = Math.max(lo, Math.min(hi, Math.hypot(a.x, a.y)));
     let t = Math.atan2(a.y, a.x) - mid; t = Math.atan2(Math.sin(t), Math.cos(t)); if (groups.length < 2) return;
@@ -502,7 +531,7 @@ function build() {
   const lit = new Set(M.live.filter(a => !VARS.some(k => a[k] === 'none')).map(code)).size, dots = G.dust.length + M.ideas.length + lit;
   $('hud').innerHTML = `<b>${dots.toLocaleString()}</b>ads you could make<br>${M.live.length ? plural(M.live.length, 'live ad') : 'no live ads added'}${M.n ? `, room for ${M.n.toLocaleString()}` : ''}`;
   cv.setAttribute('aria-label', `Galaxy map. ${M.live.length} live ads: ${STAGES.map(t => M.cover.stages[t] + ' ' + t).join(', ')}. ${dots.toLocaleString()} possible ads. Use the arrow keys to step through them. The Ads tab lists the same ads as a table.`);
-  $('legend').innerHTML = !M.live.length ? `<span><i class="dust"></i>an ad you could make</span>${M.ideas.length ? '<span><i class="slot"></i>idea to try next</span>' : ''}` : STAGES.map(t => `<span><i style="background:${STAGE[t]}">${t[0].toUpperCase()}</i>live, ${t} stage</span>`).join('') + '<span><i class="dust"></i>no ad yet</span><span>Bigger = more spend</span>' +
+  $('legend').innerHTML = !M.live.length ? `<span><i class="dust"></i>an ad you could make</span>${M.ideas.length ? '<span><i class="slot"></i>idea to try next</span>' : ''}` : STAGES.map(t => `<span><i style="background:${NEUTRAL[t]}${t === 'late' ? ';color:#fff' : ''}">${t[0].toUpperCase()}</i>${t} stage${t === 'early' ? ' (lightest)' : t === 'late' ? ' (darkest)' : ''}</span>`).join('') + `<span>Each ${LABEL[view.group].toLowerCase()} has its own color</span>` + '<span><i class="dust"></i>no ad yet</span><span>Bigger = more spend</span>' +
     (M.ideas.length ? '<span><i class="slot"></i>idea to try next</span>' : '') + (M.live.some(a => a.low) ? '<span><i class="low"></i>under half a CPA a day</span>' : '') +
     (M.total > MAXDUST ? `<span>Showing ${G.dust.length.toLocaleString()} gray dots of ${M.total.toLocaleString()}</span>` : '');
   paint();
@@ -562,7 +591,7 @@ function stars(c, g, age) {
   const all = [...M.live, ...M.ideas], pos = new Map(all.map(a => [a, at(g, a)]));
   c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.75)'; for (const [i, j] of M.twins) if (match(M.live[i]) && match(M.live[j])) line(c, pos.get(M.live[i]), pos.get(M.live[j]));
   all.forEach((a, n) => {
-    const p = a.from ? ease(age) : ease(Math.max(0, Math.min(1, age * 1.8 - (a.slot ? Math.min(0.8, (n - M.live.length) * 0.03) : 0)))), r = (a.from + (a.r - a.from) * p) * g.big, on = match(a) ? 1 : 0.12, [x, y] = pos.get(a), col = STAGE[a.stage];
+    const p = a.from ? ease(age) : ease(Math.max(0, Math.min(1, age * 1.8 - (a.slot ? Math.min(0.8, (n - M.live.length) * 0.03) : 0)))), r = (a.from + (a.r - a.from) * p) * g.big, on = match(a) ? 1 : 0.12, [x, y] = pos.get(a), col = shade(a);
     if (r <= 0.3) return;
     const h = G.hub[a[view.group] + '|' + a[spoke()] + '|' + a.stage]; c.globalAlpha = on; c.lineWidth = 1.2; c.strokeStyle = rgba(a.slot ? GRAY : col, a.slot ? 0.3 : 0.6); if (h) line(c, [x, y], at(g, h));
     if (a.slot) {
@@ -570,10 +599,10 @@ function stars(c, g, age) {
       c.lineWidth = 1.5; c.strokeStyle = '#ffffff'; c.stroke(); c.fillStyle = GRAY; c.beginPath(); c.arc(x, y, r * 0.42, 0, 7); c.fill();
     } else {
             c.globalCompositeOperation = 'lighter'; glow(c, x, y, r * 3.4 + 8, col, 0.75); c.globalCompositeOperation = 'source-over';
-      const q = c.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, '#ffffff'); q.addColorStop(0.32, rgba(col, 1)); q.addColorStop(1, rgba(col, 1)); c.fillStyle = q; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#ffffff'; c.stroke();
       if (r > 13) { c.strokeStyle = rgba('#ffffff', 0.55); c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, r * 1.18, 0, 7); c.stroke(); c.strokeStyle = rgba(col, 0.5); c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, r * 1.38, 0, 7); c.stroke(); }
       if (a.low) { c.globalAlpha = on; c.setLineDash([3, 3]); c.strokeStyle = '#c3c9d6'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, r + 4, 0, 7); c.stroke(); c.setLineDash([]); }
-      c.globalAlpha = on; if (r > 8) { c.font = '700 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#04050d'; c.fillText(a.stage[0].toUpperCase(), x, y + 0.5); }
+      c.globalAlpha = on; if (r > 8) { c.font = '700 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = a.stage === 'late' ? '#ffffff' : '#04050d'; c.fillText(a.stage[0].toUpperCase(), x, y + 0.5); }
     }
     c.globalAlpha = 1;
   });
@@ -581,8 +610,8 @@ function stars(c, g, age) {
   mark(view.pinned, 2.5); mark(hover, 1.5);
   const groups = M.options[view.group], w = 2 * Math.PI / Math.max(1, groups.length), small = g.W < 600, any = M.live.length > 0;
   if (cam.z >= 1.7) for (const h of G.hubs) if (h.st === 'middle' && match({ [view.group]: h.g, [spoke()]: h.k, ...Object.fromEntries(VARS.filter(v => v !== view.group && v !== spoke()).map(v => [v, view.filter[v]])) })) { const [x, y] = at(g, { x: h.x * 1.27, y: h.y * 1.27 }); if (x > 0 && x < g.W && y > 0 && y < g.H) label(c, h.k, x, y, g.W, g.H, 11, '#c3c9d6', 500); }
-  groups.forEach((o, i) => { const t = -Math.PI / 2 + w * (i + 0.5), m = M.tally[view.group].find(q => q.code === o.code), [x, y] = at(g, { x: Math.cos(t) * 1.13, y: Math.sin(t) * 1.13 }); if (cam.z > 1.2 && (x < 0 || x > g.W || y < 0 || y > g.H)) return; label(c, o.code === 'none' ? `no ${view.group}` : o.code, x, y - 8, g.W, g.H - 16, small ? 12 : 15, '#fff', 700); label(c, m.ads ? `${plural(m.ads, 'ad')}, ${Math.round(m.share * 100)}% of spend` : any ? 'no ads' : `${(G.count[o.code] || 0).toLocaleString()} possible ads`, x, y + 9, g.W, g.H, small ? 10 : 12, m.ads || !any ? '#a4abbb' : '#ffffff', m.ads || !any ? 500 : 700); });
-  if (groups.length) for (const [st, r] of [['late', 0.36], ['middle', 0.67], ['early', 1.04]]) { const [x, y] = at(g, { x: 0, y: -r }); if (y > 0) label(c, st, x, y, g.W, g.H, 13, STAGE[st], 700); }
+  groups.forEach((o, i) => { const t = -Math.PI / 2 + w * (i + 0.5), m = M.tally[view.group].find(q => q.code === o.code), [x, y] = at(g, { x: Math.cos(t) * 1.13, y: Math.sin(t) * 1.13 }); if (cam.z > 1.2 && (x < 0 || x > g.W || y < 0 || y > g.H)) return; label(c, o.code === 'none' ? `no ${view.group}` : o.code, x, y - 8, g.W, g.H - 16, small ? 12 : 15, m.ads ? M.color[o.code].early : any ? '#8b94a8' : '#fff', 700); label(c, m.ads ? `${plural(m.ads, 'ad')}, ${Math.round(m.share * 100)}% of spend` : any ? 'no ads' : `${(G.count[o.code] || 0).toLocaleString()} possible ads`, x, y + 9, g.W, g.H, small ? 10 : 12, m.ads || !any ? '#a4abbb' : '#ffffff', m.ads || !any ? 500 : 700); });
+  if (groups.length) for (const [st, r] of [['late', 0.36], ['middle', 0.67], ['early', 1.04]]) { const [x, y] = at(g, { x: 0, y: -r }); if (y > 0) label(c, st, x, y, g.W, g.H, 13, '#c3c9d6', 700); }
   if (!all.length && !G.dust.length) label(c, 'Add your options and ads in the tabs above, and your galaxy forms here.', g.W / 2, g.H / 2, g.W, g.H, 15, '#eef0f5', 500);
 }
 
@@ -624,7 +653,7 @@ function pinned(a) { const p = $('pin'); p.classList.toggle('soft', !a); p.inner
 function side() {
   const shut = new Set([...document.querySelectorAll('#side details:not([open])')].map(d => d.dataset.k));
   $('side').innerHTML = VARS.map(k => `<details data-k="${k}"${shut.has(k) ? '' : ' open'}><summary>${LABEL[k]}</summary>${M.live.length ? '<div class="head"><span></span><span>ads</span><span>spend</span></div>' : ''}` +
-    M.tally[k].map(o => `<button class="opt${o.ads || !M.live.length ? '' : ' zero'}" data-k="${k}" data-v="${esc(o.code)}" aria-pressed="${view.filter[k] === o.code}"><span class="n">${esc(o.code)}${o.extra ? ' <span class="warn">(not in Options)</span>' : ''}</span><span>${M.live.length ? o.ads : ''}</span><span>${M.live.length ? Math.round(o.share * 100) + '%' : ''}</span><em style="width:calc((100% - 24px)*${o.share.toFixed(3)})"></em></button>`).join('') + '</details>').join('');
+    M.tally[k].map(o => `<button class="opt${o.ads || !M.live.length ? '' : ' zero'}" data-k="${k}" data-v="${esc(o.code)}" aria-pressed="${view.filter[k] === o.code}"><span class="n">${k === view.group && o.ads ? `<i style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:${M.color[o.code].middle}"></i>` : ''}${esc(o.code)}${o.extra ? ' <span class="warn">(not in Options)</span>' : ''}</span><span>${M.live.length ? o.ads : ''}</span><span>${M.live.length ? Math.round(o.share * 100) + '%' : ''}</span><em style="width:calc((100% - 24px)*${o.share.toFixed(3)})"></em></button>`).join('') + '</details>').join('');
   $('clear').hidden = !Object.values(view.filter).some(Boolean);
 }
 
@@ -657,7 +686,7 @@ function download() {
 function give(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 
 function render() {
-  compute(); verdict(); cover(); side(); adsTab();
+  compute(); paint_scheme(); verdict(); cover(); side(); adsTab();
   $('total').textContent = M.total ? `${VARS.map(k => M.options[k].length).join(' × ')} = ${M.total.toLocaleString()} combinations. This is the whole map, not a to-do list.` : 'Add at least one option to every box.';
   if (view.tab === 'view-map') { build(); const keep = view.pinned && [...M.live, ...G.ideas, ...G.dust].find(a => a.name === view.pinned.name); view.pinned = keep || null; pinned(keep); }
   if (view.tab === 'view-combos') combosTab();
@@ -671,6 +700,7 @@ function tab(id) { view.tab = id; document.querySelectorAll('[role=tab]').forEac
 let timer; const edited = () => { S.demo = false; save(); clearTimeout(timer); timer = setTimeout(render, 200); };
 
 $('group').innerHTML = VARS.filter(v => v !== 'stage').map(v => `<option value="${v}">${LABEL[v]}</option>`).join(''); $('group').value = view.group; $('group').onchange = e => { view.group = e.target.value; render(); };
+$('shuffle').onclick = () => { S.scheme = 1 + Math.floor(Math.random() * 1e6); save(); render(); };
 $('showideas').onchange = e => { view.ideas = e.target.checked; render(); };
 for (const k of ['budget', 'cpa', 'min', 'days', 'ads', 'tags']) $(k).addEventListener('input', e => { S[k] = e.target.value; if (k === 'ads') { const d = parseAds(S.ads).days; if (d) S.days = $('days').value = d; } edited(); });
 $('optboxes').addEventListener('input', e => { S[e.target.dataset.opt] = e.target.value; edited(); });
@@ -698,7 +728,7 @@ $('json').onclick = () => { const { demo, ...rest } = S; give(new Blob([JSON.str
 $('q').oninput = combosTab; $('csv').onclick = download;
 document.querySelector('[role=tablist]').addEventListener('click', e => { if (e.target.dataset.t) tab(e.target.dataset.t); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => view.tab === 'view-map' && paint(), 60); });
-$('stages').innerHTML = STAGES.map(t => `<div style="border-top-color:${STAGE[t]}"><b>${t[0].toUpperCase() + t.slice(1)}</b> <span class="soft">(${STAGE_GUIDE[t].aware})</span><p>${STAGE_GUIDE[t].know}</p><p><b>The ad should:</b> ${STAGE_GUIDE[t].job}</p><p><b>Skip:</b> ${STAGE_GUIDE[t].skip}</p></div>`).join('');
+$('stages').innerHTML = STAGES.map(t => `<div style="border-top-color:${NEUTRAL[t]}"><b>${t[0].toUpperCase() + t.slice(1)}</b> <span class="soft">(${STAGE_GUIDE[t].aware})</span><p>${STAGE_GUIDE[t].know}</p><p><b>The ad should:</b> ${STAGE_GUIDE[t].job}</p><p><b>Skip:</b> ${STAGE_GUIDE[t].skip}</p></div>`).join('');
 fill(); tab('view-map');
 </script>
 </body>

@@ -40,7 +40,7 @@ You can point Claude, ChatGPT or another assistant at this repo. [`AGENTS.md`](.
 
 ![The creative map, drawn for a made-up lamp brand](./tools/creative-map.jpg)
 
-**The creative map** draws your ad account as a galaxy. Each patch is a circumstance, the thing that makes someone buy now. You can switch it to persona, angle or format. The center is the sale: late-stage ads sit close to it, early-stage ads on the outside. Every dot is an ad you could make. **You do not need an ad account to use it.** Add your live ads if you want to see the gaps: they turn a color for their journey stage, sized by spend, and everything else stays gray. If your map is mostly one color, or one patch is all gray, you can see what is missing.
+**The creative map** draws your ad account as a galaxy. Each slice is a persona. You can switch it to angle, circumstance or format. The center is the sale: late-stage ads sit close to it, early-stage ads on the outside. Every dot is an ad you could make. **You do not need an ad account to use it.** Add your live ads if you want to see the gaps: with no ads everything is gray, and each ad you add gets the color of its persona, light for early stage to dark for late, and sized by spend. A slice that is all gray is a persona you have no ad for.
 
 1. **Download** [`tools/creative-map.html`](./tools/creative-map.html) (open it on GitHub, then use the download button) and open the file in any browser
 2. **List your options:** personas, angles, circumstances and formats

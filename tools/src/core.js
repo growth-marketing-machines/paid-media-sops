@@ -238,4 +238,26 @@ function suggest(options, live, rules, n, filter) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { VARS, STAGES, STAGE_GUIDE, slug, parseTags, parseOptionSheet, coverage, splitRows, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };
+// ---------- colors ----------
+// Lightness, chroma, hue to hex, in OKLCH so that equal steps look equal. Chroma drops until the color fits the screen.
+function oklch(L, C, H) {
+  for (let ch = C; ; ch -= 0.005) {
+    const a = Math.max(0, ch) * Math.cos(H * Math.PI / 180), b = Math.max(0, ch) * Math.sin(H * Math.PI / 180);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+    if (ch <= 0 || rgb.every(v => v >= -0.0005 && v <= 1.0005)) return '#' + rgb.map(v => { v = Math.max(0, Math.min(1, v)); return Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)).toString(16).padStart(2, '0'); }).join('');
+  }
+}
+const SHADE = { early: [0.88, 0.1], middle: [0.69, 0.16], late: [0.5, 0.17] };
+const shades = (hue, gray) => Object.fromEntries(STAGES.map(s => [s, oklch(SHADE[s][0], gray ? 0 : SHADE[s][1], hue)]));
+// One main color per slice, arranged in a circle so that similar colors are never neighbors. A new seed gives a new scheme.
+function palette(n, seed) {
+  const r = rng(seed), start = r() * 360, gap = (a, b) => { const d = Math.abs(a - b) % n; return Math.min(d, n - d); };
+  const worst = o => o.reduce((m, v, i) => Math.min(m, gap(v, o[(i + 1) % n])), n), ids = Array.from({ length: n }, (_, i) => i), tries = [];
+  for (let k = 1; k < n; k++) { const seen = new Set(), o = []; let v = 0; while (o.length < n) { while (seen.has(v)) v = (v + 1) % n; seen.add(v); o.push(v); v = (v + k) % n; } tries.push(o); }
+  for (let t = 0; t < 400; t++) { const o = ids.slice(); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } tries.push(o); }
+  const best = Math.max(...tries.map(worst)), good = tries.filter(o => worst(o) === best), order = n < 2 ? ids : good[Math.floor(r() * good.length)];
+  return order.map(v => { const hue = (start + v * 360 / n) % 360; return { hue, ...shades(hue) }; });
+}
+
+if (typeof module !== 'undefined') module.exports = { palette, shades, oklch, VARS, STAGES, STAGE_GUIDE, slug, parseTags, parseOptionSheet, coverage, splitRows, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };

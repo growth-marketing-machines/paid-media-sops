@@ -66,7 +66,7 @@ Targeting settings do less every year. The ad itself tells the platform who it i
 
 **Name ads so the map builds itself:** `persona_angle_circumstance_format_stage_version`, for example `runner_knee-pain_race-signup_talking-demo_early_v1`. You can then report results by variable, not only by ad. The full rules for every platform are in `23-naming-convention.md`.
 
-**See it.** Open the [creative map](../tools/creative-map.html) in a browser. Every combination is a gray dot, and your live ads are colored by journey stage, so an empty circumstance is easy to spot. In Claude Code, [`/build-matrix`](../.claude/skills/build-matrix/SKILL.md) helps you write the options from your own customer evidence. For ideas on what an ad can look like, use `22-format-library.md`. Borrow formats from industries far from yours, and not from your competitors.
+**See it.** Open the [creative map](../tools/creative-map.html) in a browser. Every combination is a gray dot, and each live ad gets the color of its persona, so a persona with no ads is easy to spot. Aim for color in every slice, and check more than one view: an account can cover every persona and still miss a circumstance. The map shows coverage, not whether the ads work. In Claude Code, [`/build-matrix`](../.claude/skills/build-matrix/SKILL.md) helps you write the options from your own customer evidence. For ideas on what an ad can look like, use `22-format-library.md`. Borrow formats from industries far from yours, and not from your competitors.
 
 ---
 
