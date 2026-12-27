@@ -159,7 +159,7 @@ You do not need a live connection. Exports are enough.
 >
 > Please leave out customer names, emails and addresses. I only need totals."
 
-- **Thirteen months** lets you compare with the same month last year
+- **Thirteen months** lets you compare with the same month last year. The [`/account-audit` skill](../.claude/skills/account-audit/SKILL.md) uses 420 days, which is 52 weeks plus eight, and has [ready-made Shopify queries](../.claude/skills/account-audit/exports.md)
 - **Leave out personal details.** You do not need them, and you should not paste them into an AI tool
 - **Refresh weekly,** and pull the last 30 days again each time. Late edits and late conversions change recent days
 - **Check the total** against the client's own dashboard before you use it

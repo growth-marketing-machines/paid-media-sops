@@ -18,6 +18,8 @@ You are reading a paid media SOP library. If you use it to review, plan or chang
 | Task | Read |
 |---|---|
 | Understand the framework | `sops/01-philosophy.md` |
+| Audit an account | The `account-audit` skill in `.claude/skills/`, with `sops/17-ai-assisted-audits.md` |
+| Line up daily store and ad exports | `node tools/audit.js <folder of CSV files>` |
 | Performance changed | `sops/04-diagnostic-engine.md`, then `sops/07-action-playbook.md` |
 | Grade an ad or campaign | `sops/08-attribution-windows.md` |
 | Change a budget | `sops/12-weekly-optimization-cadence.md` |
