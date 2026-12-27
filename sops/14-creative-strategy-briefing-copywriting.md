@@ -203,11 +203,13 @@ Those are three different ads for three different moments, even though a targeti
 
 Plan and grade creative in three stages. They fold neatly over the five classic awareness stages:
 
-| Journey stage | What they know | Classic awareness stages | The ad's job |
-|---|---|---|---|
-| **Early** | They have the problem. They may not know a solution exists. | Unaware, Problem-Aware | Name the problem better than they can |
-| **Middle** | They know solutions exist. They do not know which one works. | Solution-Aware | Show why your kind of solution wins |
-| **Late** | They know you. They have not decided you are worth it. | Product-Aware, Most-Aware | Remove the last doubt and ask for the order |
+| Journey stage | What they know | Classic awareness stages | The ad's job | Skip |
+|---|---|---|---|---|
+| **Early** | They feel the problem, or have not noticed it yet. They may not know anything fixes it. | Unaware, Problem-Aware | Name the problem better than they can | Discounts and the hard sell |
+| **Middle** | They know the problem and that solutions exist. They have not picked one. | Solution-Aware | Show why your kind of solution wins | Explaining the problem |
+| **Late** | They know you, but have not bought. | Product-Aware, Most-Aware | Remove the last doubt and give a reason to buy now | Introducing the problem or the type of product |
+
+**Never explain what they already know.** A middle-stage ad can mention the problem in passing, but if its first line teaches the problem, it is an early-stage ad.
 
 **Decide the stage before launch, because the stage decides how you grade the ad.** Holding an early-stage ad to a late-stage standard is how good prospecting gets killed. See the grading table in `08-attribution-windows.md`.
 

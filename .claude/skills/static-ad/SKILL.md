@@ -73,6 +73,7 @@ WHY THIS    Which gap it fills, and what would show the idea is wrong.
 ## 5. Check it before you show it
 
 - **Two seconds:** cover everything but the headline and picture. Is the point clear?
+- **Right stage:** read `stage_guide`. Cut anything that explains what this person already knows. A middle ad does not teach the problem.
 - **One idea:** cut anything that supports a second one.
 - **Different:** name the closest live ad or earlier brief, and say what a stranger would see that is different. Two split-screen ads look alike even with different names. If you only have ad names, ask for a screenshot.
 - **True:** remove any review, number, quote, deadline or stock count without a source. Write `[need: real review about X]` instead.

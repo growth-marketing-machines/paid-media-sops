@@ -31,7 +31,13 @@ Aim for 6 to 10 of each. Use short codes like `new-remote-job`, with a note afte
 | Circumstance | What happened that makes them buy **now**? | wants-earrings | lost-one-at-a-wedding |
 | Format | What does it look like? | video | codes from `tools/formats.json` |
 
-Stage is always `early`, `middle` or `late`.
+Stage is always one of these. Explain them to the user the first time you use them:
+
+| Stage | What they know | The ad should | Skip |
+|---|---|---|---|
+| `early` (unaware or problem-aware) | They feel the problem, or have not noticed it yet | Name the problem better than they can | Discounts and the hard sell |
+| `middle` (solution-aware) | The problem, and that solutions exist. They have not picked one | Show why your kind of solution wins | Explaining the problem |
+| `late` (brand-aware) | They know you, but have not bought | Remove the last doubt, give a reason to buy now | Introducing the problem or the type of product |
 
 **Mark the evidence.** `***` many customers said it, `**` several did, `*` one did or you saw one sign. No star means it is an assumption. Never star a guess.
 
@@ -74,7 +80,7 @@ Read ad names and the last 7 days of spend, from a connected ad account (read on
 - **Names with their own pattern,** such as `Sarah_UGC_Gift_v2`: ask what each part means, then translate it.
 - **Names that say nothing:** look at the ad, or ask for a screenshot. Never guess from the name.
 
-Write one line per ad: `real ad name => persona_angle_circumstance_format_stage`. Tag what a stranger would understand, not what the brand meant. If nothing in the ad says why to buy now, the circumstance is `none`. Show the tags and let them correct you before they count.
+Write one line per ad: `real ad name => persona_angle_circumstance_format_stage`. Tag what a stranger would understand, not what the brand meant. Pick the stage from what the ad assumes they already know: if it opens by teaching the problem, it is `early`. If nothing in the ad says why to buy now, the circumstance is `none`. Show the tags and let them correct you before they count.
 
 Put the ads in `ads` as `name, spend`, and the tags in `tags`. Put quotes around a name that has a comma. Run step 3's command again. Live ads now show in color by journey stage, and everything gray has no ad. Fix anything in `not_in_options` (often a typo) and `needs_a_tag`.
 

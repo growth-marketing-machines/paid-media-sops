@@ -40,6 +40,7 @@ const cov = c.coverage(withNone, tagged.live); assert.equal(cov.none.circumstanc
 assert.equal(c.coverage(o, acc.live).ideas, 1, 'a new format alone is not a new idea');
 const sheet = c.parseOptionSheet('Persona,Angle,Circumstance,Format,Stage\np2,a1,c1,f1,early\nNew One,,c2,,middle\np2,,,,late\n', { persona: 'p1\np2 ** | kept' });
 assert.deepEqual(sheet, { persona: 'p2 ** | kept\nnew-one', angle: 'a1', circumstance: 'c1\nc2', format: 'f1' }); assert.equal(c.parseOptionSheet('Ad name,Spend\na,1'), null);
+assert.deepEqual(Object.keys(c.STAGE_GUIDE), c.STAGES);
 console.log('all core tests pass');
 
 // The picker
@@ -62,5 +63,5 @@ for (const type of ['static', 'video']) {
   console.log(type, v.length, 'different ideas in 300 picks, most common', Math.round(Math.max(...v) / 3) + '%,', people.size, 'personas');
   assert(v.length >= 15 && Math.max(...v) < 60 && people.size >= 5, 'ideas vary');
 }
-const first = pick(ex, { type: 'static', seed: 11 }); for (let seed = 0; seed < 100; seed++) { const p = pick(ex, { type: 'static', seed, avoid: [first.name] }); assert(!(p.persona === first.persona && p.angle === first.angle && p.circumstance === first.circumstance)); }
+const first = pick(ex, { type: 'static', seed: 11 }); assert.equal(first.stage_guide, c.STAGE_GUIDE[first.stage]); for (let seed = 0; seed < 100; seed++) { const p = pick(ex, { type: 'static', seed, avoid: [first.name] }); assert(!(p.persona === first.persona && p.angle === first.angle && p.circumstance === first.circumstance)); }
 console.log('all picker tests pass,', seen.size, 'formats used');

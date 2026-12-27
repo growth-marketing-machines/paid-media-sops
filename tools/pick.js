@@ -44,7 +44,7 @@ function pick(map, opt) {
   const type = opt.type || (info && info.type) || 'static', seconds = type === 'video' ? (opt.seconds || one(LENGTHS[best.stage])) : null, rooms = c.slots(+map.budget, +map.cpa, +map.min || 1);
   return {
     name: best.name + (seconds ? `_${seconds}s` : ''), type, seed,
-    persona: best.persona, persona_note: note('persona'), angle: best.angle, angle_note: note('angle'), circumstance: best.circumstance, circumstance_note: note('circumstance'), stage: best.stage, format: best.format, format_from: from,
+    persona: best.persona, persona_note: note('persona'), angle: best.angle, angle_note: note('angle'), circumstance: best.circumstance, circumstance_note: note('circumstance'), stage: best.stage, stage_guide: c.STAGE_GUIDE[best.stage], format: best.format, format_from: from,
     ...(seconds ? { seconds, max_spoken_words: Math.floor(seconds * 2.5) } : {}),
     format_guide: info ? { what: info.what, why: info.why, careful: info.careful, sketch: `tools/formats/${best.format}.svg` } : 'Not in the library. Ask what it looks like.',
     why_this_gap: best.why, live_ads_read: live.length, live_ads_not_readable: unread.length, room_for_ads: rooms, open_slots: rooms == null ? null : Math.max(0, rooms - live.length - unread.length)
