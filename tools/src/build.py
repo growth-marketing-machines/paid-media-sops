@@ -5,7 +5,7 @@ sketches = {p.stem: p.read_text().strip() for p in sorted((src.parent / 'formats
 formats = json.loads((src.parent / 'formats.json').read_text())
 assert set(formats) == set(sketches), set(formats) ^ set(sketches)
 page = (src / 'creative-map.src.html').read_text()
-for mark, body in (('/*CORE*/', (src / 'core.js').read_text()), ('/*SKETCHES*/{}', json.dumps(sketches, ensure_ascii=False).replace('</', '<\\/')),
+for mark, body in (('/*CORE*/', (src / 'core.js').read_text()),
                    ('/*FORMATS*/{}', json.dumps({k: {'type': v['type']} for k, v in formats.items()}))):
     assert page.count(mark) == 1, mark
     page = page.replace(mark, body)

@@ -21,11 +21,14 @@ function pick(map, opt) {
   if (want.stage && !c.STAGES.includes(want.stage)) throw Error('The journey stage must be early, middle or late.');
   for (const k of ['persona', 'angle', 'circumstance']) if (want[k] && !options[k].some(o => o.code === want[k])) options[k].push({ code: want[k], stars: 0, note: '' });
   for (const k of ['persona', 'angle', 'circumstance']) if (!options[k].length) throw Error(`The map has no ${k} options yet. Add some, or name one.`);
-  const { live, unread } = c.readAccount(c.parseAds(map.ads).ads, Math.max(1, +map.days || 1));
+  const { live, unread } = c.readAccount(c.parseAds(map.ads).ads, Math.max(1, +map.days || 1), c.parseTags(map.tags));
   // Live values that are missing from Options still count when we look for gaps.
   for (const a of live) for (const k of ['persona', 'angle', 'circumstance']) if (!options[k].some(o => o.code === a[k])) options[k].push({ code: a[k], stars: 0, note: '' });
 
-  let formats = want.format ? [want.format] : Object.keys(FORMATS).filter(f => (!opt.type || FORMATS[f].type === opt.type) && (!want.stage || FORMATS[f].stages.includes(want.stage)));
+  const fits = f => Object.hasOwn(FORMATS, f) && (!opt.type || FORMATS[f].type === opt.type) && (!want.stage || FORMATS[f].stages.includes(want.stage));
+  // The brand's own list comes first, because it leaves out looks that do not suit the brand. The full library is the fallback.
+  let formats = want.format ? [want.format] : options.format.map(o => o.code).filter(fits), from = want.format ? 'you named it' : 'your matrix';
+  if (!formats.length) { formats = Object.keys(FORMATS).filter(fits); from = 'the full library, because your matrix has none that fit. Check it suits the brand'; }
   // Prefer formats that are not live yet. Fall back to all of them when every one is.
   const fresh = formats.filter(f => !live.some(a => a.format === f)); if (fresh.length) formats = fresh;
   let ideas = [], format;
@@ -41,7 +44,7 @@ function pick(map, opt) {
   const type = opt.type || (info && info.type) || 'static', seconds = type === 'video' ? (opt.seconds || one(LENGTHS[best.stage])) : null, rooms = c.slots(+map.budget, +map.cpa, +map.min || 1);
   return {
     name: best.name + (seconds ? `_${seconds}s` : ''), type, seed,
-    persona: best.persona, persona_note: note('persona'), angle: best.angle, angle_note: note('angle'), circumstance: best.circumstance, circumstance_note: note('circumstance'), stage: best.stage, format: best.format,
+    persona: best.persona, persona_note: note('persona'), angle: best.angle, angle_note: note('angle'), circumstance: best.circumstance, circumstance_note: note('circumstance'), stage: best.stage, format: best.format, format_from: from,
     ...(seconds ? { seconds, max_spoken_words: Math.floor(seconds * 2.5) } : {}),
     format_guide: info ? { what: info.what, why: info.why, careful: info.careful, sketch: `tools/formats/${best.format}.svg` } : 'Not in the library. Ask what it looks like.',
     why_this_gap: best.why, live_ads_read: live.length, live_ads_not_readable: unread.length, room_for_ads: rooms, open_slots: rooms == null ? null : Math.max(0, rooms - live.length - unread.length)

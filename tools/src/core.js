@@ -37,6 +37,28 @@ function parseName(name) {
   return { ok: true, persona: v[0], angle: v[1], circumstance: v[2], format: v[3], stage: v[4], version: slug(parts[5] || '') };
 }
 
+// Ads whose real name does not follow the pattern. One per line: real ad name => persona_angle_circumstance_format_stage
+function parseTags(text) {
+  const out = new Map();
+  for (const line of String(text || '').split(/\r?\n/)) { const i = line.lastIndexOf('=>'); if (i > 0) out.set(line.slice(0, i).trim(), line.slice(i + 2).trim()); }
+  return out;
+}
+
+// Reads a sheet with a column for each part, such as the Options tab saved as CSV. Returns null for any other file.
+// Options already in the old map keep their stars and notes.
+function parseOptionSheet(text, old) {
+  text = String(text || '').replace(/^\uFEFF/, '');
+  const rows = splitRows(text, text.split('\n')[0].includes('\t') ? '\t' : ','), head = (rows[0] || []).map(slug), at = k => head.findIndex(h => h === k || h === k + 's');
+  if (['persona', 'angle', 'circumstance'].some(k => at(k) < 0)) return null;
+  const out = {};
+  for (const k of VARS) {
+    if (k === 'stage' || at(k) < 0) continue;
+    const kept = new Map(String((old || {})[k] || '').split(/\r?\n/).map(l => [slug(l.split('|')[0]), l])), seen = new Set();
+    out[k] = rows.slice(1).map(r => r[at(k)]).filter(v => { const c = slug(String(v || '').split('|')[0]); return c && !seen.has(c) && seen.add(c); }).map(v => /[*|]/.test(v) ? v : kept.get(slug(v)) || slug(v)).join('\n');
+  }
+  return out;
+}
+
 function parseMoney(s) {
   let t = String(s == null ? '' : s).replace(/[^\d.,-]/g, '');
   if (!/\d/.test(t)) return NaN;
@@ -100,12 +122,13 @@ function slots(budget, cpa, minCpa) {
   return Math.max(1, Math.floor(budget / (cpa * minCpa) + 1e-9));
 }
 
-function readAccount(ads, days) {
+function readAccount(ads, days, tags) {
   const live = [], unread = [], off = [];
   for (const a of ads) {
     const daily = a.spend / days;
     if (!(daily > 0)) { off.push(a); continue; }
-    const p = parseName(a.name);
+    const tag = tags && tags.get(String(a.name).trim()), p = parseName(tag || a.name);
+    if (tag) p.tagged = true;
     (p.ok ? live : unread).push(Object.assign({ name: a.name, daily }, p));
   }
   live.sort((x, y) => y.daily - x.daily);
@@ -137,7 +160,10 @@ function nearTwins(live) {
   return out;
 }
 
-function* combos(options) {
+// "none" marks a live ad that has no answer for that part. It is a finding, not an option, so it never makes combinations.
+const real = list => list.filter(o => o.code !== 'none');
+function* combos(all) {
+  const options = {}; for (const k of VARS) options[k] = real(all[k]);
   for (const p of options.persona) for (const a of options.angle) for (const c of options.circumstance) for (const f of options.format) for (const s of options.stage)
     yield { persona: p.code, angle: a.code, circumstance: c.code, format: f.code, stage: s.code };
 }
@@ -153,7 +179,15 @@ function rng(seed) {
   return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; };
-const comboCount = o => VARS.reduce((n, k) => n * o[k].length, 1);
+const comboCount = o => VARS.reduce((n, k) => n * real(o[k]).length, 1);
+
+// What the live ads cover. Two ads for the same person, reason and moment are one idea, however different they look.
+function coverage(options, live) {
+  const stages = {}, empty = {}, none = {};
+  for (const s of STAGES) stages[s] = live.filter(a => a.stage === s).length;
+  for (const k of VARS) { empty[k] = real(options[k]).filter(o => !live.some(a => a[k] === o.code)).map(o => o.code); none[k] = live.filter(a => a[k] === 'none').length; }
+  return { live: live.length, ideas: new Set(live.map(a => [a.persona, a.angle, a.circumstance].join('_'))).size, stages, empty, none };
+}
 
 // Picks the gaps worth thinking about first: little or no spend today, evidence you marked with stars,
 // at least two variables away from every live ad, and spread out from each other. It does not predict winners.
@@ -189,7 +223,7 @@ function suggest(options, live, rules, n, filter) {
   }
   return picks.map(c => {
     const why = [], none = VARS.filter(k => gap[k][c[k]] === 1);
-    if (none.length) why.push('No live ad uses ' + none.map(k => c[k]).join(', ') + '.');
+    if (none.length && live.length) why.push('No live ad uses ' + none.map(k => c[k]).join(', ') + '.');
     for (const k of VARS) { const o = t[k].find(x => x.code === c[k]); if (o.ads && o.share < 0.1) why.push(`Only ${Math.round(o.share * 100)}% of spend goes to ${o.code}.`); }
     const ev = VARS.filter(k => stars[k][c[k]] > 0);
     if (ev.length) why.push(`You starred ${ev.map(k => c[k]).join(', ')}. ${ev.length > 1 ? 'Each star stands alone, so check that they belong together.' : ''}`.trim());
@@ -198,4 +232,4 @@ function suggest(options, live, rules, n, filter) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { VARS, STAGES, slug, splitRows, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };
+if (typeof module !== 'undefined') module.exports = { VARS, STAGES, slug, parseTags, parseOptionSheet, coverage, splitRows, parseOptions, parseRules, ruledOut, parseName, parseMoney, parseAds, slots, readAccount, differ, tally, effectiveAds, nearTwins, combos, comboCount, suggest, wanted, rng, hash };
