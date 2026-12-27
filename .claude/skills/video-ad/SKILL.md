@@ -18,7 +18,11 @@ node tools/pick.js my-brand/creative-map.json --type video
 
 It also picks a length, because an account full of 30-second videos is not diverse. Use `--seconds 15` if the user wants a set length. `max_spoken_words` is a ceiling. Aim lower, since silence and action count too.
 
-## 2. Write the script
+## 2. Decide what it looks like
+
+The map gives you the idea, not the video. Follow step 3 of the static ad skill to write three visual directions and let the user choose, but compare these: **place, who or what is on camera, the first thing that moves, camera style** (held phone, fixed, over the shoulder, screen recording), **pace, and sound** (voice, silence, music, real noise). A new person saying the same thing in a new kitchen is the same ad.
+
+## 3. Write the script
 
 **The one rule: every line's only job is to make them stay for the next line,** while the case for buying gets stronger.
 
@@ -28,7 +32,7 @@ It also picks a length, because an account full of 30-second videos is not diver
 
 Write how the persona talks. Follow `format_guide`, including `careful`, and the "cannot say" list in `brand.md`.
 
-## 3. Hunt for the boring line
+## 4. Hunt for the boring line
 
 Read the script as someone with a thumb on the screen. Test each line:
 
@@ -39,7 +43,7 @@ Read the script as someone with a thumb on the screen. Test each line:
 
 Rewrite until every line passes. Count the spoken words and divide by 2.5 for the seconds. If it runs over, cut words. Ask the user to read it aloud once before filming.
 
-## 4. Hand over the brief
+## 5. Hand over the brief
 
 Keep everything except the script table under 250 words.
 
@@ -47,6 +51,7 @@ Keep everything except the script table under 250 words.
 NAME        the name from the picker
 THE IDEA    One sentence a stranger would understand.
 WHO         Persona, circumstance, journey stage, in plain words.
+LOOK        Place, who is on camera, first movement, camera style, pace and sound, in one line, so the next brief can avoid repeating it.
 LENGTH      Seconds, and spoken word count.
 HOOKS       The one we use, then two spares to film on the same day.
 SCRIPT      Table: Time | We see | We hear | Why they stay

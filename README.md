@@ -23,7 +23,7 @@ Written by **Brenden DelaRua**, who runs **Growth Marketing Machines** (a paid m
 - **Google:** an opt-out checklist, one-product PMax with many angles, new channel priorities ([Google](./platforms/google/best-practices.md))
 - **TikTok and AppLovin:** activation order, GMV Max caveats, AppLovin open to everyone
 - **New SOPs:** persuasion (15), de-slop (16), AI-assisted audits (17), channel expansion and creators (18), lead generation (19), validating causal measurement (20), daily store data (21), ad format library (22), naming convention (23), running a sale hour by hour (24)
-- **New tools:** the creative map, two skills that write ad briefs, one that audits an account against 420 days of store data, and two that check work before it ships
+- **New tools:** the creative map, a skill that builds the matrix behind it, two skills that write ad briefs, one that audits an account against 420 days of store data, and two that check work before it ships
 - **Corrections:** several worked examples had math errors, and some platform claims were outdated or had no source. Those are fixed
 
 ---
@@ -40,22 +40,23 @@ You can point Claude, ChatGPT or another assistant at this repo. [`AGENTS.md`](.
 
 ![The creative map, drawn for a made-up lamp brand](./tools/creative-map.jpg)
 
-**The creative map** draws your ad account as a galaxy. Each patch is a persona. The center is the sale: late-stage ads sit close to it, early-stage ads on the outside. Bright stars are live ads, sized by spend. White rings are gaps worth trying, and you only see as many as your budget can fund.
+**The creative map** draws your ad account as a galaxy. Each patch is a circumstance, the thing that makes someone buy now. You can switch it to persona, angle or format. The center is the sale: late-stage ads sit close to it, early-stage ads on the outside. Every dot is an ad you could make. **You do not need an ad account to use it.** Add your live ads if you want to see the gaps: they turn a color for their journey stage, sized by spend, and everything else stays gray. If your map is mostly one color, or one patch is all gray, you can see what is missing.
 
 1. **Download** [`tools/creative-map.html`](./tools/creative-map.html) (open it on GitHub, then use the download button) and open the file in any browser
 2. **List your options:** personas, angles, circumstances and formats
-3. **Load your ads:** a CSV export with ad names and spend. Names need to follow [the naming convention](./sops/23-naming-convention.md)
+3. **Load your ads, if you want to see the gaps:** a CSV export with ad names and spend. Names need to follow [the naming convention](./sops/23-naming-convention.md), or you can tag them by hand in the Ads tab
 
 It runs on your computer. Nothing is uploaded.
 
-**Then brief the gaps.** If you use [Claude Code](https://code.claude.com/docs/en/skills), download this repo, open it there, and type:
+**Or let an assistant build it, then brief the gaps.** If you use [Claude Code](https://code.claude.com/docs/en/skills), download this repo, open it there, and type:
 
 | Command | What you get |
 |---|---|
+| `/build-matrix` | Your own matrix, built from your reviews, surveys and brand image. You get a spreadsheet and a map of every combination. Adding your live ads is optional, and messy names are fine |
 | `/static-ad` | A one-page brief for an image ad |
 | `/video-ad` | A short video brief and script, with the boring lines cut |
 
-Each one picks a gap from your map, adds a random [format](./sops/22-format-library.md), and writes an ad from your real proof. Treat them as a way to get more variety, not the only way to make ads. The picker needs [Node](https://nodejs.org). Without it, the assistant picks by hand.
+Start with `/build-matrix`. The two ad skills then pick a gap from your map, add a random [format](./sops/22-format-library.md), and write an ad from your real proof. Treat them as a way to get more variety, not the only way to make ads. The picker needs [Node](https://nodejs.org). Without it, the assistant picks by hand.
 
 ---
 

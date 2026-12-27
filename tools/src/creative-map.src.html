@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>Creative Map</title>
 <style>
-:root{color-scheme:dark;--bg:#07080f;--map:#04050d;--panel:#171b25;--line:#2a3040;--ink:#eef0f5;--soft:#a4abbb;--accent:#ffd166;--idle:#5d6577}
+:root{color-scheme:dark;--bg:#07080f;--map:#04050d;--panel:#171b25;--line:#2a3040;--ink:#eef0f5;--soft:#a4abbb;--accent:#c9d3ea;--idle:#5d6577}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:1560px;margin:0 auto;padding:22px 20px 60px}
@@ -17,6 +17,9 @@ button{padding:7px 12px;cursor:pointer}button:hover{border-color:var(--soft)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input,select{padding:7px 9px}input[type=number]{width:110px}textarea{width:100%;padding:10px;font:13px/1.5 Menlo,Consolas,monospace;resize:vertical}
 label{font-size:13px;color:var(--soft)}label>input,label>select{display:block;margin-top:3px;color:var(--ink);font-size:15px}
+.tick{align-self:center;color:var(--ink);font-size:14px}.tick>input{display:inline-block;margin:0 7px 0 0;vertical-align:-2px;width:16px;height:16px}
+#cover{margin:0 0 4px}#cover .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#cover .chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px}#cover .chip b{font-size:20px;margin-right:5px;font-variant-numeric:tabular-nums}#cover .chip i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+#cover ul{margin:0 0 6px;padding-left:18px}#cover li{margin:4px 0}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}
 #verdict{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0 6px;font-size:17px}
 #notes{margin:6px 0 14px;padding-left:18px;color:var(--soft)}#notes li{margin:3px 0}
@@ -31,11 +34,11 @@ label{font-size:13px;color:var(--soft)}label>input,label>select{display:block;ma
 #zoom{position:absolute;right:12px;top:12px;display:flex;gap:6px}#zoom button{background:#0b0d16cc;padding:5px 11px}
 #legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 #legend i{display:inline-flex;width:17px;height:17px;border-radius:50%;margin-right:6px;vertical-align:-4px;font:700 10px/17px sans-serif;justify-content:center;color:#04050d}
-#legend .slot{border:2px solid #fff}#legend .dust{width:5px;height:5px;background:#8b94a8;vertical-align:2px}#legend .low{border:2px dashed #a4abbb}#legend .over{background:#8b94a8;opacity:.4}
+#legend .slot{border:2px solid #fff}#legend .dust{width:5px;height:5px;background:#8b94a8;vertical-align:2px}#legend .low{border:2px dashed #a4abbb}
 #tip{position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);background:#0b0d13;border:1px solid var(--soft);border-radius:10px;padding:12px;pointer-events:none;font-size:13px}
-.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}.card svg{width:96px;height:120px;display:block}.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0}
 .card dt{color:var(--soft)}.card dd{margin:0;overflow-wrap:anywhere}
-#pin{margin-bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}#pin .card{grid-template-columns:minmax(0,1fr)}#pin .card svg{width:120px;height:150px}#pin button{padding:4px 9px;margin:3px 4px 0 0}
+#pin{margin-bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}#pin button{padding:4px 9px;margin:3px 4px 0 0}
 code{font:13px Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .side details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.side summary{padding:9px 12px;cursor:pointer;font-weight:600}
 .opt{display:grid;grid-template-columns:minmax(0,1fr) 44px 42px;gap:8px;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:5px 12px;font-size:13px;position:relative}
@@ -51,7 +54,7 @@ code{font:13px Menlo,Consolas,monospace;overflow-wrap:anywhere}
 <body>
 <main>
 <h1>Creative map</h1>
-<p class="soft">See which ideas your ads cover, where the money really goes, and which gaps to think about next. Your data stays in this browser. Nothing is uploaded.</p>
+<p class="soft">Every dot is one ad you could make. Add your live ads if you want to see the gaps: they turn a color for their journey stage, and everything else stays gray. Your data stays in this browser. Nothing is uploaded.</p>
 <p id="demo" class="small warn" hidden>You are looking at a made-up lamp brand. <button id="blank" class="small">Start with my own brand</button></p>
 
 <div class="bar">
@@ -66,9 +69,10 @@ code{font:13px Menlo,Consolas,monospace;overflow-wrap:anywhere}
 </div>
 
 <section id="view-map">
+  <div id="cover"></div>
   <div class="bar">
     <label>Each patch is a<select id="group"></select></label>
-    <label>Color by<select id="color"></select></label>
+    <label class="tick"><input id="showideas" type="checkbox">Circle ideas to try next</label>
     <button id="clear" hidden>Clear filters</button>
   </div>
   <div class="grid">
@@ -90,10 +94,14 @@ code{font:13px Menlo,Consolas,monospace;overflow-wrap:anywhere}
 </section>
 
 <section id="view-ads" hidden>
+  <p><b>This tab is optional.</b> The map works without it. Add your live ads when you want to see which ideas you already cover.</p>
   <p class="small soft">The saved map is a small file with your options, budget and ads. The <code>/static-ad</code> and <code>/video-ad</code> skills read it to find your gaps.</p>
-  <p>Paste ad names and spend, or load an export from Meta, Google, TikTok or Pinterest. Names need the shape <code>persona_angle_circumstance_format_stage_version</code>.</p>
-  <div class="bar"><label>Days covered by this data<input id="days" type="number" min="1" step="1"></label><label>Load a CSV export or saved map<input id="file" type="file" accept=".csv,.tsv,.txt,.json"></label><button id="json">Save map for my AI assistant</button></div>
+  <p>Paste ad names and spend, or load an export from Meta, Google, TikTok or Pinterest. Names need the shape <code>persona_angle_circumstance_format_stage_version</code>. If yours do not, tag them in the second box.</p>
+  <div class="bar"><label>Days covered by this data<input id="days" type="number" min="1" step="1"></label><label>Load an ad export, an options sheet or a saved map<input id="file" type="file" accept=".csv,.tsv,.txt,.json"></label><button id="json">Save map for my AI assistant</button></div>
   <textarea id="ads" rows="12" aria-label="Ad names and spend" spellcheck="false"></textarea>
+  <h2 style="margin-top:14px">Tags for ads with other names</h2>
+  <p class="small soft">One per line: <code>the real ad name =&gt; persona_angle_circumstance_format_stage</code>. Write <code>none</code> for a part the ad has no answer to, such as nothing that says why to buy now.</p>
+  <textarea id="tags" rows="6" aria-label="Tags for ads with other names" spellcheck="false"></textarea>
   <div id="adsum" style="margin-top:12px"></div>
 </section>
 
@@ -105,10 +113,12 @@ code{font:13px Menlo,Consolas,monospace;overflow-wrap:anywhere}
 
 <script>/*CORE*/</script>
 <script>
-const SKETCH = /*SKETCHES*/{}, FORMATS = /*FORMATS*/{};
+const FORMATS = /*FORMATS*/{};
 const LABEL = { persona: 'Persona', angle: 'Angle', circumstance: 'Circumstance', format: 'Format', stage: 'Journey stage' };
-const HINT = { persona: 'Who is this for?', angle: 'Why would they buy?', circumstance: 'What is happening right now that makes them act?', format: 'What does it look like? Use the codes from the format library to see sketches.' };
-const COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'];
+const HINT = { persona: 'Who is this for?', angle: 'Why would they buy?', circumstance: 'What is happening right now that makes them act?', format: 'What does it look like? The format library (SOP 22) has 41 to choose from.' };
+// One color per journey stage, and nothing else on the map gets a color. Checked for color blindness on the dark background.
+const STAGE = { early: '#3d8bfd', middle: '#c98500', late: '#f0568f' }, GRAY = '#8b94a8';
+const MINE = /*MINE*/null; // tools/matrix.js puts a brand's own map here
 const DEMO = {
   budget: 1000, cpa: 80, min: 1, days: 7, demo: true,
   persona: 'night-reader ** | Reads after everyone is asleep\nhome-worker *** | On video calls all day\nstudent | Small desk, small budget\ngift-buyer * | Buying for someone else\nhobbyist | Paints, sews or builds at night\nnew-parent | Up at 3am, needs low light',
@@ -118,41 +128,41 @@ const DEMO = {
   rules: 'price-slash + early\ngift-buyer + new-remote-job\ngift-buyer + exam-weeks\nhobbyist + better-on-calls\nstudent + new-remote-job\nnight-reader + new-remote-job\nnight-reader + better-on-calls\nnight-reader + exam-weeks\nhobbyist + exam-weeks\nhobbyist + new-remote-job\nhome-worker + exam-weeks\nhome-worker + birthday-soon\nexam-weeks + better-on-calls\nnew-parent + exam-weeks\nnew-parent + better-on-calls',
   ads: 'home-worker_better-on-calls_new-remote-job_talking-demo_early_v1, 2940\nhome-worker_better-on-calls_new-remote-job_us-vs-them_early_v1, 1540\nhome-worker_better-on-calls_dark-evenings_talking-demo_middle_v2, 910\nnight-reader_easier-reading_dark-evenings_customer-quote_middle_v1, 630\nhome-worker_saves-space_just-moved_grid_middle_v1, 420\nstudent_saves-space_just-moved_step-by-step_middle_v1, 315\nhome-worker_looks-good_dark-evenings_price-slash_late_v1, 175\nnight-reader_easier-reading_dark-evenings_price-slash_late_v1, 70'
 };
-const BLANK = { budget: '', cpa: '', min: 1, days: 7, demo: false, persona: '', angle: '', circumstance: '', format: '', rules: '', ads: '' };
-const KEY = 'creative-map-v1', $ = id => document.getElementById(id), MAXIDEAS = 60, MAXDUST = 2400;
+const BLANK = { budget: '', cpa: '', min: 1, days: 7, demo: false, persona: '', angle: '', circumstance: '', format: '', rules: '', ads: '', tags: '' };
+const KEY = 'creative-map-v1' + (MINE ? '-' + hash(JSON.stringify(MINE)) : ''), $ = id => document.getElementById(id), MAXIDEAS = 60, MAXDUST = 60000;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => n.toLocaleString(undefined, { maximumFractionDigits: n < 10 ? 2 : 0 });
 const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
 const load = () => { try { return Object.assign({}, BLANK, JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } };
-let S = (() => { try { return localStorage.getItem(KEY) ? load() : null; } catch (e) { return null; } })() || Object.assign({}, DEMO);
-let view = { group: 'persona', color: 'persona', filter: {}, pinned: null, tab: 'view-map' }, M = {}, idc = 0;
+let S = (() => { try { return localStorage.getItem(KEY) ? load() : null; } catch (e) { return null; } })() || Object.assign({}, MINE ? BLANK : DEMO, MINE);
+let view = { group: 'circumstance', ideas: false, filter: {}, pinned: null, tab: 'view-map' }, M = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private window: the map still works, it just forgets */ } };
 
 function compute() {
   const options = {}; for (const k of VARS) options[k] = k === 'stage' ? STAGES.map(code => ({ code, stars: 0, note: '' })) : parseOptions(S[k]);
-  const parsed = parseAds(S.ads), acc = readAccount(parsed.ads, Math.max(1, +S.days || 1)), added = [];
-  for (const a of acc.live) for (const k of VARS) if (!options[k].some(o => o.code === a[k])) { options[k].push({ code: a[k], stars: 0, note: '', extra: true }); added.push([k, a[k]]); }
+  const parsed = parseAds(S.ads), acc = readAccount(parsed.ads, Math.max(1, +S.days || 1), parseTags(S.tags)), added = [];
+  for (const a of acc.live) for (const k of VARS) if (!options[k].some(o => o.code === a[k])) { options[k].push({ code: a[k], stars: 0, note: '', extra: a[k] !== 'none' }); if (a[k] !== 'none') added.push([k, a[k]]); }
   const n = slots(+S.budget, +S.cpa, +S.min), rules = parseRules(S.rules), open = n ? Math.max(0, n - acc.live.length - acc.unread.length) : 0;
-  const total = comboCount(options), show = open ? Math.min(open, MAXIDEAS) : 3, floor = +S.cpa * 0.5;
-  const ideas = total && total <= 200000 ? suggest(options, acc.live, rules, show, view.filter) : [];
+  const total = comboCount(options), show = open ? Math.min(open, MAXIDEAS) : acc.live.length ? 3 : 12, floor = +S.cpa * 0.5;
+  const ideas = view.ideas && total && total <= 200000 ? suggest(options, acc.live, rules, show, view.filter) : [];
   for (const a of acc.live) a.low = floor > 0 && a.daily < floor;
   acc.live.forEach((a, i) => { a.over = !!n && i >= n; });
-  M = { options, parsed, ...acc, added, n, open, total, ideas, rules, floor, tally: tally(acc.live, options), twins: nearTwins(acc.live) };
+  M = { options, parsed, ...acc, added, n, open, total, ideas, rules, floor, cover: coverage(options, acc.live), tally: tally(acc.live, options), twins: nearTwins(acc.live) };
 }
 
 function verdict() {
   const b = +S.budget, c = +S.cpa, m = +S.min, live = M.live.length + M.unread.length, notes = [];
-  if (!M.n) $('verdict').textContent = 'Enter a daily budget and an average CPA to see how many ads you have room for.';
+  if (!M.n) $('verdict').textContent = 'Optional: enter a daily budget and an average CPA to see how many ads you have room for.';
   else {
     const math = `${money(b)} a day ÷ ${money(c)} CPA${m === 1 ? '' : ' × ' + m} = room for ${plural(M.n, 'ad')}.`.replace(/÷ (.*?) CPA × (.*?) =/, '÷ ($1 CPA × $2) =');
-    const rest = live > M.n ? ` You have ${live} live, which is ${live - M.n} too many.` : live === M.n ? ` You have ${live} live, so you are full.` : ` You have ${live} live, so ${plural(M.open, 'slot')} ${M.open === 1 ? 'is' : 'are'} open.`;
+    const rest = !live ? '' : live > M.n ? ` You have ${live} live, which is ${live - M.n} too many.` : live === M.n ? ` You have ${live} live, so you are full.` : ` You have ${live} live, so ${plural(M.open, 'slot')} ${M.open === 1 ? 'is' : 'are'} open.`;
     $('verdict').textContent = math + rest;
     if (b < c * m) notes.push('The budget does not cover the minimum for even one ad. Run one, and expect answers to take weeks.');
     const monthly = b / c * 30;
     if (monthly < 200) notes.push(`At this CPA you would get about ${Math.round(monthly)} conversions a month. Under roughly 200, keep 2 to 4 ads live and put one ad in each ad set, whatever the math allows.`);
     if (M.n > 40) notes.push(`${M.n} is a ceiling, not a target. Hold 3 to 6 different ads per ad set and add more only when you have more real ideas.`);
-    if (M.open > MAXIDEAS) notes.push(`The map lights the first ${MAXIDEAS} open slots, not all ${M.open}.`);
-    if (!M.open) notes.push('No open slots. The white rings are ideas to swap in when a live ad has had its fair test and missed.');
+    if (M.open > MAXIDEAS) notes.push(`The map circles the first ${MAXIDEAS} open slots, not all ${M.open}.`);
+    if (!M.open && live) notes.push('No open slots. Any new idea has to replace a live ad, and only when a live ad has had its fair test and missed.');
   }
   if (M.live.length > 1) {
     const t = M.live.reduce((s, a) => s + a.daily, 0), e = effectiveAds(M.live);
@@ -161,40 +171,46 @@ function verdict() {
   }
   const low = M.live.filter(a => a.low).length;
   if (low) notes.push(`${plural(low, 'ad')} (dashed ring) ${low === 1 ? 'gets' : 'get'} less than half a CPA a day. That is too little to call ${low === 1 ? 'it a loser' : 'them losers'}.`);
-  if (M.twins.length) notes.push(`${plural(M.twins.length, 'pair')} of near twins, joined by a yellow line. The two ads differ in one variable or none, so treat each pair as one idea.`);
-  if (M.unread.length) notes.push(`${plural(M.unread.length, 'live ad')} could not be placed because the name does not fit the pattern. See the Ads tab.`);
+  if (M.twins.length) notes.push(`${plural(M.twins.length, 'pair')} of near twins, joined by a white line. The two ads differ in one variable or none, so treat each pair as one idea.`);
+  if (M.unread.length) notes.push(`${plural(M.unread.length, 'live ad')} ${M.unread.length === 1 ? 'is' : 'are'} missing from the map because the name does not fit the pattern. Tag ${M.unread.length === 1 ? 'it' : 'them'} in the Ads tab.`);
   if (M.total > 200000) notes.push('More than 200,000 combinations. Trim your options to get ideas.');
   else if (!M.total) notes.push('Fill in the Options tab to get ideas.');
-  else if (!M.ideas.length) notes.push('No idea fits these filters and rules.');
+  else if (view.ideas && !M.ideas.length) notes.push('No idea fits these filters and rules.');
   $('notes').innerHTML = notes.map(x => `<li>${esc(x)}</li>`).join('');
   $('demo').hidden = !S.demo;
 }
 
-// A color belongs to an option, not to its rank, so filtering never repaints the map.
-function hue(k, code) { const i = M.options[k].findIndex(o => o.code === code); return { i, c: i >= 0 && i < COLORS.length ? COLORS[i] : '#c3c9d6' }; }
+// The plain-language answer to "do we have creative diversity?"
+function cover() {
+  const v = M.cover, li = [], n = v.live, top = STAGES.reduce((a, b) => v.stages[b] > v.stages[a] ? b : a);
+  if (!n) { $('cover').innerHTML = M.total ? `<p><b>This is every ad you could make: ${VARS.map(k => `${M.options[k].length} ${LABEL[k].toLowerCase()}s`).join(' × ')}.</b> Pick a patch, zoom in, and click a dot to see the idea.</p><p class="soft">Want to see what you are missing? Add your live ads in the Ads tab. This step is optional, and messy ad names are fine.</p>` : ''; return; }
+  if (v.ideas < n) li.push(`<b>${plural(n, 'live ad')}, but only ${plural(v.ideas, 'different idea')}.</b> Ads for the same person, reason and moment count as one idea, even with a new model or setting.`);
+  if (n >= 4 && v.stages[top] / n >= 0.6) li.push(`<b>${v.stages[top]} of ${n} ads are ${top} stage.</b> One color on the map means you are talking to people at one point in their decision.`);
+  if (v.none.circumstance) li.push(`<b>${plural(v.none.circumstance, 'ad')} ${v.none.circumstance === 1 ? 'has' : 'have'} no circumstance.</b> Nothing in ${v.none.circumstance === 1 ? 'it' : 'them'} says why someone would buy now.`);
+  for (const k of ['persona', 'angle', 'circumstance']) { const e = v.empty[k]; if (e.length) li.push(`<b>No ad for ${e.length} of ${M.options[k].filter(o => o.code !== 'none').length} ${k}s:</b> ${e.slice(0, 8).map(esc).join(', ')}${e.length > 8 ? `, and ${e.length - 8} more` : ''}.`); }
+  $('cover').innerHTML = `<div class="chips">${STAGES.map(t => `<span class="chip"><i style="background:${STAGE[t]}"></i><b>${v.stages[t]}</b>${t}</span>`).join('')}<span class="chip"><b>${v.ideas}</b>different ${v.ideas === 1 ? 'idea' : 'ideas'} in ${plural(n, 'live ad')}</span></div><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
+
 const match = a => VARS.every(k => !view.filter[k] || view.filter[k] === a[k]);
 
-function sketch(code) {
-  if (!Object.hasOwn(SKETCH, code)) return '';
-  const id = 'clip' + (++idc); return SKETCH[code].replace('id="f"', `id="${id}"`).replace('url(#f)', `url(#${id})`);
-}
 function card(a, full) {
   const live = a.daily > 0, idea = !live, fmt = Object.hasOwn(FORMATS, a.format) ? FORMATS[a.format] : null, note = k => full && (M.options[k].find(o => o.code === a[k]) || {}).note;
-  let h = `<div class="card">${sketch(a.format) || '<span></span>'}<div><h2>${live ? 'Live ad' : a.slot ? (M.open ? 'Open slot: try this next' : 'Idea to swap in') : 'Possible, not live'}</h2><dl>` +
+  let h = `<div class="card"><h2>${live ? 'Live ad' : a.slot ? (M.open || !M.live.length ? 'Idea to try next' : 'Idea to swap in') : M.live.length ? 'No ad here yet' : 'An ad you could make'}</h2><dl>` +
     VARS.map(k => `<dt>${LABEL[k]}</dt><dd>${esc(a[k])}${note(k) ? `<br><span class="soft">${esc(note(k))}</span>` : ''}</dd>`).join('') + '</dl>';
   if (a.why && full) h += `<p class="soft" style="margin-top:8px">${a.why.map(esc).join(' ')}</p>`;
   if (live) h += `<p style="margin-top:8px">${money(a.daily)} a day${+S.cpa > 0 ? `, or ${(a.daily / +S.cpa).toFixed(1)} CPAs` : ''}.${a.low ? ' <span class="warn">Too little to judge yet.</span>' : ''}${a.over ? ' <span class="warn">You have more ads live than the budget can fund.</span>' : ''}</p>`;
   if (full) h += `<p><code>${esc(a.name)}</code> <button data-copy="${esc(a.name)}">Copy name</button></p>` + (idea ? `<p><button data-copy="/${fmt && fmt.type === 'video' ? 'video' : 'static'}-ad ${esc(a.name)}">Copy brief command</button></p>` + '<p class="small soft">Before you brief it: would this person really be in this situation, and do you have a real review, survey answer or ticket that says so? If not, skip it.</p>' : '');
-  return h + '</div></div>';
+  return h + '</div>';
 }
 
 // ---------- the galaxy ----------
-// Where a star sits: patch = the "each patch" option, ring = journey stage, spoke inside the patch = angle.
+// Where a dot sits: patch = the "each patch" option, ring = journey stage, spoke inside the patch = circumstance.
+// So a circumstance with no ads is a gray strand you can see at a glance.
 // The same combination always lands on the same spot, so changing the budget lights stars without moving any.
 const RING = { late: [0.13, 0.31], middle: [0.41, 0.62], early: [0.72, 0.98] };
 let G = { ideas: [], dust: [], hubs: [] }, cam = { z: 1, x: 0, y: 0 }, old = {}, born = 0, hover = null, frame = 0;
 const cv = $('map'), still = matchMedia('(prefers-reduced-motion: reduce)');
-const spoke = () => (view.group === 'angle' ? 'persona' : 'angle');
+const spoke = () => (view.group === 'circumstance' ? 'persona' : 'circumstance');
 
 function place(a) {
   const g = M.options[view.group], k = M.options[spoke()], i = g.findIndex(o => o.code === a[view.group]), j = k.findIndex(o => o.code === a[spoke()]);
@@ -214,6 +230,7 @@ function build() {
     if (used.has(id) || ruledOut(c, M.rules)) continue;
     c.name = id + '_v1'; Object.assign(c, place(c)); G.dust.push(c);
   }
+  G.count = {}; for (const a of [...G.dust, ...M.ideas]) G.count[a[view.group]] = (G.count[a[view.group]] || 0) + 1;
   const w = 2 * Math.PI / Math.max(1, groups.length);
   groups.forEach((g, i) => spokes.forEach((k, j) => {
     const t = -Math.PI / 2 + w * i + w * 0.07 + w * 0.86 / spokes.length * (j + 0.5);
@@ -225,7 +242,13 @@ function build() {
   const big = M.live.length ? M.live[0].daily : 1, sum = M.live.reduce((s, a) => s + a.daily, 0) || 1, u = Math.min(30 / Math.sqrt(big), 62 / Math.sqrt(sum));
   for (const a of M.live) a.r = Math.max(6, Math.sqrt(a.daily) * u); for (const a of M.ideas) a.r = 8;
   const px = 300, all = [...M.live, ...M.ideas];
-  for (let n = 0; n < 60; n++) for (let i = 0; i < all.length; i++) for (let j = 0; j < i; j++) {
+  // Pushing dots apart must never move an ad into another patch or stage, or the map would lie.
+  const stay = a => {
+    const i = groups.findIndex(o => o.code === a[view.group]), mid = -Math.PI / 2 + w * (i + 0.5), [lo, hi] = RING[a.stage], r = Math.max(lo, Math.min(hi, Math.hypot(a.x, a.y)));
+    let t = Math.atan2(a.y, a.x) - mid; t = Math.atan2(Math.sin(t), Math.cos(t)); if (groups.length < 2) return;
+    const room = Math.max(0, w * 0.46 - Math.min(w * 0.4, a.r / px / r)); t = mid + Math.max(-room, Math.min(room, t)); a.x = Math.cos(t) * r; a.y = Math.sin(t) * r;
+  };
+  for (let n = 0; n < 60; n++, all.forEach(stay)) for (let i = 0; i < all.length; i++) for (let j = 0; j < i; j++) {
     const a = all[i], b = all[j]; if (i >= M.live.length && j >= M.live.length) continue;
     const dx = a.x - b.x || 1e-3, dy = a.y - b.y, q = Math.hypot(dx, dy), need = (a.r + b.r + 7) / px;
     if (q < need) { const m = (need - q) / q, share = i >= M.live.length ? 1 : 0.5; a.x += dx * m * share; a.y += dy * m * share; if (share < 1) { b.x -= dx * m * share; b.y -= dy * m * share; } }
@@ -233,13 +256,12 @@ function build() {
   const now = {}; for (const a of all) now[a.name + (a.slot ? '+' : '')] = a.r;
   for (const a of all) { const id = a.name + (a.slot ? '+' : ''); a.from = id in old ? old[id] : 0; }
   old = now; born = still.matches ? 0 : performance.now(); hover = null; $('tip').hidden = true;
-  $('hud').innerHTML = M.n ? `<b>${M.n.toLocaleString()}</b>${M.n === 1 ? 'ad fits' : 'ads fit'} this budget<br>${M.live.length + M.unread.length} live, ${M.open} open${M.live.length > M.n ? `, <span class="warn">${M.live.length - M.n} too many</span>` : ''}` : 'Enter a budget and a CPA';
-  cv.setAttribute('aria-label', `Galaxy map. ${M.live.length} live ads, ${M.open} open slots. Use the arrow keys to step through them. The Ads tab lists the same ads as a table.`);
-  const opts = M.options[view.color].map((o, i) => [o, i]);
-  $('legend').innerHTML = opts.slice(0, 12).map(([o, i]) => `<span><i style="background:${hue(view.color, o.code).c}">${i + 1}</i>${esc(o.code)}</span>`).join('') +
-    `<span><i style="background:#c3c9d6;box-shadow:0 0 8px #c3c9d6"></i>live, bigger = more spend</span><span><i class="slot"></i>${M.open ? 'open slot, try next' : 'idea to swap in'}</span>` +
-    (M.live.some(a => a.low) ? '<span><i class="low"></i>under half a CPA a day</span>' : '') + (M.live.some(a => a.over) ? '<span><i class="over"></i>more than the budget can fund</span>' : '') +
-    `<span><i class="dust"></i>possible, not live${G.dust.length < M.total - used.size && M.total > MAXDUST ? ' (a sample)' : ''}</span>`;
+  const lit = new Set(M.live.filter(a => !VARS.some(k => a[k] === 'none')).map(code)).size, dots = G.dust.length + M.ideas.length + lit;
+  $('hud').innerHTML = `<b>${dots.toLocaleString()}</b>ads you could make<br>${M.live.length ? plural(M.live.length, 'live ad') : 'no live ads added'}${M.n ? `, room for ${M.n.toLocaleString()}` : ''}`;
+  cv.setAttribute('aria-label', `Galaxy map. ${M.live.length} live ads: ${STAGES.map(t => M.cover.stages[t] + ' ' + t).join(', ')}. ${dots.toLocaleString()} possible ads. Use the arrow keys to step through them. The Ads tab lists the same ads as a table.`);
+  $('legend').innerHTML = !M.live.length ? `<span><i class="dust"></i>an ad you could make</span>${M.ideas.length ? '<span><i class="slot"></i>idea to try next</span>' : ''}` : STAGES.map(t => `<span><i style="background:${STAGE[t]}">${t[0].toUpperCase()}</i>live, ${t} stage</span>`).join('') + '<span><i class="dust"></i>no ad yet</span><span>Bigger = more spend</span>' +
+    (M.ideas.length ? '<span><i class="slot"></i>idea to try next</span>' : '') + (M.live.some(a => a.low) ? '<span><i class="low"></i>under half a CPA a day</span>' : '') +
+    (M.total > MAXDUST ? `<span>Showing ${G.dust.length.toLocaleString()} gray dots of ${M.total.toLocaleString()}</span>` : '');
   paint();
 }
 
@@ -262,26 +284,27 @@ const line = (c, a, b) => { c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.str
 function backdrop(c, g) {
   c.fillStyle = '#04050d'; c.fillRect(0, 0, g.W, g.H);
   const far = rng(7); for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(200,210,255,${0.08 + far() * 0.3})`; const z = far() < 0.9 ? 1 : 1.7; c.fillRect(far() * g.W, far() * g.H, z, z); }
-  const groups = M.options[view.group], w = 2 * Math.PI / Math.max(1, groups.length), tint = (group, i) => (view.color === view.group ? hue(view.group, group.code).c : '#66708c');
+  const groups = M.options[view.group], w = 2 * Math.PI / Math.max(1, groups.length);
   c.globalCompositeOperation = 'lighter';
-  groups.forEach((o, i) => { if (view.filter[view.group] && view.filter[view.group] !== o.code) return; const t = -Math.PI / 2 + w * (i + 0.5); for (const [r, s, a] of [[0.74, 0.62, 0.34], [0.42, 0.4, 0.26]]) { const [x, y] = at(g, { x: Math.cos(t) * r, y: Math.sin(t) * r }); glow(c, x, y, s * g.sy * Math.min(1.25, 0.65 + w / 2.6), tint(o, i), a); } });
-  glow(c, g.cx, g.cy, 0.3 * g.sy, '#fff1cf', 0.5); glow(c, g.cx, g.cy, 0.09 * g.sy, '#ffffff', 0.9);
+  groups.forEach((o, i) => { if (view.filter[view.group] && view.filter[view.group] !== o.code) return; const t = -Math.PI / 2 + w * (i + 0.5); for (const [r, z, a] of [[0.74, 0.62, 0.13], [0.42, 0.4, 0.1]]) { const [x, y] = at(g, { x: Math.cos(t) * r, y: Math.sin(t) * r }); glow(c, x, y, z * g.sy * Math.min(1.25, 0.65 + w / 2.6), '#66708c', a); } });
+  glow(c, g.cx, g.cy, 0.16 * g.sy, '#dfe4f2', 0.35);
   c.globalCompositeOperation = 'source-over';
   c.lineWidth = 1; for (const r of [0.36, 0.67, 1.04]) { c.strokeStyle = 'rgba(190,200,230,.13)'; c.beginPath(); c.ellipse(g.cx, g.cy, r * g.sx, r * g.sy, 0, 0, 7); c.stroke(); }
   c.globalCompositeOperation = 'lighter';
   // Spokes: each angle runs from the outer ring in to the sale.
   for (const h of G.hubs) {
     const on = (!view.filter[view.group] || view.filter[view.group] === h.g) && (!view.filter[spoke()] || view.filter[spoke()] === h.k);
-    c.strokeStyle = rgba(tint({ code: h.g }), on ? 0.3 : 0.05); c.lineWidth = 0.9;
+    c.strokeStyle = rgba(GRAY, on ? 0.16 : 0.03); c.lineWidth = 0.8;
     const next = h.st === 'early' ? G.hub[h.g + '|' + h.k + '|middle'] : h.st === 'middle' ? G.hub[h.g + '|' + h.k + '|late'] : { x: 0, y: 0 }; line(c, at(g, h), at(g, next));
-    const side = G.hubs.find(q => q.i === h.i && q.j === h.j + 1 && q.st === h.st); if (side) { c.strokeStyle = rgba(tint({ code: h.g }), on ? 0.16 : 0.03); line(c, at(g, h), at(g, side)); }
+    const side = G.hubs.find(q => q.i === h.i && q.j === h.j + 1 && q.st === h.st); if (side) { c.strokeStyle = rgba(GRAY, on ? 0.09 : 0.02); line(c, at(g, h), at(g, side)); }
   }
+  // Smaller dots when there are more of them, so 20,000 still read as single dots.
+  const size = Math.max(0.55, Math.min(1.5, 55 / Math.sqrt(Math.max(1, G.dust.length)) + 0.35)) * Math.max(0.8, g.big);
+  c.globalCompositeOperation = 'source-over';
   for (const a of G.dust) {
-    const on = match(a), p = at(g, a), col = hue(view.color, a[view.color]).c, h = G.hub[a[view.group] + '|' + a[spoke()] + '|' + a.stage], v = hash(a.name) % 100 / 100;
-    c.lineWidth = 0.6; c.strokeStyle = rgba(col, on ? 0.13 : 0.02); line(c, p, at(g, h));
-    c.fillStyle = rgba(col, on ? 0.5 + v * 0.45 : 0.07); c.beginPath(); c.arc(p[0], p[1], (1 + v * v * 1.6) * Math.max(0.8, g.big), 0, 7); c.fill();
+    const [x, y] = at(g, a); if (x < -4 || y < -4 || x > g.W + 4 || y > g.H + 4) continue;
+    a.v = a.v || hash(a.name) % 100 / 100; c.fillStyle = rgba(GRAY, match(a) ? 0.38 + a.v * 0.4 : 0.06); c.beginPath(); c.arc(x, y, size * (0.8 + a.v * 0.6), 0, 7); c.fill();
   }
-  for (const h of G.hubs) { c.fillStyle = rgba(tint({ code: h.g }), 0.75); c.beginPath(); c.arc(...at(g, h), 2.1 * g.big, 0, 7); c.fill(); }
   c.globalCompositeOperation = 'source-over';
 }
 
@@ -294,30 +317,29 @@ const ease = p => 1 - Math.pow(1 - p, 3);
 
 function stars(c, g, age) {
   const all = [...M.live, ...M.ideas], pos = new Map(all.map(a => [a, at(g, a)]));
-  c.lineWidth = 2; c.strokeStyle = '#ffd166'; for (const [i, j] of M.twins) if (match(M.live[i]) && match(M.live[j])) line(c, pos.get(M.live[i]), pos.get(M.live[j]));
+  c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.75)'; for (const [i, j] of M.twins) if (match(M.live[i]) && match(M.live[j])) line(c, pos.get(M.live[i]), pos.get(M.live[j]));
   all.forEach((a, n) => {
-    const p = a.from ? ease(age) : ease(Math.max(0, Math.min(1, age * 1.8 - (a.slot ? Math.min(0.8, (n - M.live.length) * 0.03) : 0)))), r = (a.from + (a.r - a.from) * p) * g.big, on = match(a) ? 1 : 0.12, [x, y] = pos.get(a), col = hue(view.color, a[view.color]).c;
+    const p = a.from ? ease(age) : ease(Math.max(0, Math.min(1, age * 1.8 - (a.slot ? Math.min(0.8, (n - M.live.length) * 0.03) : 0)))), r = (a.from + (a.r - a.from) * p) * g.big, on = match(a) ? 1 : 0.12, [x, y] = pos.get(a), col = STAGE[a.stage];
     if (r <= 0.3) return;
-    const h = G.hub[a[view.group] + '|' + a[spoke()] + '|' + a.stage]; c.globalAlpha = on; c.lineWidth = 1.2; c.strokeStyle = rgba(a.slot ? '#ffffff' : col, a.slot ? 0.3 : 0.6); if (h) line(c, [x, y], at(g, h));
+    const h = G.hub[a[view.group] + '|' + a[spoke()] + '|' + a.stage]; c.globalAlpha = on; c.lineWidth = 1.2; c.strokeStyle = rgba(a.slot ? GRAY : col, a.slot ? 0.3 : 0.6); if (h) line(c, [x, y], at(g, h));
     if (a.slot) {
-      glow(c, x, y, r * 3.2, '#ffffff', 0.3 + 0.6 * (1 - p)); c.fillStyle = '#04050d'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
-      c.lineWidth = 2; c.strokeStyle = '#ffffff'; c.stroke(); c.fillStyle = col; c.beginPath(); c.arc(x, y, r * 0.42, 0, 7); c.fill();
+      c.fillStyle = '#04050d'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      c.lineWidth = 1.5; c.strokeStyle = '#ffffff'; c.stroke(); c.fillStyle = GRAY; c.beginPath(); c.arc(x, y, r * 0.42, 0, 7); c.fill();
     } else {
-      const f = a.over ? 0.35 : 1; c.globalAlpha = on * f;
-      c.globalCompositeOperation = 'lighter'; if (!a.over) glow(c, x, y, r * 3.4 + 8, col, 0.75); c.globalCompositeOperation = 'source-over';
+            c.globalCompositeOperation = 'lighter'; glow(c, x, y, r * 3.4 + 8, col, 0.75); c.globalCompositeOperation = 'source-over';
       const q = c.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, '#ffffff'); q.addColorStop(0.32, rgba(col, 1)); q.addColorStop(1, rgba(col, 1)); c.fillStyle = q; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
-      if (r > 13 && !a.over) { c.strokeStyle = rgba('#ffffff', 0.55); c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, r * 1.18, 0, 7); c.stroke(); c.strokeStyle = rgba(col, 0.5); c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, r * 1.38, 0, 7); c.stroke(); }
+      if (r > 13) { c.strokeStyle = rgba('#ffffff', 0.55); c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, r * 1.18, 0, 7); c.stroke(); c.strokeStyle = rgba(col, 0.5); c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, r * 1.38, 0, 7); c.stroke(); }
       if (a.low) { c.globalAlpha = on; c.setLineDash([3, 3]); c.strokeStyle = '#c3c9d6'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, r + 4, 0, 7); c.stroke(); c.setLineDash([]); }
-      c.globalAlpha = on; if (view.color !== view.group && r > 8) { c.font = '700 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#04050d'; c.fillText(hue(view.color, a[view.color]).i + 1, x, y + 0.5); }
+      c.globalAlpha = on; if (r > 8) { c.font = '700 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#04050d'; c.fillText(a.stage[0].toUpperCase(), x, y + 0.5); }
     }
     c.globalAlpha = 1;
   });
-  const mark = (a, w) => { if (!a) return; const [x, y] = at(g, a); c.strokeStyle = '#ffd166'; c.lineWidth = w; c.beginPath(); c.arc(x, y, (a.r || 3) * g.big + 6, 0, 7); c.stroke(); };
+  const mark = (a, w) => { if (!a) return; const [x, y] = at(g, a); c.strokeStyle = '#ffffff'; c.lineWidth = w; c.beginPath(); c.arc(x, y, (a.r || 3) * g.big + 6, 0, 7); c.stroke(); };
   mark(view.pinned, 2.5); mark(hover, 1.5);
-  const groups = M.options[view.group], w = 2 * Math.PI / Math.max(1, groups.length), small = g.W < 600;
+  const groups = M.options[view.group], w = 2 * Math.PI / Math.max(1, groups.length), small = g.W < 600, any = M.live.length > 0;
   if (cam.z >= 1.7) for (const h of G.hubs) if (h.st === 'middle' && match({ [view.group]: h.g, [spoke()]: h.k, ...Object.fromEntries(VARS.filter(v => v !== view.group && v !== spoke()).map(v => [v, view.filter[v]])) })) { const [x, y] = at(g, { x: h.x * 1.27, y: h.y * 1.27 }); if (x > 0 && x < g.W && y > 0 && y < g.H) label(c, h.k, x, y, g.W, g.H, 11, '#c3c9d6', 500); }
-  groups.forEach((o, i) => { const t = -Math.PI / 2 + w * (i + 0.5), m = M.tally[view.group].find(q => q.code === o.code), [x, y] = at(g, { x: Math.cos(t) * 1.13, y: Math.sin(t) * 1.13 }); if (cam.z > 1.2 && (x < 0 || x > g.W || y < 0 || y > g.H)) return; label(c, o.code, x, y - 8, g.W, g.H - 16, small ? 12 : 15, '#fff', 700); label(c, m.ads ? `${plural(m.ads, 'ad')}, ${Math.round(m.share * 100)}% of spend` : 'nothing live', x, y + 9, g.W, g.H, small ? 10 : 12, '#a4abbb', 500); });
-  if (groups.length) for (const [st, r] of [['late', 0.36], ['middle', 0.67], ['early', 1.04]]) { const [x, y] = at(g, { x: 0, y: -r }); if (y > 0) label(c, st, x, y, g.W, g.H, 12, '#ffd166', 600); }
+  groups.forEach((o, i) => { const t = -Math.PI / 2 + w * (i + 0.5), m = M.tally[view.group].find(q => q.code === o.code), [x, y] = at(g, { x: Math.cos(t) * 1.13, y: Math.sin(t) * 1.13 }); if (cam.z > 1.2 && (x < 0 || x > g.W || y < 0 || y > g.H)) return; label(c, o.code === 'none' ? `no ${view.group}` : o.code, x, y - 8, g.W, g.H - 16, small ? 12 : 15, '#fff', 700); label(c, m.ads ? `${plural(m.ads, 'ad')}, ${Math.round(m.share * 100)}% of spend` : any ? 'no ads' : `${(G.count[o.code] || 0).toLocaleString()} possible ads`, x, y + 9, g.W, g.H, small ? 10 : 12, m.ads || !any ? '#a4abbb' : '#ffffff', m.ads || !any ? 500 : 700); });
+  if (groups.length) for (const [st, r] of [['late', 0.36], ['middle', 0.67], ['early', 1.04]]) { const [x, y] = at(g, { x: 0, y: -r }); if (y > 0) label(c, st, x, y, g.W, g.H, 13, STAGE[st], 700); }
   if (!all.length && !G.dust.length) label(c, 'Add your options and ads in the tabs above, and your galaxy forms here.', g.W / 2, g.H / 2, g.W, g.H, 15, '#eef0f5', 500);
 }
 
@@ -354,12 +376,12 @@ $('zin').onclick = () => zoom(1.5); $('zout').onclick = () => zoom(1 / 1.5); $('
 $('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else $('mapbox').requestFullscreen().catch(() => { $('full').textContent = 'Not available here'; }); };
 document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
 $('png').onclick = () => cv.toBlob(b => give(b, 'creative-map.png'));
-function pinned(a) { const p = $('pin'); p.classList.toggle('soft', !a); p.innerHTML = a ? card(a, true) : 'Hover over a star to see what it is. Click it to keep it here.'; }
+function pinned(a) { const p = $('pin'); p.classList.toggle('soft', !a); p.innerHTML = a ? card(a, true) : 'Hover over a dot to see what it is. Click it to keep it here.'; }
 
 function side() {
   const shut = new Set([...document.querySelectorAll('#side details:not([open])')].map(d => d.dataset.k));
-  $('side').innerHTML = VARS.map(k => `<details data-k="${k}"${shut.has(k) ? '' : ' open'}><summary>${LABEL[k]}</summary><div class="head"><span></span><span>ads</span><span>spend</span></div>` +
-    M.tally[k].map(o => `<button class="opt${o.ads ? '' : ' zero'}" data-k="${k}" data-v="${esc(o.code)}" aria-pressed="${view.filter[k] === o.code}"><span class="n">${esc(o.code)}${o.extra ? ' <span class="warn">(not in Options)</span>' : ''}</span><span>${o.ads}</span><span>${Math.round(o.share * 100)}%</span><em style="width:calc((100% - 24px)*${o.share.toFixed(3)})"></em></button>`).join('') + '</details>').join('');
+  $('side').innerHTML = VARS.map(k => `<details data-k="${k}"${shut.has(k) ? '' : ' open'}><summary>${LABEL[k]}</summary>${M.live.length ? '<div class="head"><span></span><span>ads</span><span>spend</span></div>' : ''}` +
+    M.tally[k].map(o => `<button class="opt${o.ads || !M.live.length ? '' : ' zero'}" data-k="${k}" data-v="${esc(o.code)}" aria-pressed="${view.filter[k] === o.code}"><span class="n">${esc(o.code)}${o.extra ? ' <span class="warn">(not in Options)</span>' : ''}</span><span>${M.live.length ? o.ads : ''}</span><span>${M.live.length ? Math.round(o.share * 100) + '%' : ''}</span><em style="width:calc((100% - 24px)*${o.share.toFixed(3)})"></em></button>`).join('') + '</details>').join('');
   $('clear').hidden = !Object.values(view.filter).some(Boolean);
 }
 
@@ -392,21 +414,22 @@ function download() {
 function give(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 
 function render() {
-  compute(); verdict(); side(); adsTab();
-  $('total').textContent = M.total ? `${VARS.map(k => M.options[k].length).join(' × ')} = ${M.total.toLocaleString()} combinations. You only ever see the few your budget has room for.` : 'Add at least one option to every box.';
+  compute(); verdict(); cover(); side(); adsTab();
+  $('total').textContent = M.total ? `${VARS.map(k => M.options[k].length).join(' × ')} = ${M.total.toLocaleString()} combinations. This is the whole map, not a to-do list.` : 'Add at least one option to every box.';
   if (view.tab === 'view-map') { build(); const keep = view.pinned && [...M.live, ...G.ideas, ...G.dust].find(a => a.name === view.pinned.name); view.pinned = keep || null; pinned(keep); }
   if (view.tab === 'view-combos') combosTab();
 }
 function fill() {
-  for (const k of ['budget', 'cpa', 'min', 'days', 'ads']) $(k).value = S[k];
+  for (const k of ['budget', 'cpa', 'min', 'days', 'ads', 'tags']) $(k).value = S[k];
   $('optboxes').innerHTML = ['persona', 'angle', 'circumstance', 'format'].map(k => `<div><h2>${LABEL[k]}</h2><p class="small soft">${HINT[k]}</p><textarea rows="9" data-opt="${k}" aria-label="${LABEL[k]} options" spellcheck="false">${esc(S[k])}</textarea></div>`).join('') +
     `<div><h2>Never pair these</h2><p class="small soft">Two or more options joined with +, one rule per line.</p><textarea rows="9" data-opt="rules" aria-label="Pairs to rule out" spellcheck="false">${esc(S.rules)}</textarea></div>`;
 }
 function tab(id) { view.tab = id; document.querySelectorAll('[role=tab]').forEach(b => { const on = b.dataset.t === id; b.setAttribute('aria-selected', on); $(b.dataset.t).hidden = !on; }); render(); }
 let timer; const edited = () => { S.demo = false; save(); clearTimeout(timer); timer = setTimeout(render, 200); };
 
-for (const k of ['group', 'color']) { $(k).innerHTML = VARS.filter(v => k === 'color' || v !== 'stage').map(v => `<option value="${v}">${LABEL[v]}</option>`).join(''); $(k).value = view[k]; $(k).onchange = e => { view[k] = e.target.value; if (k === 'group') $('color').value = view.color = view.group; render(); }; }
-for (const k of ['budget', 'cpa', 'min', 'days', 'ads']) $(k).addEventListener('input', e => { S[k] = e.target.value; if (k === 'ads') { const d = parseAds(S.ads).days; if (d) S.days = $('days').value = d; } edited(); });
+$('group').innerHTML = VARS.filter(v => v !== 'stage').map(v => `<option value="${v}">${LABEL[v]}</option>`).join(''); $('group').value = view.group; $('group').onchange = e => { view.group = e.target.value; render(); };
+$('showideas').onchange = e => { view.ideas = e.target.checked; render(); };
+for (const k of ['budget', 'cpa', 'min', 'days', 'ads', 'tags']) $(k).addEventListener('input', e => { S[k] = e.target.value; if (k === 'ads') { const d = parseAds(S.ads).days; if (d) S.days = $('days').value = d; } edited(); });
 $('optboxes').addEventListener('input', e => { S[e.target.dataset.opt] = e.target.value; edited(); });
 $('file').onchange = async e => {
   const f = e.target.files[0]; if (!f) return; const b = new Uint8Array(await f.arrayBuffer());
@@ -419,7 +442,8 @@ $('file').onchange = async e => {
     S = Object.assign({}, BLANK); for (const k in BLANK) if (k !== 'demo' && ['string', 'number'].includes(typeof j[k])) S[k] = j[k];
     view.filter = {}; fill(); save(); render(); return;
   }
-  const p = parseAds(text);
+  const p = parseAds(text), o = p.header ? null : parseOptionSheet(text, S);
+  if (o) { Object.assign(S, o); S.demo = false; view.filter = {}; fill(); save(); tab('view-opts'); return; }
   if (!p.header) return sorry('I could not find an ad name column and a spend column in that file. Export at ad level with both, or paste them below.');
   S.ads = p.ads.map(a => `"${a.name.replace(/"/g, '""')}","${a.spend.toFixed(2)}"`).join('\n'); if (p.days) S.days = p.days; S.demo = false; fill(); save(); render();
 };

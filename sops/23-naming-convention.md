@@ -99,7 +99,7 @@ Click one live ad per platform and read the address bar before you trust any of 
 2. **Rename the live ads that get most of the spend.** Often that is under 20 ads. Reports and the map will use the new name. Links on Meta will keep the old one.
 3. **Write down the date and the old names** in a sheet, so old reports still make sense.
 4. **Leave paused ads alone** unless you bring them back.
-5. **Paste the names into the creative map.** It lists every name it cannot read and every word that is not on your list.
+5. **Paste the names into the creative map.** It lists every name it cannot read and every word that is not on your list. You can tag an old name there instead of renaming the ad.
 
 ---
 

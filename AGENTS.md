@@ -29,6 +29,7 @@ You are reading a paid media SOP library. If you use it to review, plan or chang
 | Brief or write creative | `sops/14` and `sops/15`, then run `sops/16-de-slop.md`. For a quick brief, use the `static-ad` or `video-ad` skill in `.claude/skills/` |
 | Choose an ad format | `sops/22-format-library.md`, or `tools/formats.json` for the same list as data |
 | Name ads, campaigns or links | `sops/23-naming-convention.md` |
+| Build a creative matrix, or check creative diversity | The `build-matrix` skill in `.claude/skills/`. It uses `node tools/matrix.js <saved map>` |
 | Find gaps in creative | `node tools/pick.js <saved map>`. A saved map comes from `tools/creative-map.html` |
 | Manage a big sale day | `sops/24-running-a-sale.md` |
 | The business sells through leads, not a cart | `sops/19-lead-generation.md`. Ask for CRM outcomes before judging any campaign |
